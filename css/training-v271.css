@@ -1,0 +1,138 @@
+/* MOB QUEST v271 — coach caption lives in the host row, not over an activity card. */
+#dialogOverlay.training-coach-dialog-v271:not([hidden]) {
+  background: rgba(5,11,20,.12) !important;
+  touch-action: manipulation;
+}
+#dialogOverlay.facility-v155.training-coach-dialog-v271 .dialog-card {
+  position: absolute !important;
+  top: var(--coach-dialog-top,74px) !important;
+  left: var(--coach-dialog-left,12px) !important;
+  width: fit-content !important;
+  max-width: var(--coach-dialog-area,calc(100vw - 26px)) !important;
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: clamp(42px,12vw,62px) minmax(0,max-content) !important;
+  gap: 7px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  align-items: center !important;
+  transform: none !important;
+  box-sizing: border-box;
+}
+#dialogOverlay.training-coach-dialog-v271:not([data-coach-ready]) .dialog-card {visibility:hidden}
+#dialogOverlay.facility-v155.training-coach-dialog-v271 .dialog-card > img {
+  width: 100% !important;
+  height: clamp(56px,16vw,83px) !important;
+  align-self: center !important;
+}
+#dialogOverlay.facility-v155.training-coach-dialog-v271 .dialog-body {
+  width: var(--coach-bubble-width,fit-content) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  padding: 5px 9px 7px !important;
+  box-sizing: border-box;
+  border: 2px solid #413226 !important;
+  border-radius: 12px !important;
+  background: #fff7e2 !important;
+  box-shadow: 0 4px 0 #39271db3 !important;
+  overflow: visible !important;
+}
+#dialogOverlay.facility-v155.training-coach-dialog-v271 .dialog-body::before {
+  left: -7px !important;
+  top: calc(50% - 5px) !important;
+  bottom: auto !important;
+  width: 10px !important;
+  height: 10px !important;
+  border-width: 2px !important;
+  background: #fff7e2 !important;
+}
+#dialogOverlay.facility-v155.training-coach-dialog-v271 #dialogSpeaker {
+  color: #65451e !important;
+  -webkit-text-fill-color: #65451e !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+}
+#dialogOverlay.facility-v155.training-coach-dialog-v271 #dialogText {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 3px 0 0 !important;
+  font-size: clamp(13px,3.7vw,17px) !important;
+  line-height: 1.36 !important;
+  color: #251b16 !important;
+  -webkit-text-fill-color: #251b16 !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+  white-space: normal !important;
+  text-wrap: balance !important;
+  line-break: strict !important;
+  overflow-wrap: anywhere !important;
+  overflow: visible !important;
+}
+#dialogOverlay.facility-v155.training-coach-dialog-v271 #dialogText .dialog-line-v151 {
+  width: auto !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+body.training-coach-speaking-v271 #trainingScreen .coach-host { visibility: hidden !important }
+/* Preserve the authored scene/icon assets; each tile is one button. */
+#trainingScreen.active #trainingModeCarousel.training-main-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 9px 8px !important;
+  padding: 6px 3px 14px !important;
+}
+#trainingScreen.active #trainingModeCarousel .training-mode-card {
+  min-height: 0 !important;
+  width: 100% !important;
+  padding: 6px 5px 8px !important;
+  gap: 4px !important;
+  border: 1px solid #ad906968 !important;
+  border-radius: 13px !important;
+  background: linear-gradient(180deg,#16273413 0%,#101825eb 100%) !important;
+  box-shadow: 0 3px 0 #0c1017aa !important;
+}
+#trainingScreen.active #trainingModeCarousel .training-mode-card img {
+  width: clamp(75px,24vw,113px) !important;
+  height: clamp(68px,21vw,96px) !important;
+  animation: none !important;
+}
+#trainingScreen.active #trainingModeCarousel .training-mode-card b {
+  width: 100% !important;
+  padding: 4px 3px !important;
+  min-height: 0 !important;
+  line-height: 1.28 !important;
+  text-wrap: balance;
+  font-size: clamp(11px,3.15vw,15px) !important;
+  border-radius: 5px !important;
+}
+#trainingScreen.active #trainingModeCarousel .training-mode-card .training-desc-v164 {
+  line-height: 1.3 !important;
+  text-wrap: pretty;
+}
+#trainingScreen.active #trainingModeCarousel .training-mode-card:not(.locked):active {
+  background: linear-gradient(180deg,#32526888,#172132) !important;
+}
+#trainingScreen.active #trainingModeCarousel .training-mode-card[data-training-mode="gold"]:last-child:nth-child(odd) {
+  grid-column: 1/-1 !important;
+  display: grid !important;
+  grid-template-columns: minmax(68px,.42fr) minmax(0,1fr) !important;
+  grid-template-rows: auto auto;
+  gap: 3px 9px !important;
+  align-items: center;
+  background: linear-gradient(90deg,#76571860,#181c2bf2 78%) !important;
+}
+#trainingScreen.active #trainingModeCarousel .training-mode-card[data-training-mode="gold"]:last-child:nth-child(odd) img {
+  grid-row: 1/3; justify-self: center;
+}
+#trainingScreen.active #trainingModeCarousel .training-mode-card[data-training-mode="gold"]:last-child:nth-child(odd) b {
+  align-self: end;
+}
+#trainingScreen.active #trainingModeCarousel .training-mode-card[data-training-mode="gold"]:last-child:nth-child(odd) small {
+  align-self: start;
+}
+#trainingScreen.active .training-scroll:has(#trainingTestPanel[hidden]) { padding-bottom: max(14px,var(--safe-bottom)) !important }
+/* The speech overlay owns interaction until its final tap. Avoid a floating
+   help button colliding with the coach artwork at narrow widths. */
+body.training-coach-speaking-v271 #facilityHelpFabV150 { visibility:hidden!important; pointer-events:none!important }

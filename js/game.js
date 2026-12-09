@@ -314,19 +314,19 @@ function inventoryItemEffectText(it){return itemEffectText(it)||'所持アイテ
 function inventoryTargetStatus(pid){const entry=state.party.find(x=>x[0]===pid),p=player(pid);if(!entry||!p)return null;const st=baseStats(p,entry[1]),v=ensureAdventureVitals()[pid];return{entry,p,st,v};}
 function renderInventory(){const body=$('#inventoryBody'),ov=$('#inventoryOverlay');if(!body||!ov)return;$$('[data-inventory-tab]',ov).forEach(b=>b.classList.toggle('active',b.dataset.inventoryTab===inventoryTab));
   if(inventoryTab==='item'){
-    const list=GAME_ITEMS.filter(it=>itemCount(it.id)>0);body.innerHTML=`<div class="inventory-list">${list.length?list.map(it=>`<button class="inventory-row" data-inventory-item="${it.id}" type="button"><img src="${it.image}" alt="${it.name}"><div><b>${it.name}</b><small>${inventoryItemEffectText(it)}</small></div><em>×${itemCount(it.id)}</em></button>`).join(''):'<div class="inventory-empty">所持アイテムはありません。</div>'}</div>`;
+    const list=GAME_ITEMS.filter(it=>itemCount(it.id)>0);body.innerHTML=`<div class="inventory-list">${list.length?list.map(it=>`<button class="inventory-row" data-inventory-item="${it.id}" type="button"><img src="${it.image}" alt="${it.name}"><div><b>${it.name}</b><small>${inventoryItemEffectText(it)}</small></div><em>×${itemCount(it.id)}</em></button>`).join(''):'<div class="inventory-empty mq271-empty"><b>所持アイテムはありません。</b><p>手に入れた道具はここに並びます。持っている道具はタップして使えます。</p></div>'}</div>`;
     bindImages(body);$$('[data-inventory-item]',body).forEach(b=>b.onclick=()=>showInventoryItemTargets(b.dataset.inventoryItem));return;
   }
   if(inventoryTab==='equipment'){
-    const list=WEAPONS.filter(w=>weaponOwned(w.id)>0);body.innerHTML=`<div class="inventory-list">${list.length?list.map(w=>`<div class="inventory-row static"><img src="${w.image}" alt="${w.name}"><div><b>${w.name}</b><small>${w.type} / ${w.attribute}<br>${weaponStatsText(w)} / ${weaponTraitText(w)}</small></div><em>×${weaponOwned(w.id)}</em></div>`).join(''):'<div class="inventory-empty">所持装備はありません。</div>'}</div>`;bindImages(body);return;
+    const list=WEAPONS.filter(w=>weaponOwned(w.id)>0);body.innerHTML=`<div class="inventory-list">${list.length?list.map(w=>`<div class="inventory-row static"><img src="${w.image}" alt="${w.name}"><div><b>${w.name}</b><small>${w.type} / ${w.attribute}<br>${weaponStatsText(w)} / ${weaponTraitText(w)}</small></div><em>×${weaponOwned(w.id)}</em></div>`).join(''):'<div class="inventory-empty mq271-empty"><b>所持装備はありません。</b><p>手に入れた装備はここで性能を確認できます。</p></div>'}</div>`;bindImages(body);return;
   }
   if(inventoryTab==='figures'){
-    const list=FIGURES.filter(f=>!f.pending&&figureOwned(f.id)>0);body.innerHTML=`<div class="inventory-list">${list.length?list.map(f=>`<div class="inventory-row static"><img src="${f.image}" alt="${f.name}"><div><b>${f.name}</b><small>${f.rarity} / ${f.statsText}<br>${f.traitText}</small></div><em>×${figureOwned(f.id)}</em></div>`).join(''):'<div class="inventory-empty">所持フィギュアはありません。</div>'}</div>`;bindImages(body);return;
+    const list=FIGURES.filter(f=>!f.pending&&figureOwned(f.id)>0);body.innerHTML=`<div class="inventory-list">${list.length?list.map(f=>`<div class="inventory-row static"><img src="${f.image}" alt="${f.name}"><div><b>${f.name}</b><small>${f.rarity} / ${f.statsText}<br>${f.traitText}</small></div><em>×${figureOwned(f.id)}</em></div>`).join(''):'<div class="inventory-empty mq271-empty"><b>所持フィギュアはありません。</b><p>手に入れたフィギュアはここで特性を確認できます。</p></div>'}</div>`;bindImages(body);return;
   }
   if(inventoryTab==='medals'){
-    const list=WEAPONS.filter(w=>medalOwned(w.id)>0);body.innerHTML=`<div class="inventory-list">${list.length?list.map(w=>`<div class="inventory-row static"><img src="${w.image}" alt="${w.name}メダル"><div><b>${w.name}メダル</b><small>武器能力10%＋特性を引き継ぐ</small></div><em>×${medalOwned(w.id)}</em></div>`).join(''):'<div class="inventory-empty">所持メダルはありません。</div>'}</div>`;bindImages(body);return;
+    const list=WEAPONS.filter(w=>medalOwned(w.id)>0);body.innerHTML=`<div class="inventory-list">${list.length?list.map(w=>`<div class="inventory-row static"><img src="${w.image}" alt="${w.name}メダル"><div><b>${w.name}メダル</b><small>武器能力10%＋特性を引き継ぐ</small></div><em>×${medalOwned(w.id)}</em></div>`).join(''):'<div class="inventory-empty mq271-empty"><b>所持メダルはありません。</b><p>手に入れたメダルはここに並びます。</p></div>'}</div>`;bindImages(body);return;
   }
-  const list=ARMORS.filter(a=>armorOwned(a.id)>0);body.innerHTML=`<div class="inventory-list armor-inventory-list">${list.length?list.map(a=>`<div class="inventory-row static armor-row"><img src="${a.image}" alt="${a.name}"><div><b>${a.id}. ${a.name}</b><small>${armorStatsText(a)}<br>${a.traitLabel}</small></div><em>×${armorOwned(a.id)}</em></div>`).join(''):'<div class="inventory-empty">所持防具はありません。<br>防具はサブクエストなどのドロップで入手できます。</div>'}</div>`;bindImages(body);
+  const list=ARMORS.filter(a=>armorOwned(a.id)>0);body.innerHTML=`<div class="inventory-list armor-inventory-list">${list.length?list.map(a=>`<div class="inventory-row static armor-row"><img src="${a.image}" alt="${a.name}"><div><b>${a.id}. ${a.name}</b><small>${armorStatsText(a)}<br>${a.traitLabel}</small></div><em>×${armorOwned(a.id)}</em></div>`).join(''):'<div class="inventory-empty mq271-empty"><b>所持防具はありません。</b><p>防具はサブクエストなどで手に入ります。</p></div>'}</div>`;bindImages(body);
 }
 function openInventory(){inventoryTab='item';renderInventory();$('#inventoryOverlay').hidden=false;}
 function closeInventory(){$('#inventoryOverlay').hidden=true;}
@@ -429,13 +429,53 @@ function makeAdventureRunSnapshot(){const adv=clone(state.adventure||defaultAdve
 function ensureAdventureRunSnapshot(){if(state.adventure?.runSnapshot||state.adventure?.awaitingReport||state.adventure?.completed)return;state.adventure.runSnapshot=makeAdventureRunSnapshot();saveAdventure();saveParty();saveMeta();}
 function commitAdventureRun(){if(state.adventure?.runSnapshot){state.adventure.runSnapshot=null;saveAdventure();}}
 function adventureRunActive(){return!!state.adventure?.runSnapshot&&!state.adventure?.awaitingReport&&!state.adventure?.completed;}
+/* MQ_MAIN_JOURNEY_V273: visual only; preserves the existing guides and loading clocks. */
+let mqMainWinJourneyV273=null;
+const mqMainJourneySpecialV273=id=>['unfinishedBook','demonCastle2'].includes(id);
+function mqMainJourneyDescriptorV273(phase,world,field){
+ if(!world?.id||mqMainJourneySpecialV273(world.id))return null;
+ if(!['depart','chapter-clear','withdraw'].includes(phase))return null;
+ return {phase,name:world.name||'冒険',bg:field?.bg||world.areas?.[0]?.bg||world.fieldFallback,fallback:world.fieldFallback,shown:false};
+}
+function mqMainJourneyWinV273(b,report){
+ const c=b?.config,id=c?.storyWorldId||c?.worldId;
+ if(b?.mode!=='adventure'||!b.resultWin||!c?.returnHomeAfterAreaClear||c.explorationAmbush||c.scriptedImmortalEnemy||!id||id!==report?.worldId)return null;
+ const world=MOB_DATA.adventureWorlds.find(w=>w.id===id);
+ return mqMainJourneyDescriptorV273('chapter-clear',world,{bg:b.bg||world?.areas?.[3]?.bg});
+}
+async function mqMainJourneyV273(route,action){
+ if(!route||route.shown)return action();
+ route.shown=true;
+ const screen=$('#loadingScreen'),box=screen?.querySelector('.loading-guide-box-v123');
+ if(!box||screen.hasAttribute('data-mq-main-journey-v273'))return action();
+ const scenery=document.createElement('div'),label=document.createElement('div');
+ try{
+   scenery.className='mq273-main-journey-scenery';scenery.setAttribute('aria-hidden','true');
+   scenery.innerHTML='<img alt=""><i></i><span></span>';
+   if(route.bg)setImage(scenery.querySelector('img'),route.bg,route.fallback);
+   label.className='mq273-main-journey-label';label.setAttribute('aria-hidden','true');
+   label.innerHTML='<div><small></small><b></b></div><i><span></span></i>';
+   label.querySelector('small').textContent={depart:'冒険出発','chapter-clear':'章クリア・帰還',withdraw:'冒険を中断・帰還'}[route.phase];
+   label.querySelector('b').textContent=route.name;
+   screen.dataset.mqMainJourneyV273=route.phase;screen.prepend(scenery);box.prepend(label);
+ }catch(e){
+   scenery.remove();label.remove();delete screen.dataset.mqMainJourneyV273;
+   return action();
+ }
+ try{return await action();}
+ finally{scenery.remove();label.remove();delete screen.dataset.mqMainJourneyV273;}
+}
+function mqMainJourneyReturnAtHomeV273(){return mqMainJourneyV273(mqMainWinJourneyV273,()=>goHome());}
+
 async function abandonAdventure(){
   if(!adventureRunActive())return;
   const ans=await abandonBannerV155('本当に冒険を諦めますか？\n\n今回得た経験値・G・ダイヤ、\nアイテム・装備とイベント進行は\n冒険開始前の状態に戻ります。',[['冒険を続ける','no','primary'],['諦める','yes','danger']]);
   if(ans!=='yes')return;
   const snap=clone(state.adventure.runSnapshot);if(!snap)return;
-  state.coins=Math.max(0,Number(snap.coins)||0);state.meta={...defaultMeta(),...clone(snap.meta||{})};state.meta.coins=state.coins;state.party=(clone(snap.party)||defaultParty.map(x=>[...x])).map(x=>Array.isArray(x)?[canonicalPlayerId(x[0]),x[1]]:x);state.adventure={...defaultAdventure(),...clone(snap.adventure||{}),runSnapshot:null,checkpoint:null};state.battle=null;state.quest=null;storyBusy=false;storySceneExtras=[];
-  $('#campOverlay').hidden=true;$('#exploreOverlay').hidden=true;$('#storyScene').hidden=true;$('#resultOverlay').hidden=true;saveMeta();saveParty();saveAdventure();state.training.party=state.party.map(x=>[...x]);await goHome();await abandonBannerV155('冒険を諦めました。\n冒険開始前の状態に戻りました。',[['OK','ok']]);
+  const withdrawJourney=mqMainJourneyDescriptorV273('withdraw',currentWorld(),currentArea());
+  const recordRecoveryV270=recoveryRecordTrainingV270({...defaultMeta(),...clone(snap.meta||{})},state.meta);
+  state.coins=Math.max(0,(Number(snap.coins)||0)-recordRecoveryV270.coinSpent);state.meta=recordRecoveryV270.meta;state.meta.coins=state.coins;state.meta.diamonds=Math.max(0,(Number(state.meta.diamonds)||0)-recordRecoveryV270.diamondSpent);state.party=(clone(snap.party)||defaultParty.map(x=>[...x])).map(x=>Array.isArray(x)?[canonicalPlayerId(x[0]),x[1]]:x);state.adventure={...defaultAdventure(),...clone(snap.adventure||{}),runSnapshot:null,checkpoint:null};state.battle=null;state.quest=null;storyBusy=false;storySceneExtras=[];
+  $('#campOverlay').hidden=true;$('#exploreOverlay').hidden=true;$('#storyScene').hidden=true;$('#resultOverlay').hidden=true;saveMeta();saveParty();saveAdventure();state.training.party=state.party.map(x=>[...x]);await mqMainJourneyV273(withdrawJourney,()=>goHome());await abandonBannerV155('冒険を諦めました。\n冒険開始前の状態に戻りました。',[['OK','ok']]);
 }
 
 
@@ -715,7 +755,7 @@ function showTitle(){const c=$('#titleContinueBtn');if(c){c.disabled=!hasGameSav
 function clearGameProgressForNew(){try{for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&key.startsWith('mobQuest')&&!['mobQuestTestSettingsV1'].includes(key))localStorage.removeItem(key);}}catch(_){}}
 async function startNewGame(){
   clearGameProgressForNew();
-  state.party=defaultParty.map(x=>[...x]);state.coins=0;state.meta=defaultMeta();
+  state.party=defaultParty.map(x=>[...x]);state.coins=0;state.meta=defaultMeta();state.meta.introFlowV270=true;
   state.training={party:null,enemySlots:[{id:'boss-hawk',level:8},null,null,null],activeEnemySlot:0,filter:'草原',mode:'menu',programSeason:null};
   state.quest=null;state.adventure=defaultAdventure();state.battle=null;state.speed=1;state.autoBattle=false;state.tavernSwapIndex=null;state.noticeQueue=[];state.noticeBusy=false;
   saveParty();saveMeta();saveAdventure();
@@ -840,8 +880,7 @@ async function grantOpeningStarterSupplies({silent=false}={}){
 }
 async function runOpeningV74(){
   openingSequenceBusy=true;document.body.classList.add('opening-sequence-v78');
-  const prologue=['とある世界のお話','様々な種族が','様々なエリアに','平和に暮らしていた','そんなある日','ある町が魔王軍に襲撃され','姿を消した','モブキングダムの王様','モブスライムキングは','この事態を受け','勇者に魔王討伐を依頼することを決意する','全て揃えると世界が救えるという','伝説のレコード','勇者は集めることが出来るのか','これは','勇者と仲間たち','魔王軍','光と闇','冒険と戦いのお話―'];
-  await openingNarrationSequenceV78(prologue);
+  await showPrologueV270();
   const curtain=document.createElement('div');curtain.className='opening-black-curtain-v76 opening-castle-loader-v118';curtain.innerHTML='<div><small>NOW LOADING</small><b>MOB KINGDOM</b></div>';document.body.appendChild(curtain);showScreen('castle');renderThroneRoom();await waitForOpeningCastleV118();curtain.classList.add('fade');await fixedDelay(760);curtain.remove();
   const king=()=>document.querySelector('[data-castle-actor="king"]');
   await openingCastleSay('モブスライムキング','勇者よ、世界を救ってくれ！',king(),'center');
@@ -871,8 +910,7 @@ async function runOpeningV74(){
   openingSequenceBusy=false;document.body.classList.remove('opening-sequence-v78');
   const splash=document.createElement('div');splash.className='opening-title-splash';splash.innerHTML='<img src="icon/01.png" alt="MOB STORY"><button type="button">NEXT</button>';document.body.appendChild(splash);bindImages(splash);await fixedDelay(3000);splash.classList.add('ready');await new Promise(resolve=>splash.querySelector('button').onclick=resolve);splash.remove();
   state.meta.openingCompleted=true;saveMeta();await goHome();
-  await facilityTalk('大変なことになりましたね..','モブピンク','play/02.png');await facilityTalk('でも精一杯頑張るであります！','モブピンク','play/02.png');await facilityTalk('よろしくお願いします、勇者様！','モブピンク','play/02.png');
-  await homeTutorialSay('ダンジョンのアイコンを押すと冒険に向かいます','adventure');await homeTutorialSay('お城のアイコンを押すとお城へ入れます','castle');await homeTutorialSay('お店の利用や冒険の報告がある時はお城へ向かいましょう','castle');await facilityTalk('その他の機能については冒険しながら慣れていきましょう','モブピンク','play/02.png');await facilityTalk('冒険の始まりであります！','モブピンク','play/02.png');
+  await facilityTalk('勇者様、まずは訓練試合に勝つであります！','モブピンク','play/02.png');
 }
 async function enterTavern(){
   tavernView='menu';renderTavern();
@@ -1279,14 +1317,14 @@ function renderBattleProgramSeasonSelect(){
   ensureBattleProgramMeta();
   state.training.programSeason=null;
   const nextHint=battleProgramNextUnlockHintV114();
-  root.innerHTML=`<section class="panel battle-program-panel"><div class="section-title"><div><small>BATTLE PROGRAM</small><h2>シーズンを選択</h2></div><span class="pill">CLEAR PROGRAM</span></div><p class="panel-note">ストーリーで出会ったモンスターのシーズンだけ出現します。さらにSEASONは順番にCLEARすると解放されます。</p><div class="battle-program-season-grid">${seasons.map(season=>{const cleared=season.programs.filter(p=>battleProgramCleared(p.id)).length,done=battleProgramSeasonClear(season);return`<button class="battle-program-season ${done?'complete':''}" data-program-season="${season.id}" type="button"><span>SEASON ${season.id}</span><b>${season.name}</b><small>${cleared} / ${season.programs.length} CLEAR</small>${done?'<em>COMPLETE</em>':''}</button>`;}).join('')||'<div class="camp-empty-note">ストーリーを進めるとバトルプログラムが解放されます。</div>'}</div><div class="battle-program-next-open-v114">${nextHint}</div></section>`;
+  root.innerHTML=`<section class="panel battle-program-panel mq272-bp" data-bp-view="seasons"><div class="mq272-bp-stage" aria-hidden="true"><i></i><i></i><i></i></div><div class="section-title"><div><small>BATTLE PROGRAM</small><h2>シーズンを選択</h2></div><span class="pill">CLEAR PROGRAM</span></div><p class="panel-note">ストーリーで出会ったモンスターのシーズンだけ出現します。さらにSEASONは順番にCLEARすると解放されます。</p><div class="battle-program-season-grid">${seasons.map(season=>{const cleared=season.programs.filter(p=>battleProgramCleared(p.id)).length,done=battleProgramSeasonClear(season);return`<button class="battle-program-season ${done?'complete':''}" data-program-season="${season.id}" type="button"><span>SEASON ${season.id}</span><b>${season.name}</b><small>${cleared} / ${season.programs.length} CLEAR</small>${done?'<em>COMPLETE</em>':''}</button>`;}).join('')||'<div class="camp-empty-note">ストーリーを進めるとバトルプログラムが解放されます。</div>'}</div><div class="battle-program-next-open-v114">${nextHint}</div></section>`;
   $$('[data-program-season]',root).forEach(btn=>btn.onclick=()=>renderBattleProgramList(Number(btn.dataset.programSeason)));
 }
 function renderBattleProgramList(seasonId){
   const root=$('#trainingFeaturePanel'),season=battleProgramSeason(seasonId);if(!root||!season||!battleProgramSeasonUnlockedV114(season.id))return renderBattleProgramSeasonSelect();
   state.training.programSeason=season.id;
   const reward=battleProgramSeasonRewardDataV113(season),clearedCount=season.programs.filter(p=>battleProgramCleared(p.id)).length;
-  root.innerHTML=`<section class="panel battle-program-panel"><div class="section-title"><div><small>BATTLE PROGRAM / SEASON ${season.id}</small><h2>${season.name}</h2></div><button class="battle-program-back" data-program-back type="button">シーズン選択へ</button></div><div class="battle-program-reward"><div><small>SEASON CLEAR REWARD</small><b>${reward?.name||'ITEM'}${reward?.qty>1?` ×${reward.qty}`:''}</b></div><img src="${reward?.image||''}" alt="${reward?.name||''}"><span>${clearedCount}/${season.programs.length}</span></div><div class="battle-program-list">${season.programs.map((program,index)=>{const done=battleProgramCleared(program.id),open=battleProgramProgramUnlockedV114(season,index),first=battleProgramFirstClearRewardV113(program);if(!open)return`<button class="battle-program-card program-locked-v114" type="button" disabled><span class="program-number">PROGRAM ${program.no} / LOCKED</span><div><b>？？？？</b><small>前のPROGRAMをCLEARで解放</small><small class="program-first-reward-v113">初回報酬　？？？</small></div><em>LOCK</em></button>`;const enemyText=program.enemies.map(c=>`${trainingEnemyTemplate(c.id)?.name||c.id} Lv.${c.level}`).join(' / ');return`<button class="battle-program-card ${done?'cleared':''} ${program.midBoss?'mid-boss-program-v113':''}" data-program-id="${program.id}" type="button" ${done?'disabled aria-disabled="true"':''}><span class="program-number">PROGRAM ${program.no}${program.midBoss?' / MID BOSS':''}</span><div><b>${program.label}</b><small>${enemyText}</small><small class="program-first-reward-v113">初回報酬　ダイヤ${first.diamonds} と ${Number(first.coins).toLocaleString()}G</small></div><em>${done?'CLEAR':'挑戦'}</em></button>`;}).join('')}</div></section>`;
+  root.innerHTML=`<section class="panel battle-program-panel mq272-bp" data-bp-view="missions"><div class="mq272-bp-stage" aria-hidden="true"><i></i><i></i><i></i></div><div class="section-title"><div><small>BATTLE PROGRAM / SEASON ${season.id}</small><h2>${season.name}</h2></div><button class="battle-program-back" data-program-back type="button">シーズン選択へ</button></div><div class="battle-program-reward"><div><small>SEASON CLEAR REWARD</small><b>${reward?.name||'ITEM'}${reward?.qty>1?` ×${reward.qty}`:''}</b></div><img src="${reward?.image||''}" alt="${reward?.name||''}"><span>${clearedCount}/${season.programs.length}</span></div><div class="battle-program-list">${season.programs.map((program,index)=>{const done=battleProgramCleared(program.id),open=battleProgramProgramUnlockedV114(season,index),first=battleProgramFirstClearRewardV113(program);if(!open)return`<button class="battle-program-card program-locked-v114" type="button" disabled><span class="program-number">PROGRAM ${program.no} / LOCKED</span><div><b>？？？？</b><small>前のPROGRAMをCLEARで解放</small><small class="program-first-reward-v113">初回報酬　？？？</small></div><em>LOCK</em></button>`;const enemyText=program.enemies.map(c=>`${trainingEnemyTemplate(c.id)?.name||c.id} Lv.${c.level}`).join(' / ');return`<button class="battle-program-card ${done?'cleared':''} ${program.midBoss?'mid-boss-program-v113':''}" data-program-id="${program.id}" type="button" ${done?'disabled aria-disabled="true"':''}><span class="program-number">PROGRAM ${program.no}${program.midBoss?' / MID BOSS':''}</span><div><b>${program.label}</b><small>${enemyText}</small><small class="program-first-reward-v113">初回報酬　ダイヤ${first.diamonds} と ${Number(first.coins).toLocaleString()}G</small></div><em>${done?'CLEAR':'挑戦'}</em></button>`;}).join('')}</div></section>`;
   bindImages(root);
   $('[data-program-back]',root).onclick=renderBattleProgramSeasonSelect;
   $$('[data-program-id]',root).forEach(btn=>btn.onclick=()=>confirmBattleProgram(btn.dataset.programId));
@@ -1300,10 +1338,10 @@ async function confirmBattleProgram(programId){
   await facilityTalk('レッツトレーニング！武運を祈る！','モブコーチ','play/003.png');
   return startBattleProgram(found.season,found.program);
 }
-async function startBattleProgram(season,program){
+async function startBattleProgram(season,program,opt={}){
   if(battleProgramCleared(program?.id)){toast('CLEAR済みのPROGRAMには再挑戦できません');return;}
   markTrainingPlayed();
-  state.quest={type:'program',seasonId:season.id,programId:program.id,programNo:program.no,areaIndex:0,battleIndex:0,battleReady:true,explored:true,campUsed:false,vitals:freshQuestVitals(),finished:false,locked:true,bg:season.bg,fallbackBg:season.fallback,pendingSeasonReward:false,newProgramClear:false};
+  state.quest={type:'program',seasonId:season.id,programId:program.id,programNo:program.no,areaIndex:0,battleIndex:0,battleReady:true,explored:true,campUsed:false,vitals:freshQuestVitals(),finished:false,locked:true,bg:season.bg,fallbackBg:season.fallback,pendingSeasonReward:false,newProgramClear:false,introV270:opt.introV270===true};
   const pop=$('#trainingFeaturePopup');if(pop)pop.hidden=true;
   await startBattleLoaded({mode:'quest',returnScreen:'training',enemyConfigs:program.enemies.map(x=>({...x})),party:state.party,questVitals:state.quest.vitals,bg:season.bg,fallbackBg:season.fallback,bossBattle:false,questType:'program',adventureLabel:`バトルプログラム / ${season.name} / PROGRAM ${program.no}`});
 }
@@ -1342,7 +1380,7 @@ function renderSubquestList(){
 }
 async function confirmSubquest(id){const found=subquestById(id);if(!found||found.quest.pending||subquestCleared(id))return;const {area,quest}=found;if(subquestVisibleQuest(area)?.id!==quest.id)return renderSubquestList();if(!subquestAreaUnlocked(area))return;if(!subquestRequiredReady(area)){await facilityTalk(`このクエストには ${(area.required||[]).map(x=>player(x)?.name||x).join('・')} が必要だ！\n酒場で編成してから挑戦しよう！`,'モブコーチ','play/003.png');return;}await facilityTalk('このクエストでいいかな？','モブコーチ','play/003.png');const ans=await dialog(quest.name,[['はい','yes','primary'],['いいえ','no']],'モブコーチ','play/003.png');if(ans!=='yes')return;await facilityTalk('レッツトレーニング！','モブコーチ','play/003.png');await startSubquest(area,quest);}
 function subquestBg(area){const w=(MOB_DATA.adventureWorlds||[]).find(x=>x.id===area.worldId),a=w?.areas?.[0];return{bg:a?.bg||w?.fieldFallback||'back/sougen.png',fallback:w?.fieldFallback||'back2/02.png'};}
-async function startSubquest(area,quest){markTrainingPlayed();state.quest={type:'subquest',subquestId:quest.id,subquestWorldId:area.worldId,subquestAreaName:area.name,subquestQuestNo:quest.no,subquestQuestName:quest.name,areaIndex:0,battleIndex:0,battleReady:true,campUsed:false,vitals:freshQuestVitals(),finished:false,locked:true,bg:subquestBg(area).bg,fallbackBg:subquestBg(area).fallback};$('#trainingFeaturePopup').hidden=true;renderQuestScreen();showScreen('quest');await runSubquestLines(area,quest.intro||[]);await startQuestBattle();}
+async function startSubquest(area,quest){await mqSubquestJourneyV273(area,quest,"depart");markTrainingPlayed();state.quest={type:'subquest',subquestId:quest.id,subquestWorldId:area.worldId,subquestAreaName:area.name,subquestQuestNo:quest.no,subquestQuestName:quest.name,areaIndex:0,battleIndex:0,battleReady:true,campUsed:false,vitals:freshQuestVitals(),finished:false,locked:true,bg:subquestBg(area).bg,fallbackBg:subquestBg(area).fallback};$('#trainingFeaturePopup').hidden=true;renderQuestScreen();showScreen('quest');await runSubquestLines(area,quest.intro||[]);await startQuestBattle();}
 async function runSubquestLines(area,lines=[]){if(!lines.length)return;const bg=subquestBg(area);showScreen('adventure');setImage($('#adventureBg'),bg.bg,bg.fallback);const sc=$('#storyScene');[...sc.classList].filter(c=>c.startsWith('story-world-')).forEach(c=>sc.classList.remove(c));sc.classList.add(`story-world-${area.worldId}`);storySceneExtras=(area.required||[]).filter(id=>!['yusha','pink'].includes(id));$('#storyGuest').hidden=true;$('#storyGuestGroup').hidden=true;$('#storyBubble').hidden=true;$('#storyNarration').hidden=true;sc.hidden=false;sc.style.visibility='hidden';await renderStoryParty();await nextPaint();sc.style.visibility='visible';for(const row of lines){if(row[0]==='show'){await storyShowGuests(row[1]||[]);continue;}await storySay(row[0],row[1]||'');}await storyHideGuests().catch(()=>{});sc.hidden=true;sc.style.visibility='';$('#storyBubble').hidden=true;$('#storyGuest').hidden=true;storySceneExtras=[];renderQuestScreen();showScreen('quest');}
 function grantSubquestReward(quest){
   if(!quest?.id)return false;const meta=ensureSubquestMeta();if(meta.cleared[quest.id])return false;
@@ -1373,6 +1411,7 @@ async function finishSubquestReturn(){
   if(!found){endQuestToTraining();return;}
   try{await runSubquestLines(found.area,found.quest.post||[]);await showSubquestReward(found.quest);}
   catch(err){console.error('[MOB QUEST] subquest clear recovery',err);grantSubquestReward(found.quest);toast('サブクエスト報酬を受け取りました');}
+  await mqSubquestJourneyV273(found.area,found.quest,'return-clear');
   state.quest=null;state.training.mode='subquest';renderTraining();showScreen('training');const pop=$('#trainingFeaturePopup');if(pop){pop.hidden=false;pop.dataset.mode='subquest';}renderSubquestList();
 }
 function renderTrainingFeature(mode){
@@ -1694,7 +1733,7 @@ async function openStoryScene(worldId,areaIndex=0,layout='default',extras=[]){
 async function closeStoryScene(forceHome=false){
   const sc=$('#storyScene');sc.classList.add('closing');storyTapResolve=null;await fixedDelay(350);sc.hidden=true;sc.style.visibility='';[...sc.classList].filter(c=>c.startsWith('story-world-')).forEach(c=>sc.classList.remove(c));sc.classList.remove('closing','shake','story-layout-party-left');$('#storyGuest').hidden=true;$('#storyGuestGroup').hidden=true;$('#storyGuestGroup').innerHTML='';$('#storyBubble').hidden=true;$('#storyNarration').hidden=true;$('#storyPartyLine').innerHTML='';$('#storyPartyLine').classList.remove('book-hero-away-v214');storySceneExtras=[];
   const advScreen=$('#adventureScreen');if(advScreen)advScreen.classList.remove('story-event-active');const underParty=$('#adventureParty');if(underParty)underParty.hidden=false;
-  if(forceHome){await goHome();}else{renderAdventure();showScreen('adventure');}
+  if(forceHome){await mqMainJourneyReturnAtHomeV273();}else{renderAdventure();showScreen('adventure');}
 }
 function storyAnchor(key){return $(`[data-story-actor="${key}"]`,$('#storyScene'))||($('#storyGuest').dataset.storyActor===key?$('#storyGuest'):null);}
 function storyAnchorRect(anchor){
@@ -2555,7 +2594,7 @@ const AREA_FLAVOR={grassland:['広大な草原が広がっている'],grassland2
 async function showExplorePhase(title,sub='',img='',duration=1050){
   applyAdventureAreaTheme();const ov=$('#exploreOverlay'),load=$('#exploreLoading'),reward=$('#exploreReward');ov.hidden=false;$('#exploreTitle').textContent='探索結果';load.hidden=true;reward.hidden=false;$('#exploreRewardText').textContent=title;$('#exploreRewardSub').textContent=sub||'';const im=$('#exploreRewardImg');if(img){im.hidden=false;im.src=img;bindImage(im);}else im.hidden=true;await fixedDelay(duration);ov.hidden=true;
 }
-async function runExploreDots(){applyAdventureAreaTheme();const ov=$('#exploreOverlay'),load=$('#exploreLoading'),reward=$('#exploreReward');ov.hidden=false;$('#exploreTitle').textContent='勇者一行は周囲を探索した';reward.hidden=true;load.hidden=false;for(let i=0;i<6;i++){const n=i%3+1;$('#exploreDots').textContent='.'.repeat(n);await fixedDelay(220);}load.hidden=true;}
+async function runExploreDots(){if(grassExploreActiveV270){const ov=$('#exploreOverlay');ov.hidden=false;$('#exploreTitle').textContent='草原の手掛かり';$('#exploreLoading').hidden=true;return;}applyAdventureAreaTheme();const ov=$('#exploreOverlay'),load=$('#exploreLoading'),reward=$('#exploreReward');ov.hidden=false;$('#exploreTitle').textContent='勇者一行は周囲を探索した';reward.hidden=true;load.hidden=false;for(let i=0;i<6;i++){const n=i%3+1;$('#exploreDots').textContent='.'.repeat(n);await fixedDelay(220);}load.hidden=true;}
 function makeAmbushConfigs(){const w=currentWorld(),count=w?.id==='grassland'?rint(1,2):rint(2,4),used=[],list=[];for(let i=0;i<count;i++){let t=weightedNormalTemplate(w,used);if(!t)t=weightedNormalTemplate(w,[]);if(!t)break;used.push(t.id);list.push({id:t.id,level:rint(t.levelMin||1,t.levelMax||t.levelMin||1)});}return list;}
 function completeExplorationUnlock(){const enc=createAdventureEncounter();state.adventure.pendingEncounter=enc;state.adventure.battleReady=true;saveAdventure();renderAdventure();}
 async function startExploreAmbush(){const configs=makeAmbushConfigs(),w=currentWorld(),area=currentArea();if(!configs.length){completeExplorationUnlock();return;}$('#exploreOverlay').hidden=true;await startBattleLoaded({mode:'adventure',returnScreen:'adventure',enemyConfigs:configs,party:state.party,useAdventureVitals:true,bg:area.bg,fallbackBg:w.fieldFallback,bossBattle:false,explorationAmbush:true,adventureLabel:`${w.name} 探索遭遇`});}
@@ -2608,7 +2647,7 @@ async function useCampDrink(id){if(areaCampActionUsed('drink'))return narrationD
 function renderCampDrinks(){const p=$('#campSubPanel');$('#campMainMenu').hidden=true;p.hidden=false;const owned=DRINK_SETS.filter(d=>drinkCount(d.id)>0);p.innerHTML=`${campBackButton()}<div class="camp-sub-title"><small>DRINK</small><h3>ドリンクセット</h3></div><div class="camp-inventory">${owned.length?owned.map(d=>`<button data-camp-drink="${d.id}" type="button"><img src="${d.image}" alt="${d.name}"><div><b>${d.name}</b><small>${d.desc}</small></div><em>×${drinkCount(d.id)}</em></button>`).join(''):'<div class="camp-empty-note">所持しているドリンクセットはありません。<br>酒場で購入できます。</div>'}</div>`;bindImages(p);$('[data-camp-back]',p).onclick=renderCampMain;$$('[data-camp-drink]',p).forEach(b=>b.onclick=()=>useCampDrink(b.dataset.campDrink));}
 
 function saveCampCheckpoint(){const cp={worldIndex:state.adventure.worldIndex,areaIndex:state.adventure.areaIndex,battleIndex:state.adventure.battleIndex,battleReady:state.adventure.battleReady,completed:state.adventure.completed,pendingEncounter:clone(state.adventure.pendingEncounter),vitals:clone(state.adventure.vitals),storyFlags:clone(state.adventure.storyFlags||{}),campUsed:clone(state.adventure.campUsed||{}),areaBuff:clone(state.adventure.areaBuff),coins:state.coins,party:clone(state.party),meta:clone(state.meta)};state.adventure.checkpoint=cp;saveAdventure();saveParty();saveMeta();}
-function restoreCampCheckpoint(){const cp=state.adventure.checkpoint,reviveCount=Math.max(Number(state.meta?.firstGrassReviveCount)||0,state.meta?.firstGrassReviveUsed?1:0),starterGrant=!!state.meta?.starterGrantReceived,diamonds=Math.max(0,Number(state.meta?.diamonds)||0);if(cp){state.adventure={...state.adventure,...clone(cp),checkpoint:clone(cp)};state.coins=Number(cp.coins)||0;if(cp.meta){state.meta={...defaultMeta(),...clone(cp.meta)};const restoredReviveCount=Math.max(reviveCount,Number(state.meta?.firstGrassReviveCount)||0,state.meta?.firstGrassReviveUsed?1:0);state.meta.firstGrassReviveCount=Math.min(2,restoredReviveCount);state.meta.firstGrassReviveUsed=state.meta.firstGrassReviveCount>0;if(starterGrant)state.meta.starterGrantReceived=true;state.meta.diamonds=Math.max(diamonds,Number(state.meta.diamonds)||0);state.meta.coins=state.coins;saveMeta();}if(Array.isArray(cp.party)){state.party=clone(cp.party).map(x=>Array.isArray(x)?[canonicalPlayerId(x[0]),x[1]]:x);saveParty();}}else state.adventure=defaultAdventure();saveAdventure();}
+function restoreCampCheckpoint(){const cp=state.adventure.checkpoint,reviveCount=Math.max(Number(state.meta?.firstGrassReviveCount)||0,state.meta?.firstGrassReviveUsed?1:0),starterGrant=!!state.meta?.starterGrantReceived,diamonds=Math.max(0,Number(state.meta?.diamonds)||0);if(cp){state.adventure={...state.adventure,...clone(cp),checkpoint:clone(cp)};state.coins=Number(cp.coins)||0;if(cp.meta){const recordRecoveryV270=recoveryRecordTrainingV270({...defaultMeta(),...clone(cp.meta)},state.meta);state.meta=recordRecoveryV270.meta;state.coins=Math.max(0,state.coins-recordRecoveryV270.coinSpent);state.meta.diamonds=Math.max(0,(Number(state.meta.diamonds)||0)-recordRecoveryV270.diamondSpent);const restoredReviveCount=Math.max(reviveCount,Number(state.meta?.firstGrassReviveCount)||0,state.meta?.firstGrassReviveUsed?1:0);state.meta.firstGrassReviveCount=Math.min(2,restoredReviveCount);state.meta.firstGrassReviveUsed=state.meta.firstGrassReviveCount>0;if(starterGrant)state.meta.starterGrantReceived=true;state.meta.diamonds=Math.max(diamonds,Number(state.meta.diamonds)||0);state.meta.coins=state.coins;saveMeta();}if(Array.isArray(cp.party)){state.party=clone(cp.party).map(x=>Array.isArray(x)?[canonicalPlayerId(x[0]),x[1]]:x);saveParty();}}else state.adventure=defaultAdventure();saveAdventure();}
 
 function growthValue(lv,curve){lv=clamp(Number(lv)||1,1,120);const [v1,v99,v120=v99]=curve;if(lv<=99){const t=(lv-1)/98;return Math.round(v1+(v99-v1)*t);}const t=(lv-99)/21;return Math.round(v99+(v120-v99)*t);}
 function rawBaseStats(p,lv){const t=TEMP_BALANCE.playerTargets?.[p.id];if(!t){const old=TEMP_BALANCE.playerGrowth[p.id],b=TEMP_BALANCE.base;return{maxHp:Math.round(b.hp+old.hp*lv),maxMp:Math.min(999,Math.round(b.mp+old.mp*lv)),atk:Math.round(b.atk+old.atk*lv),mag:Math.round(b.mag+old.mag*lv),def:Math.round(b.def+old.def*lv),res:Math.round(b.res+old.res*lv),spd:Math.round(b.spd+old.spd*lv)};}return{maxHp:growthValue(lv,t.hp),maxMp:Math.min(999,growthValue(lv,t.mp)),atk:growthValue(lv,t.atk),mag:growthValue(lv,t.mag),def:growthValue(lv,t.def),res:growthValue(lv,t.res),spd:growthValue(lv,t.spd)};}
@@ -3179,9 +3218,10 @@ function defaultMagicFor(a){const element=normalizeElement(a.attribute),all=MOB_
 async function performMagic(a,skill=null,auto=false){
   const chosen=skill?.id?skill:defaultMagicFor(a);if(!chosen)return false;const element=normalizeElement(chosen.element||a.attribute),cut=clamp(weaponMagicMpCut(a,element)+Number((a.figureEffects||figureEffectsFor(a.id)).mpCut||0),0,.8),cost=Math.max(0,Math.ceil((chosen.cost||0)*(1-cut))),freeChance=weaponMagicFreeChance(a,element),free=freeChance>0&&Math.random()<freeChance;
   if(a.mpNow<(free?0:cost)){notice('MPが足りない！','danger');return false;}if(!free)a.mpNow-=cost;else notice('武器特性 / 消費MP 0！','buff',520);
-  const magicReady=preloadAssets(chosen.frames||[]);await actionCutin(`${a.name}の${chosen.name}！`,'system',620);await magicReady;const prev=state.battle.weaponAttackContext;state.battle.weaponAttackContext={normal:false,element};
+  const recordArtV270=getRecordArtInfo(a,chosen.id),magicReady=preloadAssets(chosen.frames||[]);await recordActionCutinV270(a,chosen,recordArtV270);await magicReady;const prev=state.battle.weaponAttackContext;state.battle.weaponAttackContext={normal:false,element};
   try{
-    if(chosen.target==='all'||a.bookHeroAllAoe||(a.figureEffects||figureEffectsFor(a.id)).magicAoe){await skillSprite(chosen.frames,'enemy-all',chosen.mode);await playerAoeDamage(a,chosen.power,'magic',0);}
+    if(recordArtV270&&chosen.target==='all'){await skillSprite(chosen.frames,a.id,chosen.mode);await recordAoeV270(a,chosen,recordArtV270);}
+    else if(chosen.target==='all'||a.bookHeroAllAoe||(a.figureEffects||figureEffectsFor(a.id)).magicAoe){await skillSprite(chosen.frames,'enemy-all',chosen.mode);await playerAoeDamage(a,chosen.power,'magic',0);}
     else{const targetBefore=targetEnemy();await skillSprite(chosen.frames,'enemy',chosen.mode);applyEnemyDamage(a,chosen.power,'magic');const darkHeal=weaponDarkMagicHitHeal(a);if(darkHeal>0&&String(targetBefore?.attribute||'').includes('闇')&&!a.dead){const h=heal(a,darkHeal);if(h)notice(`武器特性 / HP +${h}`,'heal',520);}const rep=weaponFollowupSpec(a,'magicFollowup',element);if(rep.chance>0&&targetEnemy()?.hp>0&&Math.random()<rep.chance){notice('武器特性 / 追撃魔法！','buff',520);await skillSprite(chosen.frames,'enemy',chosen.mode);applyEnemyDamage(a,chosen.power*(rep.power||.5),'magic');}if(false&&a.id==='jessie'&&element==='雷'&&targetEnemy()?.hp>0&&passiveChance(.50)){await passiveBeat(a,'ダブルサンダー！');await skillSprite(chosen.frames,'enemy',chosen.mode);applyEnemyDamage(a,chosen.power*.9,'magic');await fixedDelay(600);}}
   }finally{state.battle.weaponAttackContext=prev;}await delay(auto?260:360);return true;
 }
@@ -3592,6 +3632,7 @@ function finishBattle(win){
     persistQuestVitals();
     if(win){reward=applyQuestRewards(b);advanceQuestAfterWin();}
   }
+  if(b.mode==='quest'&&state.quest?.type==='program')b.programStandardRewardV270={coins:reward.coin,exp:reward.exp};
   const summary=battleEnemySummary(b)||'ENEMY';
   $('#resultOverlay').classList.toggle('victory',!!win);$('#resultTitle').textContent=win?'VICTORY':'DEFEAT';
   $('#resultKicker').textContent=b.mode==='adventure'?(b.config?.adventureLabel||`${currentWorld()?.name||'冒険'} BATTLE`):b.mode==='quest'?questTitleText():'TRAINING RESULT';
@@ -3788,22 +3829,31 @@ async function askInnRest(){
   f.classList.remove('dark');await fixedDelay(650);f.hidden=true;if(label)label.textContent='';
 }
 function renderMobShopRoom(){
-  castleView='shop';setCastleBackground('back/king2.png','back2/003.png');setCastleHeader('MOB SHOP','MOB SHOP','ITEM');
+  castleView='shop';setCastleBackground('assets/mq272-mob-shop.webp','back/king2.png');setCastleHeader('MOB SHOP','MOB SHOP','冒険道具');
   const root=$('#castleContent');root.className='page-scroll nav-spacer castle-content castle-room-view mobshop-room-view';
-  root.innerHTML=`<section class="castle-room-stage mobshop-stage"><div class="mobshop-host"><img src="play/005.png" alt="モブマテリア"><div><small>SHOP MASTER</small><b>モブマテリア</b></div></div><button class="castle-shop-open" data-open-castle-shop type="button"><img src="icon/20.png" alt=""><b>アイテムを見る</b></button>${castleHomeButton()}</section>`;
+  root.innerHTML=`<section class="castle-room-stage mobshop-stage mq272-shop-room" aria-label="モブショップの店内"><div class="mq272-shop-sign"><small>ADVENTURE SUPPLIES</small><b>MOB SHOP</b></div><div class="mobshop-host mq272-shopkeeper"><img src="play/005.png" alt=""><div><small>店主</small><b>モブマテリア</b></div></div><div class="mq272-shop-door"><button class="castle-shop-open" data-open-castle-shop type="button"><img src="assets/mq272-shop-basket.svg" alt=""><span><strong>冒険道具の棚を見る</strong><small>商品・値段を確認</small></span></button>${castleHomeButton("mq272-shop-return")}</div></section>`;
   bindImages(root);bindCastleContentEvents();
 }
 async function enterMobShop(){
-  renderMobShopRoom();await facilityTalk('いらっしゃい！たくさん買って行ってくれ♪','モブマテリア','play/005.png');openCastleShopPopup();
+  renderMobShopRoom();await facilityTalk('いらっしゃい！たくさん買って行ってくれ♪','モブマテリア','play/005.png');$('[data-open-castle-shop]')?.focus({preventScroll:true});
 }
 function renderCastleShopGrid(){
   const root=$('#castleShopGrid'),coin=$('#castleShopCoins');if(!root)return;if(coin)coin.textContent=`${state.coins.toLocaleString()} G`;
   const goods=[...GAME_ITEMS.filter(it=>Number(it.id)>=1&&Number(it.id)<=18),itemData('mob-tent')].filter(Boolean);
-  root.innerHTML=goods.map((it,i)=>`<button class="castle-shop-item wood-${i%2?'blue':'pink'}" data-buy-castle-item="${it.id}" type="button"><img src="${it.image}" alt="${it.name}"><div><b>${it.name}</b><small>${itemEffectText(it)}</small><em>${it.price.toLocaleString()}G / 所持 ${itemCount(it.id)}</em></div></button>`).join('');
+  const aisles=[
+    ['life','HP回復','ライフゼリー',it=>it.type==='hp'],
+    ['magic','MP回復','マジックラムネ',it=>it.type==='mp'],
+    ['care','治療・特殊回復','カプセル・ビスケットなど',it=>!['hp','mp','battleBuff'].includes(it.type)&&Number(it.id)<=18],
+    ['field','戦闘・旅の備え','強化カプセル・キャンプ用品',it=>it.type==='battleBuff'||it.id==='mob-tent']
+  ];
+  root.innerHTML=aisles.map(([tone,label,sub,match])=>{
+    const row=goods.filter(match);
+    return row.length?`<section class="mq272-shop-shelf" data-aisle="${tone}" aria-label="${label}"><h3>${label}<small>${sub}</small></h3><div class="mq272-stock-row">${row.map(it=>`<button class="castle-shop-item mq272-stock-item" data-buy-castle-item="${it.id}" type="button"><span class="mq272-stock-art"><img src="${it.image}" alt=""></span><span class="mq272-stock-copy"><b>${it.name}</b><small>${itemEffectText(it)}</small></span><span class="mq272-stock-tags"><strong>${it.price.toLocaleString()} G</strong><em>手持ち ${itemCount(it.id)}</em></span></button>`).join('')}</div></section>`:'';
+  }).join('');
   bindImages(root);$$('[data-buy-castle-item]',root).forEach(btn=>btn.onclick=()=>openCastleQtyPopup(btn.dataset.buyCastleItem));
 }
-function openCastleShopPopup(){renderCastleShopGrid();$('#castleShopPopup').hidden=false;}
-function closeCastleShopPopup(){closeCastleQtyPopup();$('#castleShopPopup').hidden=true;}
+function openCastleShopPopup(){renderCastleShopGrid();$('#castleShopPopup').hidden=false;$('#castleShopCloseBtn')?.focus({preventScroll:true});}
+function closeCastleShopPopup(){closeCastleQtyPopup(false);const shop=$('#castleShopPopup');const visible=shop&&!shop.hidden;if(shop)shop.hidden=true;if(visible)$('[data-open-castle-shop]')?.focus({preventScroll:true});}
 function renderCastleQtyPopup(){
   const it=itemData(castleQtyState.itemId),popup=$('#castleQtyPopup');if(!it||!popup)return;
   const qty=Math.max(1,Math.min(99,Number(castleQtyState.qty)||1));castleQtyState.qty=qty;
@@ -3817,9 +3867,10 @@ function renderCastleQtyPopup(){
 }
 function openCastleQtyPopup(id){
   const it=itemData(id);if(!it||Number(it.id)>18)return;
-  castleQtyState={itemId:String(id),qty:1};renderCastleQtyPopup();$('#castleQtyPopup').hidden=false;
+  castleQtyState={itemId:String(id),qty:1};renderCastleQtyPopup();$('#castleQtyPopup').hidden=false;$('#castleQtyCloseBtn')?.focus({preventScroll:true});
 }
-function closeCastleQtyPopup(){const popup=$('#castleQtyPopup');if(popup)popup.hidden=true;castleQtyState={itemId:null,qty:1};}
+function closeCastleQtyPopup(restore=true){const popup=$('#castleQtyPopup'),old=castleQtyState.itemId,visible=popup&&!popup.hidden;if(popup)popup.hidden=true;castleQtyState={itemId:null,qty:1};if(visible&&restore!==false&&old)focusMobShopItemV272(old);}
+function focusMobShopItemV272(id){const button=$$('#castleShopGrid [data-buy-castle-item]').find(b=>b.dataset.buyCastleItem===String(id));button?.focus({preventScroll:true});}
 function changeCastleQty(delta){if(!castleQtyState.itemId)return;castleQtyState.qty=Math.max(1,Math.min(99,(Number(castleQtyState.qty)||1)+delta));renderCastleQtyPopup();}
 async function buyCastleItemQty(){
   const it=itemData(castleQtyState.itemId);if(!it||Number(it.id)>18)return;
@@ -3833,12 +3884,12 @@ function renderRecordRoom(){
   root.innerHTML=`<section class="castle-room-stage record-stage"><div class="record-room-lock"><img src="icon/21.png" alt="レコードルーム"><b>LOCKED</b><p>レコードルームはまだ利用できません。</p></div>${castleHomeButton()}</section>`;bindImages(root);bindCastleContentEvents();
 }
 async function openCastleRoom(room){
-  const assets={throne:['back/king1.png','play/007.png','play/008.png'],inn:['back/king3.png','play/006.png'],shop:['back/king2.png','play/005.png','icon/20.png'],records:['back/king4.png','icon/21.png'],smith:['back/gonzo.png','play/002.png','icon/23.png']}[room]||['back2/003.png'];
+  const assets={throne:['back/king1.png','play/007.png','play/008.png'],inn:['back/king3.png','play/006.png'],shop:['assets/mq272-mob-shop.webp','play/005.png','assets/mq272-shop-basket.svg'],records:['back/king4.png','icon/21.png'],smith:['back/gonzo.png','play/002.png','icon/23.png']}[room]||['back2/003.png'];
   showScreen('loading');$('#loadingText').textContent='施設へ移動しています…';$('#loadingBar').style.width='35%';const detail=$('#loadingDetail');if(detail)detail.textContent='CASTLE ROOM';await preloadAssetsSafe(assets,1000);$('#loadingBar').style.width='100%';if(detail)detail.textContent='READY';
   if(room==='throne')renderThroneRoom();else if(room==='inn')renderInnRoom();else if(room==='shop')renderMobShopRoom();else if(room==='smith'){await openBlacksmithFacility();return;}else if(room==='records')renderRecordRoom();else{renderCastle();}
   showScreen('castle');await nextPaint();await nextPaint();
   if(room==='inn')await facilityTalk('ようこそ！自由に休んでいってね！','モブミータ','play/006.png');
-  if(room==='shop'){await facilityTalk('いらっしゃい！たくさん買って行ってくれ♪','モブマテリア','play/005.png');openCastleShopPopup();}
+  if(room==='shop'){await facilityTalk('いらっしゃい！たくさん買って行ってくれ♪','モブマテリア','play/005.png');$('[data-open-castle-shop]')?.focus({preventScroll:true});}
 }
 async function returnCastleMenu(){
   closeCastleShopPopup();closeBlacksmithPopup();
@@ -3947,7 +3998,7 @@ function bindEvents(){
   $('#campCloseBtn').onclick=closeCamp;$$('[data-camp-action]').forEach(b=>b.onclick=()=>{const a=b.dataset.campAction;if(a==='tent')useCampTent();else if(a==='chair')useCampChair();else if(a==='party')renderCampPartyMenu();else renderCampDrinks();});
   $('#attackBtn').onclick=()=>act('attack');$('#skillBtn').onclick=()=>openSkillMenu('magic');$('#specialBtn').onclick=()=>openSkillMenu('special');$('#ultimateBtn').onclick=()=>openSkillMenu('ultimate');$('#defendBtn').onclick=()=>act('defend');$('#itemBtn').onclick=openItemMenu;$('#escapeBtn').onclick=escapeAttempt;$('#switchBtn').onclick=openSwitchMenu;$$('[data-close-sheet]').forEach(b=>b.onclick=()=>{$('#skillMenu').hidden=true;});
   $('#autoBtn').onclick=()=>{const b=state.battle;if(!b||b.finished)return;b.auto=!b.auto;state.autoBattle=b.auto;saveAutoBattlePreference(state.autoBattle);$('#autoBtn').classList.toggle('active',b.auto);$('#autoBtn').textContent=b.auto?'AUTO ON':'AUTO';if(b.auto&&!b.busy&&activeAlly())autoAct();};$('#speedBtn').onclick=()=>{const speeds=state.test?.enabled?[1,1.5,2,5]:[1,1.5,2];let i=speeds.indexOf(state.speed);if(i<0)i=0;state.speed=speeds[(i+1)%speeds.length];$('#speedBtn').textContent=`×${state.speed}`;};
-  $('#resultRetryBtn').onclick=resetTrainingBattle;$('#resultSetupBtn').onclick=async()=>{if(!state.battle)return;const b=state.battle;$('#resultOverlay').hidden=true;if(b.mode==='adventure'){renderAdventure();showScreen('adventure');if(b.config?.explorationAmbush){if(b.resultWin)completeExplorationUnlock();else{renderAdventure();showScreen('adventure');}return;}if(state.adventure.pendingPostStory)await runPendingPostStory(!!b.config?.returnHomeAfterAreaClear,!!b.config?.returnHomeAfterAreaClear);if(b.config?.returnHomeAfterAreaClear){await goHome();return;}renderAdventure();showScreen('adventure');return;}if(b.mode==='quest'){if(state.quest?.type==='program'){await finishBattleProgramReturn(!!b.resultWin);return;}if(state.quest?.type==='subquest'){if(b.resultWin){await finishSubquestReturn();return;}endQuestToTraining();return;}if(!b.resultWin){endQuestToTraining();return;}if(state.quest?.finished){toast('4 AREA CLEAR！');endQuestToTraining();return;}renderQuestScreen();showScreen('quest');return;}renderTraining();showScreen('training');};
+  $('#resultRetryBtn').onclick=resetTrainingBattle;$('#resultSetupBtn').onclick=async()=>{if(!state.battle)return;const b=state.battle;$('#resultOverlay').hidden=true;if(b.mode==='adventure'){renderAdventure();showScreen('adventure');if(b.config?.explorationAmbush){if(b.resultWin)completeExplorationUnlock();else{renderAdventure();showScreen('adventure');}return;}const previousJourney=mqMainWinJourneyV273;const route=mqMainJourneyWinV273(b,state.adventure.awaitingReport);if(route&&b.mq273ReturnBusy)return;if(route)b.mq273ReturnBusy=true;mqMainWinJourneyV273=route;try{if(state.adventure.pendingPostStory)await runPendingPostStory(!!b.config?.returnHomeAfterAreaClear,!!b.config?.returnHomeAfterAreaClear);if(b.config?.returnHomeAfterAreaClear){await mqMainJourneyReturnAtHomeV273();return;}}finally{if(mqMainWinJourneyV273===route)mqMainWinJourneyV273=previousJourney;if(route)delete b.mq273ReturnBusy;}renderAdventure();showScreen('adventure');return;}if(b.mode==='quest'){if(state.quest?.type==='program'){await finishBattleProgramReturn(!!b.resultWin);return;}if(state.quest?.type==='subquest'){if(b.resultWin){await finishSubquestReturn();return;}const route=subquestById(state.quest.subquestId);if(route)await mqSubquestJourneyV273(route.area,route.quest,'return-retry');endQuestToTraining();return;}if(!b.resultWin){endQuestToTraining();return;}if(state.quest?.finished){toast('4 AREA CLEAR！');endQuestToTraining();return;}renderQuestScreen();showScreen('quest');return;}renderTraining();showScreen('training');};
   $('#inventoryCloseBtn').onclick=closeInventory;$('#inventoryOverlay').addEventListener('click',e=>{if(e.target===$('#inventoryOverlay'))closeInventory();});$$('[data-inventory-tab]').forEach(b=>b.onclick=()=>{inventoryTab=b.dataset.inventoryTab;renderInventory();});$('#playerDetailCloseBtn').onclick=closePlayerDetail;$('#playerDetailOverlay').addEventListener('click',e=>{if(e.target===$('#playerDetailOverlay'))closePlayerDetail();});
   $('#settingsCloseBtn').onclick=closeSettings;
   $('#testModeToggle').onclick=()=>{state.test.enabled=!state.test.enabled;if(!state.test.enabled){state.test.fast5=false;state.test.exp3=false;if(state.speed===5)state.speed=1;if(state.training.mode==='test')state.training.mode='menu';}saveTestSettings();renderSettings();if(screens.training.classList.contains('active'))renderTraining();toast(state.test.enabled?'テストモード ON':'テストモード OFF');};
@@ -4756,12 +4807,58 @@ function globalVisibleSubquestV93(){
   }
   return null;
 }
+/* MQ_SUBQUEST_COMIC_V273: route presentation only. Data gates, confirmation and records stay unchanged. */
+const mqSubquestEscV273 = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+}[c]));
+let mqSubquestDialogBusyV273=false;
 renderSubquestList=function(){
-  const root=$('#trainingFeaturePanel');if(!root)return;ensureSubquestMeta();const found=globalVisibleSubquestV93();
-  const body=found?(()=>{const a=found.area,q=found.quest,requiredReady=subquestRequiredReady(a);return`<section class="subquest-area-block"><header><b>${a.name}</b><small>NEXT QUEST</small></header><div><button class="subquest-card" data-subquest-id="${q.id}" type="button"><img src="icon/24.png" alt=""><span><small>QUEST ${q.no}</small><b>${q.name}</b><em>${requiredReady?'挑戦可能':`必須：${(a.required||[]).map(id=>player(id)?.name||id).join('・')}`}</em></span></button></div></section>`;})():'<div class="camp-empty-note subquest-empty-v118">現在挑戦できるサブクエストはありません。</div>';
-  root.innerHTML=`<section class="panel subquest-panel"><div class="section-title"><div><small>SUB QUEST</small><h2>サブクエスト</h2></div><span class="pill">一度限り</span></div><div class="subquest-area-list">${body}</div></section>`;
-  bindImages(root);$$('[data-subquest-id]',root).forEach(b=>b.onclick=()=>confirmSubquest(b.dataset.subquestId));
+  const root=$('#trainingFeaturePanel'); if(!root)return;
+  ensureSubquestMeta();
+  const found=globalVisibleSubquestV93(), esc=mqSubquestEscV273;
+  const body=found?(()=>{
+    const {area,quest}=found, ready=subquestRequiredReady(area);
+    const required=(area.required||[]).map(id=>player(id)?.name||id).join('・');
+    return `<article class="mq273-comic"><header><span>${esc(area.name)}</span><span>第 ${esc(quest.no)} 話</span></header>
+      <button class="mq273-comic-panel" data-subquest-id="${esc(quest.id)}" type="button">
+        <span class="mq273-ink-landscape" aria-hidden="true"><img class="mq273-comic-backdrop" alt=""><i></i></span>
+        <span class="mq273-comic-caption"><small>今回の依頼</small><strong>${esc(quest.name)}</strong></span>
+        <span class="mq273-comic-cta">${ready?'依頼を読む ›':'編成条件を確認 ›'}</span>
+      </button>
+      <footer><span>${ready?'挑戦可能':`必須：${esc(required)}`}</span><span>冒険手帖</span></footer></article>`;
+  })():'<p class="mq273-comic-empty">現在挑戦できるサブクエストはありません。</p>';
+  root.innerHTML=`<section class="mq273-quest-book" aria-label="サブクエスト"><div class="mq273-book-meta"><span>冒険の記録</span><b>一度限り</b></div>${body}<div class="mq273-book-bottom" aria-hidden="true"><span></span>◆<span></span></div></section>`;
+  if(!found)return;
+  const bg=subquestBg(found.area);
+  setImage($('.mq273-comic-backdrop',root),bg.bg,bg.fallback);
+  const btn=$('[data-subquest-id]',root);
+  btn.onclick=async()=>{
+    if(mqSubquestDialogBusyV273)return;
+    mqSubquestDialogBusyV273=true;
+    try{await confirmSubquest(btn.dataset.subquestId);}finally{mqSubquestDialogBusyV273=false;}
+  };
 };
+function mqSubquestJourneyV273(area,quest,phase){
+  if(!area||!quest||!document.body||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return Promise.resolve();
+  const depart=phase==='depart', clear=phase==='return-clear';
+  const stage=document.createElement('aside');
+  stage.className='mq273-journey';stage.dataset.phase=phase;stage.setAttribute('aria-hidden','true');
+  stage.innerHTML='<div class="mq273-journey-pane"><div class="mq273-journey-world"><img alt=""></div><div class="mq273-journey-map"><div class="mq273-journey-contour"></div><div class="mq273-journey-route"><i></i></div><div class="mq273-journey-copy"><small></small><strong></strong><span></span></div></div></div>';
+  const bg=subquestBg(area);setImage($('img',stage),bg.bg,bg.fallback);
+  $('.mq273-journey-copy small',stage).textContent=depart?'冒険出発':clear?'任務完了・帰還':'トレーニングへ帰還';
+  $('.mq273-journey-copy strong',stage).textContent=quest.name;
+  $('.mq273-journey-copy span',stage).textContent=area.name;
+  // Avoid a presentational error leaving an adventure awaiting a never-ending animation.
+  try{
+    const card=$('.mq273-journey-pane',stage); document.body.append(stage);
+    return new Promise(resolve=>{
+      let timer;
+      const finish=()=>{clearTimeout(timer);stage.remove();resolve();};
+      timer=setTimeout(finish,900);
+      card.addEventListener('animationend',e=>{if(e.target===card&&e.animationName==='mq273-journey-inout')finish();});
+    });
+  }catch{stage.remove();return Promise.resolve();}
+}
 
 /* Ensure the required-party warning uses a real line break, never the literal characters "\\n". */
 const _confirmSubquestV93Base=confirmSubquest;
@@ -7293,10 +7390,10 @@ travelTo=async function(target,text,after){
 goHome=async function(){await loadingWithAssets('HOMEを準備しています…',['back/rpgmain.png','icon/01.png']);await renderHome();showScreen('home');if(window.__mobBootGuard){clearTimeout(window.__mobBootGuard);window.__mobBootGuard=null;}};
 const _openCastleRoomV123Base=openCastleRoom;
 openCastleRoom=async function(room){
-  const assets={throne:['back/king1.png','play/007.png','play/008.png'],inn:['back/king3.png','play/006.png'],shop:['back/king2.png','play/005.png','icon/20.png'],records:['back/king4.png','icon/21.png'],smith:['back/gonzo.png','play/002.png','icon/23.png']}[room]||['back2/003.png'];
+  const assets={throne:['back/king1.png','play/007.png','play/008.png'],inn:['art/facilities-v272/inn-night.webp','art/facilities-v272/inn-dawn.webp','play/006.png'],shop:['assets/mq272-mob-shop.webp','play/005.png','assets/mq272-shop-basket.svg'],records:['back/king4.png','icon/21.png'],smith:['back/gonzo.png','play/002.png','icon/23.png']}[room]||['back2/003.png'];
   await loadingWithAssets('施設へ移動しています…',assets);
-  if(room==='throne')renderThroneRoom();else if(room==='inn')renderInnRoom();else if(room==='shop')renderMobShopRoom();else if(room==='smith'){await openBlacksmithFacility();return;}else if(room==='records')renderRecordRoom();else renderCastle();
-  showScreen('castle');await nextPaint();await nextPaint();if(room==='inn')await facilityTalk('ようこそ！自由に休んでいってね！','モブミータ','play/006.png');if(room==='shop'){await facilityTalk('いらっしゃい！たくさん買って行ってくれ♪','モブマテリア','play/005.png');openCastleShopPopup();}
+  if(room==='throne')renderThroneRoom();else if(room==='inn')await renderInnRoom();else if(room==='shop')renderMobShopRoom();else if(room==='smith'){await openBlacksmithFacility();return;}else if(room==='records')renderRecordRoom();else renderCastle();
+  showScreen('castle');await nextPaint();await nextPaint();if(room==='shop'){await facilityTalk('いらっしゃい！たくさん買って行ってくれ♪','モブマテリア','play/005.png');$('[data-open-castle-shop]')?.focus({preventScroll:true});}
 };
 
 /* Heavy collection screens: decode what is about to be shown before exposing the UI. */
@@ -7445,7 +7542,7 @@ openHomeAction=function(action){
   if(state.adventure?.awaitingReport){syncAdventureReportLock();return dialog('王様へ報告に行きましょう！',[['OK','ok','primary']],'ADVENTURE');}
   if(!adventureEntryUnlocked())return dialog('まずはトレーニングへ向かいましょう！',[['OK','ok']],'SYSTEM');
   const w=currentWorld();
-  return (async()=>{const v=await adventureDepartureCardV126(w);if(v!=='yes')return;if(state.adventure?.awaitingReport)return openHomeAction('adventure');ensureAdventureRunSnapshot();await travelTo('adventure',`${w?.name||'草原'}へ出発です！`,renderAdventure);await handleAdventureEntry();})();
+  return (async()=>{const v=await adventureDepartureCardV126(w);if(v!=='yes')return;if(state.adventure?.awaitingReport)return openHomeAction('adventure');const fresh=!adventureRunActive();ensureAdventureRunSnapshot();const route=fresh?mqMainJourneyDescriptorV273('depart',w,currentArea()):null;await mqMainJourneyV273(route,()=>travelTo('adventure',`${w?.name||'草原'}へ出発です！`,renderAdventure));await handleAdventureEntry();})();
 };
 
 const CASTLE_REPORT_PLAYER_KEYS_V126={pink:'pink',desert:'desert',denden:'denden',money:'money',nyoro:'nyoro',nekoku:'nekoku',jessie:'jessie',tetsu:'tetsu',riro:'riro'};
@@ -10069,9 +10166,86 @@ requestAnimationFrame(updateFacilityHelpFabV150);
 
 
 /* v155: September 9 facility dialogue and visible soul transfer. */
+async function showTrainingCoachDialogV271(text,ov,el){
+ const host=$('#trainingScreen .coach-host'),header=$('#trainingScreen .page-header');
+ if(!host||!ov||!el)return;
+ ov.classList.add('training-coach-dialog-v271');
+ document.body.classList.add('training-coach-speaking-v271');
+ const place=()=>{
+   const a=host.getBoundingClientRect(), b=ov.getBoundingClientRect();
+   const minTop=(header?.getBoundingClientRect().bottom||0)+4;
+   ov.style.setProperty('--coach-dialog-top',Math.max(4,minTop-b.top,a.top-b.top+6)+'px');
+   ov.style.setProperty('--coach-dialog-left',Math.max(8,a.left-b.left+6)+'px');
+   ov.style.setProperty('--coach-dialog-area',Math.max(120,a.width-12)+'px');
+ };
+ const clean=String(text??'').replace(/[ 	]*\r?\n[ 	]*/g,'').trim();
+ const fit=()=>{
+   ov.style.removeProperty('--coach-bubble-width');
+   el.textContent=clean;
+   place();
+   const body=el.parentElement, style=getComputedStyle(body);
+   const padding=['borderLeftWidth','borderRightWidth','paddingLeft','paddingRight'].reduce((n,k)=>n+(parseFloat(style[k])||0),0);
+   const slot=Math.max(100,host.getBoundingClientRect().width-12-(ov.querySelector('.dialog-card > img')?.getBoundingClientRect().width||42)-7-padding-2);
+   const spoken={
+     'やあ！僕はモブコーチ！':['やあ！僕は','モブコーチ！'],
+     'トレーニングを担当している！':['トレーニングを','担当している！'],
+     'たくさん戦ってどんどんレベルアップしよう！':['たくさん戦って','どんどんレベルアップ','しよう！'],
+     'レッツトレーニング！':['レッツ','トレーニング！'],
+     'やあ！レッツトレーニングだ！':['やあ！レッツ','トレーニングだ！'],
+     'いつでも待ってるよ！レッツトレーニング！':['いつでも待ってるよ！','レッツトレーニング！']
+   }[clean];
+   const widthOf=x=>dialogueMeasureV150(x,el);
+   if(spoken){
+     const parts=widthOf(clean)<=slot?[clean]:spoken.flatMap(piece=>widthOf(piece)<=slot?[piece]:dialogueSplitLineV150(piece,slot,el));
+     if(parts.every(text=>widthOf(text)<=slot+1)){
+       const widest=Math.max(...parts.map(widthOf),dialogueMeasureV150($('#dialogSpeaker').textContent,$('#dialogSpeaker')));
+       renderDialogLinesV151(el,parts.join('\n'));
+       ov.style.setProperty('--coach-bubble-width',Math.ceil(widest+padding+2)+'px');
+       return;
+     }
+   }
+   const node=el.firstChild;if(!node)return;
+   const range=document.createRange(),lines=[];
+   // Derive the lines from the actual glyph positions: honor Japanese browser
+   // wrapping, then shrink the panel to the longest line without reflowing it.
+   let offset=0;
+   const glyphs=typeof Intl.Segmenter==='function'
+     ? Array.from(new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(clean),g=>g.segment)
+     : Array.from(clean);
+   for(const glyph of glyphs){
+     range.setStart(node,offset);offset+=glyph.length;range.setEnd(node,offset);
+     const r=range.getBoundingClientRect();
+     let line=lines.at(-1);
+     if(!line||Math.abs(line.y-r.top)>2){line={y:r.top,text:'',left:r.left,right:r.right};lines.push(line);}
+     line.text+=glyph;line.left=Math.min(line.left,r.left);line.right=Math.max(line.right,r.right);
+   }
+   if(lines.length<2)return;
+   const borderAndPadding=padding;
+   const widest=Math.max(...lines.map(l=>l.right-l.left),dialogueMeasureV150($('#dialogSpeaker').textContent,$('#dialogSpeaker')));
+   renderDialogLinesV151(el,lines.map(l=>l.text).join('\n'));
+   ov.style.setProperty('--coach-bubble-width',Math.ceil(widest+borderAndPadding+2)+'px');
+ };
+ try{
+   // Existing newlines were visual prompts, not paragraph boundaries.
+   el.textContent=clean;
+   await openDialogShellV152(ov,el,{facility:true});
+   fit();ov.dataset.coachReady='true';
+   window.addEventListener('resize',fit);
+   await nextPaint();await waitDialogTapV151(ov);await fixedDelay(60);
+ }finally{
+   window.removeEventListener('resize',fit);
+   closeDialogShellV152(ov,el);ov.classList.remove('training-coach-dialog-v271');
+   delete ov.dataset.coachReady;document.body.classList.remove('training-coach-speaking-v271');
+   for(const key of ['--coach-dialog-top','--coach-dialog-left','--coach-dialog-area','--coach-bubble-width'])ov.style.removeProperty(key);
+ }
+}
 async function facilitySequenceV155(lines,speaker,image){for(const line of lines)await facilityTalk(line,speaker,image);}
 facilityTalk=async function(text,speaker='モブピンク',image='play/02.png'){
- const ov=$('#dialogOverlay'),el=$('#dialogText'),img=$('#dialogCharacter');$('#dialogSpeaker').textContent=speaker;setImage(img,versionedPlay(image),'');img.hidden=false;img.alt=speaker;$('#dialogChoices').innerHTML='';ov.classList.add('facility-v155');await openDialogShellV152(ov,el,{facility:true});
+ const ov=$('#dialogOverlay'),el=$('#dialogText'),img=$('#dialogCharacter');$('#dialogSpeaker').textContent=speaker;setImage(img,versionedPlay(image),'');img.hidden=false;img.alt=speaker;$('#dialogChoices').innerHTML='';ov.classList.add('facility-v155');
+ if(speaker==='モブコーチ' && screens.training?.classList.contains('active') && state.training?.mode==='menu'){
+   try{return await showTrainingCoachDialogV271(text,ov,el);}finally{ov.classList.remove('facility-v155');}
+ }
+ await openDialogShellV152(ov,el,{facility:true});
  try{const baseFont=text.includes('ほんっっっとーに')?22:16;el.style.setProperty('font-size',baseFont+'px','important');const max=el.clientWidth-10;let lines=String(text).split('\n');const longest=Math.max(...lines.map(x=>dialogueMeasureV150(x,el)));const font=Math.max(13,Math.min(baseFont,baseFont*max/Math.max(1,longest)));el.style.setProperty('font-size',font+'px','important');lines=lines.flatMap(x=>dialogueSplitLineV150(x,max,el));for(let i=0;i<lines.length;i+=3){renderDialogLinesV151(el,lines.slice(i,i+3).join('\n'));await nextPaint();await waitDialogTapV151(ov);await fixedDelay(60);}}
  finally{closeDialogShellV152(ov,el);ov.classList.remove('facility-v155');el.style.removeProperty('font-size');}
 };
@@ -14257,7 +14431,7 @@ const LEGENDS_V218=[
  {key:'caramel',name:'モブキャロメル',world:'rural',image:'spenemy/69.png',attribute:'火',level:60,evasion:.05,aoe:1},
  {key:'mu',name:'モブムゥクラブ',world:'tribe',image:'spenemy/70.png',attribute:'闇',level:70,aoe:1},
  {key:'gene',name:'モブジーン',world:'desert2',image:'spenemy/72.png',attribute:'火',level:80,aoe:1},
- {key:'magnum',name:'モブマグナム',world:'demonCastle',image:'spenemy/70.png',attribute:'無',level:90,aoe:2},
+ {key:'magnum',name:'モブマグナム',world:'demonCastle',image:'spenemy/73.png',attribute:'無',level:90,aoe:2},
  {key:'anoko',name:'モブアノコ',world:'book',image:'spenemy/71.png',attribute:'闇',level:100,aoe:2}
 ];
 const HELPERS_V218=[['dolphin','モブイルカエル','水','001','回復サポート','jessie'],['gonzo','モブゴンゾー','火','002','火の特技','desert'],['coach','モブコーチ','光','003','味方バフ','yusha'],['materia','モブマテリア','闇','005','状態異常','money'],['mita','モブミータ','地','006','味方バフ','pink'],['maple','モブメープル','光','009','状態異常解除','jessie'],['lightarm','モブライトアーム','風','008','高いHP','tetsu']];
@@ -14484,7 +14658,7 @@ function figureGroupEffectsV220(pid,mode){const e=emptyFigureEffects(),ids=mode=
 function figureGroupStatusV220(pid,mode){const base=figureEffectsFor;try{figureEffectsFor=()=>figureGroupEffectsV220(pid,mode);const stats=figureEffectsFor().stats,labels={maxHp:'HP',maxMp:'MP',atk:'ATK',mag:'MAG',def:'DEF',res:'MND',spd:'SPD'};return `<div class="figure-bonuses-v220">${Object.entries(stats).filter(([,v])=>v).map(([k,v])=>`<span>${labels[k]||k} +${v}</span>`).join('')||'<span>ステータス効果なし</span>'}</div>`+figureEffectStatusMarkup(pid);}finally{figureEffectsFor=base;}}
 const equipScreenBaseV220=renderEquipment;renderEquipment=function(){let tab=$('[data-equipment-tab="subfigures"]');if(!tab){tab=document.createElement('button');tab.className='equipment-tab';tab.dataset.equipmentTab='subfigures';tab.textContent='サブフィギュア';$('[data-equipment-tab="figures"]').after(tab);tab.onclick=()=>{equipmentTab='subfigures';renderEquipment();};}if(!equipmentPlayerId||!player(equipmentPlayerId))equipmentPlayerId=state.party[0]?.[0]||'yusha';if(equipmentTab==='subfigures'){ $$('.equipment-tab').forEach(b=>b.classList.toggle('active',b===tab));return renderFigureGroupV220('sub');}return equipScreenBaseV220();};
 renderFigureEquipment=()=>renderFigureGroupV220('main');
-function renderFigureGroupV220(mode){const pid=equipmentPlayerId,p=player(pid),root=$('#equipmentContent'),ids=mode==='sub'?state.meta.subFiguresV218?.[pid]||[]:figureEquipmentFor(pid);root.innerHTML=`<section class="panel figure-group-v220"><div class="equipment-party-strip">${state.party.map(([id])=>`<button data-person="${id}" class="${id===pid?'active':''}"><img src="${player(id).image}" alt=""><b>${player(id).name}</b></button>`).join('')}</div><h2>${p.name}</h2><p>${mode==='sub'?'サブフィギュア：各フィギュアのステータス・特性30%':'メインフィギュア：ステータス・特性100% / SOULスキル使用可能'}</p><div class="figure-actions-v220"><button data-auto>お任せ</button><button data-ace>エースからお任せ</button><button data-clear>全て外す</button></div><div class="figure-slots-v220">${Array.from({length:figureSlotsV248()},(_,i)=>{const f=figureById(ids[i]);return`<button data-slot="${i}"><small>${mode==='sub'?'SUB':'MAIN'} ${i+1}</small>${f?`<img src="${f.image}" alt=""><b>${f.name}</b><em>+${figurePlusV218(f.id)}</em>`:'<strong>＋</strong><b>未装備</b>'}</button>`;}).join('')}</div><h3>この${mode==='sub'?'サブ':'メイン'}装備で発動中の効果</h3>${figureGroupStatusV220(pid,mode)}${mode==='main'?figureResonanceMarkup(pid):'<p>サブ装備ではタグ・隣接タグ・SOULスキルは発動しません。</p>'}</section>`;bindImages(root);$$('[data-person]',root).forEach(b=>b.onclick=()=>{equipmentPlayerId=b.dataset.person;renderEquipment();});$$('[data-slot]',root).forEach(b=>b.onclick=()=>openFigureChooseV220(mode,pid,+b.dataset.slot));$('[data-auto]',root).onclick=()=>autoFigureGroupV220(pid,mode);$('[data-ace]',root).onclick=()=>openFigureChooseV220(mode,pid,0,true);$('[data-clear]',root).onclick=async()=>{if(await narrationDialog('このタブのフィギュアを全て外しますか？',[['外す','yes'],['戻る','no']])!=='yes')return;if(mode==='main')state.meta.figureEquipment[pid]=Array(figureSlotsV248()).fill(null);else (state.meta.subFiguresV218??={})[pid]=Array(figureSlotsV248()).fill(null);saveMeta();renderEquipment();};}
+function renderFigureGroupV220(mode){const pid=equipmentPlayerId,p=player(pid),root=$('#equipmentContent'),ids=mode==='sub'?state.meta.subFiguresV218?.[pid]||[]:figureEquipmentFor(pid);root.innerHTML=`<section class="panel figure-group-v220 mq272-gallery" data-gallery-mode="${mode}"><div class="mq272-gallery-art" aria-hidden="true"></div><header class="mq271-figure-sign"><small>MOB COLLECTOR GALLERY</small><b>フィギュア展示棚</b><span>${mode==='sub'?'サブ展示室':'メイン展示室'}</span></header><div class="equipment-party-strip" aria-label="展示を見る仲間">${state.party.map(([id])=>`<button type="button" aria-pressed="${id===pid}" data-person="${id}" class="${id===pid?'active':''}"><img src="${player(id).image}" alt=""><b>${player(id).name}</b></button>`).join('')}</div><div class="mq272-collector-profile"><h2>${p.name}</h2><button class="mq271-figure-stats" data-mq271-figure-stats type="button">能力・パッシブを見る</button><p class="mq272-profile-note">${mode==='sub'?'装備効果・特性 30％':'装備効果・特性 100％ ／ SOULスキル使用可'}</p></div><div class="figure-actions-v220" aria-label="展示の操作"><button data-auto>お任せ</button><button data-ace>エースからお任せ</button><button data-clear>全て外す</button></div><div class="mq272-shelf-legend"><b>${mode==='sub'?'サブフィギュア':'メインフィギュア'}</b><span>台座をタップして装備</span></div><div class="figure-slots-v220" aria-label="フィギュア台座">${Array.from({length:figureSlotsV248()},(_,i)=>{const f=figureById(ids[i]);return`<button type="button" data-slot="${i}" data-gallery-filled="${!!f}"><small>${mode==='sub'?'サブ':'メイン'} ${i+1}</small>${f?`<img src="${f.image}" alt=""><b>${f.name}</b><em>+${figurePlusV218(f.id)}</em>`:'<strong>＋</strong><b>未装備</b>'}</button>`;}).join('')}</div><section class="mq272-effects-tome"><h3>${mode==='sub'?'サブ':'メイン'}装備の効果</h3>${figureGroupStatusV220(pid,mode)}${mode==='main'?figureResonanceMarkup(pid):'<p>サブ装備ではタグ・隣接タグ・SOULスキルは発動しません。</p>'}</section></section>`;bindImages(root);$$('[data-person]',root).forEach(b=>b.onclick=()=>{equipmentPlayerId=b.dataset.person;renderEquipment();});$$('[data-slot]',root).forEach(b=>b.onclick=()=>openFigureChooseV220(mode,pid,+b.dataset.slot));$('[data-auto]',root).onclick=()=>autoFigureGroupV220(pid,mode);$('[data-ace]',root).onclick=()=>openFigureChooseV220(mode,pid,0,true);$('[data-clear]',root).onclick=async()=>{if(await narrationDialog('このタブのフィギュアを全て外しますか？',[['外す','yes'],['戻る','no']])!=='yes')return;if(mode==='main')state.meta.figureEquipment[pid]=Array(figureSlotsV248()).fill(null);else (state.meta.subFiguresV218??={})[pid]=Array(figureSlotsV248()).fill(null);saveMeta();renderEquipment();};}
 async function autoFigureGroupV220(pid,mode,ace=null){const ids=[...(mode==='sub'?state.meta.subFiguresV218?.[pid]||[]:figureEquipmentFor(pid))];while(ids.length<figureSlotsV248())ids.push(null);const pool=equipmentCandidateFiguresV132(pid).sort((a,b)=>rarityValueV132(b)-rarityValueV132(a)||figureStatValueV132(b)-figureStatValueV132(a));if(ace){if(figureOwnersV220(ace.id).length)return toast('装備・展示中のフィギュアはお任せで移動しません');pool.splice(pool.findIndex(f=>f.id===ace.id),1);pool.unshift(ace);}const slots=ids.map((id,i)=>id?null:i).filter(i=>i!==null);if(!slots.length)return toast('全ての枠に装備済みです');if(!pool.length)return toast('未使用のフィギュアがありません');if(await narrationDialog('装備中のフィギュアを残し、空き枠へ未使用のフィギュアを装備しますか？',[['装備する','yes'],['戻る','no']])!=='yes')return;for(const i of slots){const f=pool.shift();if(!f)break;if(figureOwnersV220(f.id).length)continue;if(mode==='main')setFigureEquipment(pid,i,f.id);else assignFigureV218(f.id,'sub',pid,i);}saveMeta();renderEquipment();}
 autoFigureEquipmentV132=pid=>autoFigureGroupV220(pid,'main');
 function figureSearchRowsV220(query='',rarity='all'){const q=query.trim().normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));return FIGURES.filter(f=>figureOwned(f.id)>0&&!f.pending&&(rarity==='all'||f.rarity===rarity)&&(!q||[f.name,f.traitText,f.statsText,...(f.tags||[]).map(id=>`${id} ${figureTagLabel(id)}`),...(f.adjacencyTags||[]).map(id=>`${id} ${ADJACENCY_TAGS_V174[id]?.name||''}`)].join(' ').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).includes(q))).sort((a,b)=>Number(!!figureOwnersV220(a.id).length)-Number(!!figureOwnersV220(b.id).length)||rarityValueV132(b)-rarityValueV132(a)||a.name.localeCompare(b.name,'ja'));}
@@ -14760,6 +14934,7 @@ window.__mobBuildVersion='v227';
 // UPDATE_V228_BEGIN
 /* Portrait taps inspect; the surrounding card retains its selection action. */
 function portraitPlayerV228(img){
+  if(img?.closest('.figure-group-v220 .equipment-party-strip'))return null;
   if(!img?.matches('img'))return null;
   const card=img.closest('[data-equip-player],[data-armor-player-v95],[data-person],[data-camp-equip-player],[data-v181-split-member],[data-lilith-member],[data-roster-id],[data-tavern-swap],.training-slot,.book-formation-grid-v92>button');
   if(card){
@@ -14787,6 +14962,10 @@ function inspectPortraitV228(event){
   event.preventDefault();event.stopImmediatePropagation();openPlayerDetail(id);
 }
 document.addEventListener('click',inspectPortraitV228,true);
+document.addEventListener('click',event=>{
+ const button=event.target.closest?.('.figure-group-v220 [data-mq271-figure-stats]');
+ if(button&&player(equipmentPlayerId))openPlayerDetail(equipmentPlayerId);
+});
 document.addEventListener('keydown',inspectPortraitV228,true);
 let portraitUpdateV228=false;
 new MutationObserver(()=>{if(portraitUpdateV228)return;portraitUpdateV228=true;queueMicrotask(()=>{portraitUpdateV228=false;decoratePortraitsV228();});}).observe(document.body,{childList:true,subtree:true});
@@ -15269,7 +15448,7 @@ const memoHomeRenderV236=renderHome;
 renderHome=function(...args){const result=memoHomeRenderV236(...args),brand=$('#homeScreen .brand-box');if(brand){let button=$('#memoButtonV236');if(!button){button=document.createElement('button');button.id='memoButtonV236';button.type='button';button.textContent='メモを見る';button.onclick=openMemoCollectionV236;}const shelf=$('#shelfButtonV218');if(shelf)shelf.after(button);else brand.append(button);}return result;};
 const memoGoHomeV236=goHome;
 let memoOpeningFlowV236=false;
-async function openingMemosV236(){await firstMemoV236('status');await firstMemoV236('combat');}
+async function openingMemosV236(){ /* Open memos from the relevant battle event, not ahead of the first match. */ }
 goHome=async function(...args){const result=await memoGoHomeV236(...args);if(state.meta.openingCompleted&&!openingSequenceBusy&&!memoOpeningFlowV236)await openingMemosV236();return result;};
 const memoOpeningV236=runOpeningV74;
 runOpeningV74=async function(...args){memoOpeningFlowV236=true;try{await memoOpeningV236(...args);}finally{memoOpeningFlowV236=false;}if(state.meta.openingCompleted)await openingMemosV236();};
@@ -15284,7 +15463,7 @@ $('#campBtn').onclick=()=>openCamp();
 // This button was bound during boot, before the late update modules ran.
 $('#campBtn').onclick=()=>openCamp();
 const memoAdventureV236=handleAdventureEntry;
-handleAdventureEntry=async function(...args){if(!state.adventure.awaitingReport)await firstMemoV236('adventure');return memoAdventureV236(...args);};
+handleAdventureEntry=async function(...args){if(!state.adventure.awaitingReport){if(currentWorld()?.id==='grassland'&&!memoSeenV236('adventure')){state.meta.seenMemosV236={...state.meta.seenMemosV236,adventure:true};saveMeta();}else if(currentWorld()?.id!=='grassland')await firstMemoV236('adventure');}return memoAdventureV236(...args);};
 const memoTrainingV236=setTrainingMode;
 setTrainingMode=async function(mode,...args){const result=await memoTrainingV236(mode,...args);if(['program','subquest','journal','exp','gold','boss','event'].includes(mode)&&state.training.mode===mode&&$('#trainingFeaturePopup')?.hidden===false)await firstMemoV236(mode);return result;};
 const memoEventV236=renderEventQuestsV163;
@@ -17550,5 +17729,1277 @@ buildEnemyFromTemplate=function(...args){
 };
 window.__mobBuildVersion='v269';
 // UPDATE_V269_END
+
+// FACILITIES_V270_BEGIN
+{
+const escF270=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const Gf270=n=>Number(n||0).toLocaleString('ja-JP')+' G';
+const decorF270={
+ shop:'<i class="f270-stock"></i><i class="f270-register"></i><i class="f270-counter"></i>',
+ smith:'<i class="f270-forge"></i><i class="f270-anvil"></i><i class="f270-bench"></i>',
+ inn:'<i class="f270-window"></i><i class="f270-bed"></i><i class="f270-lamp"></i>'
+};
+function dressF270(key){
+ const stage=$('#castleContent .castle-room-stage');if(!stage||stage.classList.contains('f270-stage'))return;
+ stage.classList.add('f270-stage');stage.dataset.facility=key;
+ stage.insertAdjacentHTML('afterbegin',`<div class="f270-scenery" aria-hidden="true">${decorF270[key]}</div>`);
+}
+const roomShopF270=renderMobShopRoom,roomSmithF270=renderBlacksmithRoom,roomInnF270=renderInnRoom;
+renderMobShopRoom=function(...a){const r=roomShopF270.apply(this,a);dressF270('shop');return r;};
+renderBlacksmithRoom=function(...a){const r=roomSmithF270.apply(this,a);dressF270('smith');return r;};
+renderInnRoom=async function(...a){const r=await roomInnF270.apply(this,a);dressF270('inn');return r;};
+const gridF270=renderCastleShopGrid;
+renderCastleShopGrid=function(...a){
+ const r=gridF270.apply(this,a);
+ for(const b of $$('#castleShopGrid [data-buy-castle-item]')){
+  const it=itemData(b.dataset.buyCastleItem);if(!it)continue;
+  if(state.coins<it.price){const badge=document.createElement('span');badge.className='f270-short';badge.textContent='あと '+Gf270(it.price-state.coins);b.appendChild(badge);}
+ }
+ return r;
+};
+let popBusyF270=false;
+function facilityCardF270({kind,title,rows,art='',yes='確認する',effect='',cue='',note='',result=false}){
+ const prior=document.activeElement;
+ return new Promise(resolve=>{
+ const d=document.createElement('dialog');d.className='f270-dialog';d.dataset.facility=kind;d.setAttribute('aria-label',title);
+ d.innerHTML=`<div class="f270-ticket"><div class="f270-ticket-scene ${effect?'f270-effect-'+effect:''}" aria-hidden="true"><span class="f270-prop"></span>${art?`<img src="${escF270(art)}" alt="">`:''}<i></i><i></i><i></i></div><div class="f270-ticket-copy"><small>${cue||({shop:'モブマテリアのレジ',smith:'モブゴンゾーの作業台',inn:'モブミータの宿舎'}[kind])}</small><h2>${escF270(title)}</h2><dl>${rows.map(([k,v])=>`<div><dt>${escF270(k)}</dt><dd>${escF270(v)}</dd></div>`).join('')}</dl>${note?`<p>${escF270(note)}</p>`:''}<div class="f270-ticket-actions">${result?'':'<button type="button" data-f270-no>やめる</button>'}<button type="button" data-f270-yes>${yes}</button></div></div></div>`;
+ function done(value){if(!d.isConnected)return;d.remove();if(prior?.isConnected)prior.focus({preventScroll:true});resolve(value);}
+ d.addEventListener('cancel',e=>{e.preventDefault();done(result);});
+ d.querySelector('[data-f270-no]')?.addEventListener('click',()=>done(false));
+ d.querySelector('[data-f270-yes]').addEventListener('click',()=>done(true));
+ document.body.appendChild(d);
+ if(d.showModal)d.showModal();else d.setAttribute('open','');
+ (d.querySelector('[data-f270-no]')||d.querySelector('[data-f270-yes]')).focus({preventScroll:true});
+ });
+}
+async function runFacilityF270(fn){
+ if(popBusyF270)return;popBusyF270=true;
+ try{return await fn();}finally{popBusyF270=false;}
+}
+const qtyF270=renderCastleQtyPopup;
+renderCastleQtyPopup=function(...a){
+ const ret=qtyF270.apply(this,a),popup=$('#castleQtyPopup'),it=itemData(castleQtyState.itemId);
+ if(!popup||!it)return ret;
+ let note=popup.querySelector('.f270-qty-note');
+ if(!note){note=document.createElement('p');note.className='f270-qty-note';popup.querySelector('.castle-qty-total')?.before(note);}
+ const n=castleQtyState.qty,short=Math.max(0,n*it.price-state.coins);
+ if(note)note.textContent=short?'あと '+Gf270(short)+' 必要です。':'一度に購入できる数：99個まで';
+ return ret;
+};
+buyCastleItemQty=function(){return runFacilityF270(async()=>{
+ const id=castleQtyState.itemId,it=itemData(id),pane=$('#castleQtyPopup'),grid=$('#castleShopGrid');
+ if(!it||Number(it.id)>18||pane?.hidden)return;
+ const qty=castleQtyState.qty,total=it.price*qty,before=itemCount(id),y=grid?.scrollTop||0;
+ if(state.coins<total)return renderCastleQtyPopup();
+ state.coins-=total;state.meta.coins=state.coins;addItem(id,qty);
+ closeCastleQtyPopup(false);renderCastleShopGrid();if(grid)grid.scrollTop=y;
+ await facilityCardF270({kind:'shop',title:'商品を受け取りました',art:it.image,effect:'bag',result:true,yes:'棚に戻る',rows:[['商品',it.name+' × '+qty],['支払い',Gf270(total)],['持ち物',before+'個 → '+itemCount(id)+'個'],['残高',Gf270(state.coins)]]});
+ if(!$('#castleShopPopup')?.hidden)focusMobShopItemV272(id);
+ });};
+const buyButtonF270=$('#castleQtyBuyBtn');if(buyButtonF270)buyButtonF270.onclick=buyCastleItemQty;
+const smithRunF270=runSmithHammerFx;
+runSmithHammerFx=async function(...args){
+ const fx=$('#smithHammerFx');if(!fx||!args[0])return smithRunF270.apply(this,args);
+ const art=args[0],original=fx.innerHTML;
+ fx.classList.add('f270-forging');fx.innerHTML=`<div class="f270-forge-cut" aria-label="鍛冶の作業中" role="status"><img src="${escF270(art)}" alt=""><i class="f270-hammer"></i><i class="f270-sparks"></i><i class="f270-cooling"></i></div>`;
+ try{return await smithRunF270.call(this);}finally{fx.innerHTML=original;fx.classList.remove('f270-forging');}
+};
+forgeBlacksmithMedal=function(id){return runFacilityF270(async()=>{
+ const w=weaponById(id);if(!w)return;
+ const available=freeWeaponCount(id);
+ if(available<3)return facilityTalk('今はメダルに出来る武器が足りないぞ！','モブゴンゾー','play/002.png');
+ const stats=Object.entries(w.stats||{}).filter(([,v])=>Number(v)).map(([k,v])=>k.toUpperCase()+' +'+(Number(v)*.1).toLocaleString('ja-JP',{maximumFractionDigits:2})).join(' ／ ');
+ const ok=await facilityCardF270({kind:'smith',title:'メダル錬成',art:w.image,yes:'錬成する',note:'装備中の武器は材料に使いません。',rows:[['金床に置く材料',w.name+' × 3'],['利用できる武器',available+'個'],['完成予想',w.name+'メダル × 1'],['継承する性能','武器の補正値の10%と特性'],...(stats?[['補正値の目安',stats]]:[]),['コイン費用','0 G']]});
+ if(!ok)return;
+ if(freeWeaponCount(id)<3)return renderBlacksmithPopup('forge');
+ state.meta.weapons[id]=Math.max(0,weaponOwned(id)-3);addMedal(id,1);
+ closeBlacksmithPopup();await runSmithHammerFx(w.image);
+ renderBlacksmithPopup('forge');
+ await facilityCardF270({kind:'smith',title:'メダルが完成しました',art:w.image,effect:'cool',result:true,yes:'作業台に戻る',rows:[['完成品',w.name+'メダル × 1'],['所持メダル',medalOwned(id)+'個'],['残りの武器',weaponOwned(id)+'個']]});
+ });};
+const originalSellF270=sellBlacksmithItem;
+sellBlacksmithItem=function(...a){return runFacilityF270(()=>originalSellF270.apply(this,a));};
+function innStatusF270(){
+ const all=ensureAdventureVitals();
+ return state.party.flatMap(([id])=>{const v=all[id],p=player(id);return !v||!p?[]:[{id,name:p.name,hp:Number(v.hp)||0,mp:Number(v.mp)||0,down:!!v.dead,conditions:Object.values(v.status||{}).filter(n=>Number(n)>0).length}];});
+}
+askInnRest=function(){return runFacilityF270(async()=>{
+ const okay=await facilityCardF270({kind:'inn',title:'宿舎で泊まりますか？',art:'play/006.png',yes:'泊まる',rows:[['料金','無料'],['回復するもの','パーティー全員の HP・MP'],['状態','戦闘不能と状態異常を回復']]});
+ if(!okay)return;
+ const before=innStatusF270();fullHealAtCastleInn();$('#castleFade')?.classList.remove('recovery-v169');
+ const after=new Map(innStatusF270().map(x=>[x.id,x]));
+ const rows=before.flatMap(x=>{const y=after.get(x.id);if(!y)return [];
+ const parts=[];if(y.hp!==x.hp)parts.push('HP +'+Math.max(0,Math.round(y.hp-x.hp)));if(y.mp!==x.mp)parts.push('MP +'+Math.max(0,Math.round(y.mp-x.mp)));
+ if(x.down&&!y.down)parts.push('戦闘不能 回復');if(x.conditions>y.conditions)parts.push('状態異常 回復');return parts.length?[[x.name,parts.join(' ／ ')]]:[];});
+ await facilityCardF270({kind:'inn',title:'朝になりました',cue:'モブミータの宿舎',effect:'dawn',result:true,yes:'フロントに戻る',rows:rows.length?rows:[['回復内容','全員の体調は万全です。']]});
+ });};
+/* INN_LODGE_V272 */
+const innState272={phase:'welcome',resume:null};
+const innRoot272=()=>$('#castleContent .inn-lodge-v272');
+const innIcons272={
+ key:'<path fill="#e8a84f" d="M16 5a8 8 0 1 0 6 13l8 8h5v-5h-4v-4h-4l-4-4a8 8 0 0 0-7-8Z"/><circle cx="15" cy="13" r="2.6" fill="#fff4b9"/>',
+ book:'<path fill="#ebb467" d="M5 8c7-1 11 0 15 4 4-4 8-5 15-4v22c-6-1-11 0-15 4-4-4-9-5-15-4Z"/><path fill="none" d="M20 13v20M9 15l7 2m-7 4 7 2m8-6 7-2m-7 8 7-2"/>',
+ door:'<path fill="#c38b5a" d="M8 33V7h19v26z"/><path fill="#e7aa69" d="M15 9l15-5v31l-15-4Z"/><circle fill="#fff4b9" cx="25" cy="22" r="1.5"/>',
+ stars:'<path fill="#ffe89f" d="M19 3l3.6 11.4 11.4 3.6-11.4 3.6L19 33l-3.6-11.4L4 18l11.4-3.6Z"/><path fill="#fbd083" d="M32 3l1.8 4.2L38 9l-4.2 1.8L32 15l-1.8-4.2L26 9l4.2-1.8Z"/>'
+};
+function innButton272(icon,label,attrs='',tone=''){
+ return `<button type="button" class="inn-button-v272 ${tone}" ${attrs}><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40" stroke="#4b2b24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${innIcons272[icon]}</svg><span>${label}</span></button>`;
+}
+function innPhase272(root,phase){
+ innState272.phase=phase;root.dataset.phase=phase;
+ let panel=$('.inn-desk-v272',root);
+ if(phase==='welcome'){
+  panel.innerHTML=`<div class="inn-host-copy-v272"><small>宿舎の受付</small><b>モブミータ</b><p>旅の疲れを、ここでゆっくり癒やしてね。</p></div><div class="inn-actions-v272">${innButton272('key','泊まる','data-innkeeper','gold')}${innButton272('door','お城へ戻る','data-castle-home')}</div>`;
+ }else if(phase==='confirm'){
+  panel.innerHTML=`<div class="inn-host-copy-v272"><small>モブミータの宿舎</small><h2>今夜は泊まりますか？</h2><p>宿泊無料。仲間全員の HP・MP、戦闘不能と状態異常が回復します。</p></div><div class="inn-actions-v272">${innButton272('key','泊まる','data-inn-check-in','gold')}${innButton272('door','やめる','data-inn-cancel')}</div>`;
+ }else if(phase==='night'||phase==='dawn'){
+  panel.innerHTML=`<div class="inn-host-copy-v272" role="status"><small>${phase==='night'?'消灯':'朝の光'}</small><b>${phase==='night'?'おやすみなさい':'おはようございます'}</b></div><div class="inn-actions-v272">${innButton272('stars','朝へ進む','data-inn-skip')}</div>`;
+ }else{
+  const rows=innState272.rows||[];
+  panel.innerHTML=`<div class="inn-host-copy-v272"><small>モブミータの宿舎</small><h2>おはようございます</h2><p>宿泊料金：無料</p></div><div class="inn-ledger-v272" aria-label="回復の内訳">${rows.length?rows.map(([name,summary])=>`<div><b>${escF270(name)}</b><span>${escF270(summary)}</span></div>`).join(''):'<p>みんなの体調は万全です。</p>'}</div><div class="inn-actions-v272">${innButton272('door','受付に戻る','data-inn-cancel','gold')}</div>`;
+ }
+ const ctr=phase==='confirm'?'[data-inn-cancel]':phase==='report'?'[data-inn-cancel]':phase==='welcome'?'[data-innkeeper]':'[data-inn-skip]';
+ if(ctr&&root.dataset.ready==='1')$(ctr,panel)?.focus({preventScroll:true});
+ root.dataset.ready='1';
+}
+function innRepairSummary272(before,after){
+ return before.flatMap(x=>{const y=after.find(a=>a.id===x.id);if(!y)return [];const parts=[];
+  if(y.hp>x.hp)parts.push('HP +'+Math.round(y.hp-x.hp));
+  if(y.mp>x.mp)parts.push('MP +'+Math.round(y.mp-x.mp));
+  if(x.down&&!y.down)parts.push('戦闘不能 回復');
+  if(x.conditions>y.conditions)parts.push('状態異常 回復');
+  return parts.length?[[x.name,parts.join(' ／ ')]]:[];
+ });
+}
+function innWait272(ms){
+ return new Promise(resolve=>{const resume=()=>{clearTimeout(t);if(innState272.resume===resume)innState272.resume=null;resolve();};const t=setTimeout(resume,ms);innState272.resume=resume;});
+}
+function innSkip272(root){
+ if(!['night','dawn'].includes(innState272.phase))return;
+ innState272.skip=true;innState272.resume?.();
+}
+async function innCheckIn272(root){
+ if(innState272.phase!=='confirm'||!root.isConnected)return;
+ await runFacilityF270(async()=>{
+  innState272.skip=false;innPhase272(root,'night');
+  const before=innStatusF270();fullHealAtCastleInn();
+  innState272.rows=innRepairSummary272(before,innStatusF270());
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce)await innWait272(1500);
+  if(!root.isConnected)return;
+  if(!reduce&&!innState272.skip){innPhase272(root,'dawn');await innWait272(980);}
+  if(root.isConnected)innPhase272(root,'report');
+ });
+}
+const renderLodgeBase272=renderInnRoom;
+renderInnRoom=async function(...args){
+ const result=await renderLodgeBase272.apply(this,args);
+ if(castleView!=='inn')return result;
+ const root=$('#castleContent .inn-stage');if(!root)return result;
+ root.classList.remove('f270-stage');root.classList.add('inn-lodge-v272');delete root.dataset.facility;
+ root.innerHTML='<div class="inn-world-v272" aria-hidden="true"><img class="inn-night-v272" data-fallback-src="back/king3.png" src="art/facilities-v272/inn-night.webp" alt=""><img class="inn-dawn-v272" data-fallback-src="art/facilities-v272/inn-night.webp" src="art/facilities-v272/inn-dawn.webp" alt=""><div class="inn-glow-v272"></div><div class="inn-stars-v272"><i></i><i></i><i></i></div><div class="inn-curtain-v272"></div></div><img class="inn-mita-v272" src="play/006.png" alt="モブミータ"><div class="inn-desk-v272"></div>';
+ bindImages(root);innPhase272(root,'welcome');
+ root.addEventListener('click',e=>{if(e.target.closest('[data-inn-check-in]'))void innCheckIn272(root);if(e.target.closest('[data-inn-cancel]'))innPhase272(root,'welcome');if(e.target.closest('[data-inn-skip]'))innSkip272(root);});
+ const back=$('#castleBackBtn');root.addEventListener('keydown',e=>{if(e.key==='Escape'){if(innState272.phase==='confirm'||innState272.phase==='report'){e.preventDefault();innPhase272(root,'welcome');}else if(['night','dawn'].includes(innState272.phase)){e.preventDefault();innSkip272(root);}}});
+ back?.removeAttribute('hidden');
+ return result;
+};
+askInnRest=async function(){
+ const root=innRoot272();if(!root||innState272.phase!=='welcome')return;
+ innPhase272(root,'confirm');
+};
+
+}
+// FACILITIES_V270_END
+
+/* MOB STORY v270 section 4: workshop, socket tray and authenticated figure exhibit. */
+(() => {
+ const labels={main:'メイン武器',sub:'副武器',armor:'防具',mainMedal:'メインメダル',subMedal:'副武器メダル'};
+ const stats={maxHp:'HP',maxMp:'MP',atk:'ATK',mag:'MAG',def:'DEF',res:'MND',spd:'SPD'};
+ const number=n=>Number((Number(n)||0).toFixed(2)).toLocaleString('ja-JP');
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const safeSrc=s=>/^(?:[a-z0-9_-]+\/)+[a-z0-9_.-]+\.(?:png|webp|jpe?g)(?:\?[-a-z0-9_=&.]*)?$/i.test(s||'')?esc(s):'';
+ const slotName=(k,i)=>labels[k]||'装備メダル '+(i+1);
+ const type=(k)=>k==='armor'?'armor':k==='medal'||k.endsWith('Medal')?'medal':'weapon';
+ const inSlot=(eq,k,i)=>k==='medal'?eq.medals[i]:eq[k];
+ const item=(k,id)=>k==='armor'?armorById(id):weaponById(id);
+ const kindOf=(k)=>k==='armor'?ARMORS:WEAPONS;
+ const own=(k,id)=>type(k)==='armor'?armorOwned(id):type(k)==='medal'?medalOwned(id):weaponOwned(id);
+ const schema=[['main',0],['sub',0],['armor',0],['mainMedal',0],['subMedal',0],['medal',0],['medal',1],['medal',2]];
+ let equipMemo=new Map(), figureMemo=new Map(), active=null;
+ const cleanForm=f=>String(f||'').normalize('NFKC').toLocaleLowerCase('ja');
+ function owners(kind,id){
+  if(!id)return [];
+  return Object.entries(state.meta?.equipment||{}).flatMap(([pid,raw])=>schema.filter(([k,i])=>type(k)===type(kind)&&inSlot(normalizeEquipmentRecord(raw),k,i)===id).map(([k,i])=>({pid,k,i,label:(player(pid)?.name||pid)+'・'+slotName(k,i)})));
+ }
+ function reason(pid,k,i,id){
+  if(!id)return '';
+  const q=item(k,id),p=player(pid);
+  if(!q||own(k,id)<1)return '所持していません';
+  if(k==='armor')return freeArmorCount(id,pid)<1?'所持分は他の装備枠で使用中':'';
+  if(k==='mainMedal'||k==='subMedal')return socketReasonV256(pid,k,id);
+  if(k==='medal')return freeMedalCount(id,{pid,slot:k,index:i})<1?'所持分は他の装備枠で使用中':'';
+  if(!canEquipWeapon(p,q))return '装備できる武器：'+weaponAllowedText(p);
+  return freeWeaponCount(id,{pid,slot:k})<1?'所持分は他の装備枠で使用中':'';
+ }
+ function proposed(eq,k,i,id){
+  const next={...eq,medals:[...eq.medals]};
+  if(k==='medal')next.medals[i]=id||null;else next[k]=id||null;
+  return next;
+ }
+ function totals(p,lv,eq){
+  const live=equipmentFor(p.id);
+  if(eq.armor===live.armor)return weaponStatsForEquipment(p,lv,eq);
+  const out={...rawBaseStats(p,lv)},weapons=weaponStatBonus(eq),armor=armorById(eq.armor)?.stats||{},figs=figureStatBonus(p.id)||{};
+  for(const k of WEAPON_STAT_KEYS)if(k in out)out[k]=Math.round((out[k]||0)+(weapons[k]||0)+(armor[k]||0)+(figs[k]||0));
+  out.maxMp=Math.min(999,Math.max(0,Math.round(out.maxMp||0)));
+  const armorRate=(id)=>Number(parseFigureEffectText(armorById(id)?.traitLabel||'').magPercentV227||0);
+  const rate=Number(figureEffectsFor(p.id).magPercentV227||0)-armorRate(live.armor)+armorRate(eq.armor);
+  if(rate)out.mag=Math.round(out.mag*(1+rate));
+  return out;
+ }
+ function socketLabel(eq,k){
+  const id=eq[k],host=MEDAL_SOCKETS_V256[k].host;
+  if(!id)return eq[host]?'空き枠':'空き枠：武器が必要';
+  if(activeSocketV256(eq,k))return '効果あり';
+  if(!weaponById(eq[host]))return '効果休止：武器未装備';
+  return '効果休止：同じモンスターメダルが装備メダル枠にあります';
+ }
+ function previewChanges(before,after,k,i){
+  return schema.flatMap(([key,ix])=>{
+   const a=inSlot(before,key,ix),b=inSlot(after,key,ix);
+   const q1=key.endsWith('Medal')?socketLabel(before,key):'',q2=key.endsWith('Medal')?socketLabel(after,key):'';
+   if(a===b&&q1===q2)return [];
+   const text=(id,q)=>item(key,id)?.name+(q?'（'+q+'）':'');
+   return [slotName(key,ix)+'：'+(a?text(a,q1):'空き枠')+' → '+(b?text(b,q2):'空き枠')+(a&&a===b&&q1!==q2?'。装着したままです':'')];
+  });
+ }
+ function comparison(before,after){
+  return '<div class="wk270-comparison" aria-label="現在から変更後">'+Object.entries(stats).map(([k,n])=>{
+   const d=(after[k]||0)-(before[k]||0),signed=d>0?'+'+number(d):number(d),cls=d>0?'up':d<0?'down':'same';
+   return '<span class="'+cls+'"><b>'+n+'</b><small>'+number(before[k])+' → '+number(after[k])+'</small><strong>'+(d===0?'±0':signed)+'</strong></span>';
+  }).join('')+'</div>';
+ }
+ function art(src,name,kind='gear'){
+  const url=safeSrc(src);
+  return '<span class="wk270-art '+kind+'">'+(url?'<img src="'+url+'" alt="'+esc(name)+'" decoding="async" loading="lazy"><small hidden>原画を表示できません</small>':'<small>原画を確認できません</small>')+'</span>';
+ }
+ function errors(root){
+  root.querySelectorAll('.wk270-art img').forEach(img=>{
+   function mark(){const next=img.nextElementSibling;if(next){img.hidden=true;next.hidden=false;}}
+   img.addEventListener('error',mark,{once:true});if(img.complete&&!img.naturalWidth)mark();
+  });
+ }
+ const closeIcon='<span aria-hidden="true">×</span> 閉じる';
+ function overlay(title,kicker){
+  active?.();
+  const back=document.activeElement;
+  const dlg=document.createElement('dialog');dlg.className='wk270-dialog';
+  dlg.setAttribute('aria-label',title);
+  dlg.innerHTML='<section><header><div><small>'+esc(kicker)+'</small><h2>'+esc(title)+'</h2></div><button type="button" data-wk-close>'+closeIcon+'</button></header><div class="wk270-dialog-body"></div></section>';
+  document.body.append(dlg);
+  let done=false;
+  const close=()=>{if(done)return;done=true;active=null;dlg.close();dlg.remove();if(back?.isConnected)back.focus({preventScroll:true});};
+  active=close;
+  dlg.querySelector('[data-wk-close]').onclick=close;
+  dlg.addEventListener('cancel',e=>{e.preventDefault();close();});
+  dlg.addEventListener('click',e=>{if(e.target===dlg)close();});
+  dlg.showModal();
+  return {dlg,close,body:dlg.querySelector('.wk270-dialog-body')};
+ }
+ function openGear(pid,k,i=0,onDone=null){
+  pid=canonicalPlayerId(pid);const p=player(pid);
+  if(!p||!schema.some(([key,idx])=>key===k&&idx===i))return;
+  const lv=currentPlayerLevel(pid),title=slotName(k,i);
+  const anchor=document.querySelector('#equipmentScreen .equipment-scroll'),pageTop=anchor?.scrollTop||0;
+  const m=overlay(p.name+'・'+title,type(k)==='medal'?'装備メダルの専用トレイ':'装備工房 / 交換の確認');
+  const cacheKey=[pid,k,i].join(':'),memo=equipMemo.get(cacheKey)||{query:'',id:null,y:0};
+  equipMemo.set(cacheKey,memo);
+  m.body.innerHTML='<p class="wk270-help">試してから決められます。装備は確定したときだけ変更されます。</p><div class="wk270-filter"><label>名前・種類<input data-query type="search" placeholder="所持品を探す"></label><button data-clear type="button">この枠から外す</button></div><div class="wk270-pickerlist" data-items aria-label="所持品"></div><div data-detail class="wk270-inspector" aria-live="polite"></div>';
+  const query=m.body.querySelector('[data-query]'),list=m.body.querySelector('[data-items]'),detail=m.body.querySelector('[data-detail]');
+  query.value=memo.query;
+  let selection=memo.id,committed=false;
+  list.onscroll=()=>{memo.y=list.scrollTop;};
+  function details(){
+   const before=equipmentFor(pid),isClear=selection==='@remove',id=isClear?null:selection;
+   if(!selection){detail.innerHTML='<p>持ち物をタップすると現在との比較が開きます。</p>';return;}
+   const after=proposed(before,k,i,id),w=item(k,id),why=reason(pid,k,i,id),used=owners(k,id);
+   const changes=previewChanges(before,after,k,i),current=inSlot(before,k,i);
+   const disabled=!!why||id===current;
+   let effects='特性なし';
+   if(w) effects=k.endsWith('Medal')?socketTraitTextV256(w,k):k==='armor'?(w.traitLabel||'特性なし'):weaponTraitText(w);
+   detail.innerHTML='<h3>'+esc(w?.name||'この枠を空にする')+'</h3>'+
+    (id?'<p>使用場所：'+esc(used.map(x=>x.label).join(' / ')||'未装着')+' / 所持 '+own(k,id)+'</p>':'')+
+    (why?'<p class="wk270-stop">装備不可：'+esc(why)+'</p>':'')+
+    (k.endsWith('Medal')?'<p>適用：'+esc(socketLabel(after,k))+'</p>':'')+
+    '<details><summary>特性・発動条件</summary><p>'+esc(effects)+'</p></details>'+
+    '<h4>現在 → 変更後 <small>（キャラクター合計）</small></h4>'+comparison(totals(p,lv,before),totals(p,lv,after))+
+    (changes.length?'<ul class="wk270-changes">'+changes.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'<p>現在の装着内容と同じです。</p>')+
+    '<footer><button data-cancel-preview type="button">選び直す</button><button data-confirm type="button"'+(disabled?' disabled':'')+'>'+(isClear?'外すと確定':'装備を確定')+'</button></footer>';
+   detail.querySelector('[data-cancel-preview]').onclick=()=>{selection=null;memo.id=null;draw(false);list.querySelector('button')?.focus({preventScroll:true});};
+   detail.querySelector('[data-confirm]').onclick=()=>{
+    if(committed||reason(pid,k,i,id))return;
+    committed=true;
+    let ok;
+    if(k==='armor'){state.meta.equipment[pid]=proposed(equipmentFor(pid),k,i,id);saveMeta();ok=true;}
+    else ok=setPlayerEquipment(pid,k,i,id);
+    if(!ok){committed=false;details();return toast('装備条件を確認してください');}
+    memo.id=id;memo.y=list.scrollTop;
+    m.close();onDone?.();if(anchor)anchor.scrollTop=pageTop;
+    if(anchor?.isConnected)anchor.querySelector('[data-wk-slot="'+k+'"][data-wk-index="'+i+'"]')?.focus({preventScroll:true});
+    toast(id?'装備しました':'装備を外しました');
+   };
+  }
+  function draw(rebuild=true){
+   if(rebuild){
+    const rows=kindOf(k).filter(w=>own(k,w.id)>0&&cleanForm(w.name+' '+(w.type||'')).includes(cleanForm(query.value)));
+    const current=inSlot(equipmentFor(pid),k,i);
+    list.innerHTML=rows.map(w=>'<button type="button" data-id="'+esc(w.id)+'">'+art(w.image,w.name,type(k))+'<b>'+esc(w.name)+'</b><small>'+(w.id===current?'この枠に装着中':owners(k,w.id).length?'装着分あり':'未装着')+' / '+own(k,w.id)+'</small></button>').join('')||'<p>'+(query.value?'条件に一致する所持品がありません':'この種類の所持品がありません')+'</p>';
+    list.querySelectorAll('[data-id]').forEach(b=>{b.onclick=()=>{selection=b.dataset.id;memo.id=selection;draw(false);detail.scrollIntoView?.({block:'nearest'});};});
+    errors(list);
+   }
+   list.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',String(selection===b.dataset.id)));
+   details();
+  }
+  query.oninput=()=>{memo.query=query.value;memo.y=0;draw();list.scrollTop=0;};
+  m.body.querySelector('[data-clear]').onclick=()=>{selection='@remove';draw(false);detail.scrollIntoView?.({block:'nearest'});};
+  const savedY=memo.y;draw();list.scrollTop=savedY;
+ }
+ function renderWorkshop(){
+  if(!equipmentPlayerId||!player(equipmentPlayerId))equipmentPlayerId=state.party[0]?.[0]||'yusha';
+  const p=player(equipmentPlayerId),root=$('#equipmentContent');
+  if(!p||!root)return;
+  const lv=currentPlayerLevel(p.id),eq=equipmentFor(p.id);
+  $('#equipmentCoin').textContent=state.coins.toLocaleString()+' G';
+  $$('.equipment-tab').forEach(b=>{const yes=b.dataset.equipmentTab===equipmentTab;b.classList.toggle('active',yes);b.setAttribute('aria-pressed',String(yes));});
+  const slot=([k,i])=>{
+   const w=item(k,inSlot(eq,k,i)),m=type(k)==='medal';
+   const label=k.endsWith('Medal')?socketLabel(eq,k):w?'装着中':'空き枠';
+   return '<button type="button" class="wk270-slot '+type(k)+'" data-wk-slot="'+k+'" data-wk-index="'+i+'"><small>'+esc(slotName(k,i))+'</small>'+
+   (w?art(w.image,w.name,type(k)):'<i class="wk270-empty" aria-hidden="true">'+(m?'◉':k==='armor'?'◇':'＋')+'</i>')+
+   '<b>'+esc(w?.name||'未装着')+'</b><em>'+esc(label)+'</em></button>';
+  };
+  const medalTab=equipmentTab==='medals',armorTab=equipmentTab==='armor';
+  root.innerHTML='<section class="wk270-workshop"><header><small>BRASS & TIMBER WORKSHOP</small><h2>'+esc(medalTab?'装備メダル工房':armorTab?'防具の仕立て台':'装備工房')+'</h2></header>'+
+   '<div class="wk270-party">'+state.party.map(([id])=>{const q=player(id);return q?'<button type="button" data-wk-person="'+esc(q.id)+'" aria-pressed="'+(q.id===p.id)+'"><img src="'+esc(versionedPlay(q.image))+'" alt=""><b>'+esc(q.name)+'</b></button>':'';}).join('')+'</div>'+
+   '<div class="wk270-fitting"><article>'+art(versionedPlay(p.image),p.name,'hero')+'<h3>'+esc(p.name)+'</h3><p>Lv.'+lv+' / '+esc(weaponAllowedText(p))+'</p><button type="button" data-wk-status>ステータス詳細</button></article>'+
+   (medalTab?'<div class="wk270-workbench"><h3>装着中の武器・ボディ</h3><div class="wk270-tools">'+schema.slice(0,2).map(slot).join('')+'</div></div>':
+    '<div class="wk270-workbench"><h3>装備の棚</h3><div class="wk270-tools">'+(armorTab?[['armor',0]]:schema.slice(0,3)).map(slot).join('')+'</div></div>')+'</div>'+
+   '<div class="wk270-tray"><h3>装着先別メダルトレイ</h3><p>武器につく2枠と、装備メダルの3枠。枠をタップして手持ちと比較できます。</p><div class="wk270-medaltop">'+schema.slice(3,5).map(slot).join('')+'</div><div class="wk270-medalbottom">'+schema.slice(5).map(slot).join('')+'</div></div>'+
+   '<div class="wk270-footnote">主：能力100% / 副：能力50% / 装備メダル：能力10%。武器のメダルは枠ごとの数値・特性を使います。</div></section>';
+  errors(root);
+  root.querySelectorAll('[data-wk-person]').forEach(b=>b.onclick=()=>{equipmentPlayerId=b.dataset.wkPerson;renderEquipment();root.querySelector('[data-wk-person][aria-pressed=true]')?.focus({preventScroll:true});});
+  root.querySelectorAll('[data-wk-slot]').forEach(b=>b.onclick=()=>openWeaponPicker(p.id,b.dataset.wkSlot,+b.dataset.wkIndex,renderEquipment));
+  root.querySelector('[data-wk-status]').onclick=()=>openEquipmentDetail(p.id);
+ }
+ const oldOpenWeapon=openWeaponPicker;
+ openWeaponPicker=function(pid,k,i=0,onDone=null){
+  if(typeof campOpenV133==='function'&&campOpenV133())return oldOpenWeapon(pid,k,i,onDone);
+  if(!document.querySelector('#equipmentScreen.active'))return oldOpenWeapon(pid,k,i,onDone);
+  return openGear(pid,k,Number(i),onDone);
+ };
+ const rank={MOB:5,UR:4,SSR:3,SR:2,R:1};
+ const figureModes={read:'フィギュア図鑑',main:'メインフィギュア',sub:'サブフィギュア',shelf:'展示棚'};
+ function openExhibit(mode='read',pid='',slot=0,ace=false){
+  const realMode=Object.hasOwn(figureModes,mode)?mode:'read';
+  pid=canonicalPlayerId(pid);
+  const m=overlay(figureModes[realMode]+(ace?'・エース選択':''),'MOB FIGURE GALLERY / 真鍮と木の展示棚');
+  const cacheKey=realMode+':'+pid,memo=figureMemo.get(cacheKey)||{query:'',rarity:'all',series:'all',sort:'rarity',y:0,id:null};
+  figureMemo.set(cacheKey,memo);
+  const unlock=FIGURES.filter(f=>!f.pending&&figureOwned(f.id)>0);
+  const groupNames=new Map();
+  const itemGroups=new Map();
+  for(const banner of FIGURE_GACHAS_V96){
+   const matches=new Set((banner.extra||[]).map(p=>p.split('?')[0]));
+   if(!matches.size)continue;
+   let any=false;
+   for(const f of unlock){if(!matches.has((f.image||'').split('?')[0]))continue;(itemGroups.get(f.id)||itemGroups.set(f.id,new Set()).get(f.id)).add(banner.id);any=true;}
+   if(any)groupNames.set(banner.id,banner.name.replace(/ガチャ$/,''));
+  }
+  const existingShelf=()=>state.meta.figureShelfV218||[];
+  const mainIds=()=>normalizeFigureEquipmentRecord(state.meta.figureEquipment?.[pid]);
+  const curId=()=>realMode==='main'?mainIds()[slot]:realMode==='sub'?state.meta.subFiguresV218?.[pid]?.[slot]:null;
+  m.body.innerHTML='<p class="wk270-help">'+esc(realMode==='read'?'図鑑を眺めるだけでは装備も所持数も変わりません。':realMode==='sub'?'本編のサブ装備効果は既存の30%計算。SOUL・タグは発動しません。':realMode==='shelf'?'所持フィギュアを展示すると、既存の棚効果が適用されます。':'本編のメイン装備とSOULに対応しています。')+'</p>'+
+   (realMode==='shelf'?'<p class="wk270-shelf-limits">'+Object.entries(shelfLimitsV218).map(([r,n])=>r+' '+existingShelf().filter(id=>figureById(id)?.rarity===r).length+'/'+n).join(' / ')+'</p>':'')+
+   '<div class="wk270-filter wk270-galleryfilters"><label>名前・タグ<input type="search" data-q placeholder="フィギュアを探す"></label>'+
+   '<label>シリーズ<select data-series><option value="all">すべて</option>'+[...groupNames].map(([i,n])=>'<option value="'+esc(i)+'">'+esc(n)+'</option>').join('')+'<option value="other">その他の入手枠</option></select></label>'+
+   '<label>レア度<select data-rarity><option value="all">すべて</option>'+Object.keys(rank).map(r=>'<option>'+r+'</option>').join('')+'</select></label>'+
+   '<label>並び替え<select data-sort><option value="rarity">レア度</option><option value="name">名前</option><option value="acquired">入手順</option><option value="unused">未使用優先</option></select></label></div>'+
+   ((realMode==='main'||realMode==='sub')&&!ace?'<button type="button" data-wk-figremove>この枠から外す</button>':'')+
+   '<div class="wk270-gallery" data-gallery aria-label="フィギュア展示棚"></div><div data-figdetail class="wk270-inspector" aria-live="polite"></div>';
+  const list=m.body.querySelector('[data-gallery]'),detail=m.body.querySelector('[data-figdetail]');
+  let selected=memo.id,finished=false;
+  const choices={query:'q',rarity:'rarity',series:'series',sort:'sort'};
+  for(const [key,name] of Object.entries(choices)){const ctl=m.body.querySelector('[data-'+name+']');ctl.value=memo[key];ctl.addEventListener(key==='query'?'input':'change',()=>{memo[key]=ctl.value;memo.y=0;draw(true);list.scrollTop=0;});}
+  function drawDetails(){
+   if(selected==='@remove'){const id=curId();detail.innerHTML='<h3>この枠から外す</h3><p>'+esc(figureById(id)?.name||'この枠は空です')+'</p><button type="button" data-confirm'+(id?'':' disabled')+'>取り外しを確定</button>';detail.querySelector('[data-confirm]').onclick=()=>{if(finished||!curId())return;const ok=realMode==='main'?setFigureEquipment(pid,slot,null):assignFigureV218(null,'sub',pid,slot);if(!ok)return toast('取り外せませんでした');finished=true;m.close();renderEquipment();};return;}
+   const f=unlock.find(x=>x.id===selected);
+   if(!f){detail.innerHTML='<p>台座をタップすると、原画と効果を拡大して見られます。</p>';return;}
+   const os=figureOwnersV220(f.id),onShelf=existingShelf().includes(f.id),tierLimit=shelfLimitsV218[f.rarity];
+   const shelfFull=realMode==='shelf'&&!onShelf&&existingShelf().filter(id=>figureById(id)?.rarity===f.rarity).length>=tierLimit;
+   const source=rawFigureEffectsV218(f.id),effects=realMode==='sub'?scaleFigureEffectsV218(source):source;
+   const shownStats=Object.entries(effects.stats||{}).filter(([,n])=>n).map(([k,n])=>esc(stats[k]||k)+': '+(n>0?'+':'')+number(n)).join(' / ')||'なし';
+   const sourceNames=[...(itemGroups.get(f.id)||[])].map(id=>groupNames.get(id)).join(' / ')||'その他の入手枠';
+   const occupied=(realMode==='main'||realMode==='sub')&&curId()&&curId()!==f.id;
+   detail.innerHTML='<div class="wk270-figure-detail">'+art(f.image,f.name,'figure')+'<div><small>'+esc(f.rarity)+' / 所持 '+figureOwned(f.id)+' / +'+figurePlusV218(f.id)+'</small><h3>'+esc(f.name)+'</h3><p>シリーズ：'+esc(sourceNames)+'</p><p>使用場所：'+esc(os.map(o=>o.label).join(' / ')||'未使用')+'</p></div></div>'+
+    '<h4>本編の装備効果'+(realMode==='sub'?'（サブでの実値）':'')+'</h4><p>'+shownStats+'</p><p>特性：'+esc(f.traitText==='無し'?'なし':f.traitText||'なし')+(realMode==='sub'?'（原文。サブは既定倍率・発動条件を適用）':'')+'</p>'+
+    '<details><summary>タグ / モブピースバトル（別モード）</summary><p>'+esc((f.tags||[]).map(figureTagLabel).join(' / ')||'タグなし')+'</p>'+(()=>{const v=mobPieceStatsV96(f);return '<p>COST '+v.cost+' / LIFE '+v.life+' / POWER '+v.power+' / DEFENSE '+(v.defense??v.def)+'</p>';})()+'</details>'+
+    (realMode!=='read'&&os.length&&!(onShelf&&realMode==='shelf')&&curId()!==f.id?'<p class="wk270-stop">確定すると、上の使用場所から移動します。</p>':'')+
+    (occupied?'<p>現在の枠から外れるフィギュア：'+esc(figureById(curId())?.name||'')+'</p>':'')+
+    (shelfFull?'<p class="wk270-stop">このレア度の展示棚は満杯です。</p>':'')+
+    (realMode==='read'?'':onShelf&&realMode==='shelf'?'<button data-unshelf type="button">棚から外すと確定</button>':
+    '<button data-commit type="button"'+(shelfFull||(!ace&&curId()===f.id)?' disabled':'')+'>'+(ace?'エースを確定':realMode==='shelf'?'展示を確定':'装備を確定')+'</button>');
+   errors(detail);
+   const refresh=()=>{const y=list.scrollTop;draw(true);list.scrollTop=y;renderHome();};
+   const unshelf=detail.querySelector('[data-unshelf]');
+   if(unshelf)unshelf.onclick=()=>{if(!existingShelf().includes(f.id))return;state.meta.figureShelfV218=existingShelf().filter(id=>id!==f.id);saveMeta();refresh();};
+   const commit=detail.querySelector('[data-commit]');
+   if(commit)commit.onclick=async()=>{if(finished)return;if(ace){m.close();return autoFigureGroupV220(pid,realMode,f);}const ok=realMode==='main'?setFigureEquipment(pid,slot,f.id):assignFigureV218(f.id,realMode,pid,slot);if(!ok)return toast('空き枠と装備条件を確認してください');if(realMode==='shelf'){refresh();return;}finished=true;m.close();renderEquipment();};
+  }
+  function draw(rebuild){
+   if(rebuild){
+    const rows=unlock.filter(f=>(memo.rarity==='all'||memo.rarity===f.rarity)&&(memo.series==='all'||(memo.series==='other'?!itemGroups.has(f.id):itemGroups.get(f.id)?.has(memo.series)))&&cleanForm([f.name,f.traitText,...(f.tags||[]).map(figureTagLabel),...(f.adjacencyTags||[]).map(id=>ADJACENCY_TAGS_V174[id]?.name||id)].join(' ')).includes(cleanForm(memo.query))).sort((a,b)=>{
+     const byName=()=>a.name.localeCompare(b.name,'ja');
+     if(memo.sort==='name')return byName();
+     if(memo.sort==='acquired')return figureOrderIndex(a.id)-figureOrderIndex(b.id)||byName();
+     if(memo.sort==='unused'){const diff=Number(!!figureOwnersV220(a.id).length)-Number(!!figureOwnersV220(b.id).length);if(diff)return diff;}
+     return(rank[b.rarity]||0)-(rank[a.rarity]||0)||byName();
+    });
+    list.innerHTML=rows.map(f=>'<button type="button" data-fig="'+esc(f.id)+'">'+art(f.image,f.name,'figure')+'<b>'+esc(f.name)+'</b><small>'+esc(f.rarity)+' / 所持 '+figureOwned(f.id)+'</small></button>').join('')||'<p>'+esc(unlock.length?'条件に合うフィギュアがありません。':'所持フィギュアがありません。')+'</p>';
+    list.querySelectorAll('[data-fig]').forEach(b=>b.onclick=()=>{selected=b.dataset.fig;memo.id=selected;draw(false);detail.scrollIntoView?.({block:'nearest'});});
+    errors(list);
+   }
+   list.querySelectorAll('[data-fig]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fig===selected)));
+   drawDetails();
+  }
+  m.body.querySelector('[data-wk-figremove]')?.addEventListener('click',()=>{selected='@remove';draw(false);});
+  list.onscroll=()=>{memo.y=list.scrollTop;};const y=memo.y;draw(true);list.scrollTop=y;
+ }
+ openFigureChooseV220=openExhibit;
+ const oldRender=renderEquipment;
+ renderEquipment=function(...args){
+  const bar=document.querySelector('#equipmentScreen .equipment-tabs');
+  if(bar&&!bar.querySelector('[data-equipment-tab="medals"]')){
+   const b=document.createElement('button');b.type='button';b.className='equipment-tab';b.dataset.equipmentTab='medals';b.textContent='装備メダル';
+   bar.querySelector('[data-equipment-tab="armor"]')?.after(b);
+   b.onclick=()=>{equipmentTab='medals';renderEquipment();};
+  }
+  if(['equip','armor','medals'].includes(equipmentTab))return renderWorkshop();
+  const out=oldRender(...args),root=document.querySelector('#equipmentContent .figure-group-v220');
+  if(root&&['figures','subfigures'].includes(equipmentTab)){
+   root.classList.add('wk270-figure-room');
+   for(const img of root.querySelectorAll('.figure-slots-v220 img')){
+    const original=img.getAttribute('src');img.removeAttribute('data-fallback-src');img.removeAttribute('data-fallback-chain');
+    // Rebuild the image to detach legacy generic recovery listeners.
+    const a=document.createElement('span');a.className='wk270-art figure';a.innerHTML=safeSrc(original)?'<img src="'+safeSrc(original)+'" alt=""><small hidden>原画を表示できません</small>':'<small>原画を確認できません</small>';img.replaceWith(a);
+   }
+   const browse=document.createElement('button');browse.type='button';browse.className='wk270-browse';browse.textContent='展示棚の図鑑を見る';browse.onclick=()=>openExhibit('read');
+   root.querySelector('.figure-actions-v220')?.prepend(browse);errors(root);
+  }
+  return out;
+ };
+})();
+/* END MOB STORY v270 section 4 */
+
+
+
+/* MOB STORY: record training prices/levels shared by list, confirmation, and actual casts. */
+const RecordTraining=Object.freeze((()=>{
+ const fees=Object.freeze([[0,0,100],[100000,50,106],[300000,60,112],[400000,65,118],[500000,70,124],[600000,75,130],[700000,80,135],[800000,85,140],[900000,90,145],[1000000,100,150]].map(Object.freeze));
+ function level(levels,recordId){const value=Object.hasOwn(levels??{},recordId)?levels[recordId]:0;return Number.isInteger(value)&&value>=0&&value<fees.length?value:0;}
+ const percent=n=>(fees[n]??fees[0])[2];
+ const power=(base,n)=>Number.isFinite(base)?base*percent(n)/100:base;
+ const band=n=>n===9?'final':n>=7?'echo':n>=4?'dual':n>=1?'trace':'base';
+ function quote(levels,recordId,coins,diamonds){
+   const cur=level(levels,recordId),next=fees[cur+1]; if(!next)return {cur,max:true};
+   const [coinCost,diamondCost,to]=next;
+   const coinMissing=Math.max(0,coinCost-coins),diamondMissing=Math.max(0,diamondCost-diamonds);
+   return {cur,next:cur+1,from:percent(cur),to,coinCost,diamondCost,coinMissing,diamondMissing,ready:Number.isSafeInteger(coins)&&Number.isSafeInteger(diamonds)&&!coinMissing&&!diamondMissing};
+ }
+ return {fees,level,percent,power,band,quote,max:fees.length-1};
+})());
+// UPDATE_RECORD_TRAINING_V270_BEGIN
+const recordWalletKeyV270='mobQuestMetaV1';
+const recordMotiveV270={keronoishou:'frog',watashinomirai:'future',garagaranotabi:'stone',kakashitokomugi:'wheat',kizutsukukitsutsuki:'spark',kumanokomiteitanoaberto:'shade'};
+const recordCoinTextV270=n=>n.toLocaleString('ja-JP');
+const recordRevisionV270=meta=>Number.isSafeInteger(meta?.recordTrainingRevisionV270)?meta.recordTrainingRevisionV270:0;
+function getRecordArtInfo(actor,spellId,meta=state.meta){
+ const record=STORY_RECORDS_V119.find(r=>r.spellId&&r.spellId===spellId);
+ if(!record||!meta?.storyRecordsV119?.[record.no])return null;
+ const holder=meta.recordMagicLearnedV119?.[record.no],spell=recordSpellV119(record);
+ if(!holder||holder.spellId!==spellId||!spell?.recordMagic||!holder.playerId||actor&&canonicalPlayerId(actor.id)!==canonicalPlayerId(holder.playerId))return null;
+ const level=RecordTraining.level(meta.recordTrainingLevelsV270,spellId);
+ // Display index derived from real base strength, not a resource or separate catalog stat.
+ return {record,spell,spellId,holder,level,percent:RecordTraining.percent(level),damagePower:RecordTraining.power(spell.power,level),band:RecordTraining.band(level),points:RecordTraining.percent(level),motive:recordMotiveV270[spellId]};
+}
+function recoveryRecordTrainingV270(incoming,previous){
+ const levels={...incoming.recordTrainingLevelsV270}, owned={...incoming.storyRecordsV119}, learned={...incoming.recordMagicLearnedV119};
+ const byPlayer={...incoming.recordMagicByPlayerV119};
+ let coinSpent=0,diamondSpent=0;
+ for(const rec of STORY_RECORDS_V119){
+  if(!rec.spellId)continue;
+  const a=RecordTraining.level(levels,rec.spellId),b=RecordTraining.level(previous.recordTrainingLevelsV270,rec.spellId);
+  if(b<=a)continue;
+  for(let i=a+1;i<=b;i++){coinSpent+=RecordTraining.fees[i][0];diamondSpent+=RecordTraining.fees[i][1];}
+  levels[rec.spellId]=b;owned[rec.no]=true;
+  const owner=previous.recordMagicLearnedV119?.[rec.no];
+  if(owner?.playerId){learned[rec.no]=owner;byPlayer[owner.playerId]=[...new Set([...(byPlayer[owner.playerId]||[]),rec.spellId])];}
+ }
+ if(!coinSpent)return {meta:incoming,coinSpent,diamondSpent};
+ return {meta:{...incoming,recordTrainingLevelsV270:levels,recordTrainingRevisionV270:recordRevisionV270(previous),storyRecordsV119:owned,
+  recordMagicLearnedV119:learned,recordMagicByPlayerV119:byPlayer},coinSpent,diamondSpent};
+}
+const recordSaveBaseV270=saveMeta;
+saveMeta=function(...args){
+ try{
+  const raw=localStorage.getItem(recordWalletKeyV270);
+  if(raw&&recordRevisionV270(JSON.parse(raw))!==recordRevisionV270(state.meta)){
+   // Do not replace a payout/level written by a different tab with old game state.
+   if(!window.__mobRecordStaleV270){window.__mobRecordStaleV270=true;notice('別の画面でレコードを強化しました。保存を続けるにはこの画面を読み込み直してください。','danger',2300);}
+   return false;
+  }
+ }catch(_){}
+ return recordSaveBaseV270(...args);
+};
+function recordQuoteV270(spellId){
+ const info=getRecordArtInfo(null,spellId); if(!info)return null;
+ const coins=state.coins,diamonds=Number(state.meta.diamonds)||0;
+ // Read the consolidated saved wallet when quoting; a stale tab cannot overwrite a newer upgrade.
+ let snapshot=null, blocked=false;
+ try{snapshot=localStorage.getItem(recordWalletKeyV270);const saved=snapshot?JSON.parse(snapshot):null;
+  if(saved&&(recordRevisionV270(saved)!==recordRevisionV270(state.meta)||Number(saved.coins||0)!==coins||Number(saved.diamonds||0)!==diamonds))blocked=true;
+ }catch(_){blocked=true;}
+ return {info,coins,diamonds,snapshot,blocked,...RecordTraining.quote(state.meta.recordTrainingLevelsV270,spellId,coins,diamonds)};
+}
+function commitRecordTrainingLockedV270(expected){
+ let now;
+ try {
+  now=recordQuoteV270(expected.info.spellId);
+  if(!now||now.blocked||now.snapshot!==expected.snapshot||now.cur!==expected.cur||now.coins!==expected.coins||now.diamonds!==expected.diamonds)return {error:'情報が変わりました。閉じてから開き直してください。'};
+  if(!now.ready)return {error:'必要なコイン・ダイヤを確認してください。'};
+  if(localStorage.getItem(recordWalletKeyV270)!==now.snapshot)return {error:'別の画面でセーブが更新されました。'};
+  const next={...state.meta,coins:now.coins-now.coinCost,diamonds:now.diamonds-now.diamondCost,
+   recordTrainingLevelsV270:{...state.meta.recordTrainingLevelsV270,[now.info.spellId]:now.next},
+   recordTrainingRevisionV270:recordRevisionV270(state.meta)+1};
+  // Wallet, level and learned holder share one storage key. No in-memory debit until this write succeeds.
+  localStorage.setItem(recordWalletKeyV270,JSON.stringify(next));
+  state.coins=next.coins;state.meta=next;
+  return {now,next};
+ }catch(_){return {error:'保存できなかったため、強化も支払いも行っていません。'};}
+}
+async function commitRecordTrainingV270(expected){
+ // A locked critical section serializes purchases across tabs wherever supported. Older browsers
+ // do not promise synchronous cross-tab compare-and-set; leave the wallet untouched there.
+ if(navigator.locks?.request){
+  try{return await navigator.locks.request('mob-quest-record-training',()=>commitRecordTrainingLockedV270(expected));}
+  catch(_){return {error:'支払い処理を開始できませんでした。'};}
+ }
+ return {error:'このブラウザでは安全な保存を開始できません。SafariまたはChromeの最新版で開いてください。'};
+}
+function recordRefreshBadgesV270(){
+ for(const b of $$('[data-story-record-v119]',$('#castleContent')||document)){
+  const rec=storyRecordV119(b.dataset.storyRecordV119),info=getRecordArtInfo(null,rec?.spellId); if(!info)continue;
+  let badge=b.parentNode?.querySelector('.record-train-lv');
+  if(!badge){badge=document.createElement('span');badge.className='record-train-lv';b.parentNode.append(badge);}
+  badge.textContent=info.level===9?'Lv9 最大':'Lv'+info.level;
+  if(!b.parentNode?.querySelector('.record-train-orbit-label')){const lbl=document.createElement('span');lbl.className='record-train-orbit-label';lbl.textContent=info.spell.name;b.parentNode.append(lbl);}
+ }
+}
+const recordRenderBaseV270=renderRecordRoom;
+renderRecordRoom=function(...args){const result=recordRenderBaseV270(...args);recordRefreshBadgesV270();return result;};
+let recordOpeningV270=false;
+const recordOpenBaseV270=openStoryRecordV119;
+openStoryRecordV119=async function(no){
+ if(recordOpeningV270)return;
+ recordOpeningV270=true;
+ try{
+   migrateStoryRecordsV119();
+   const rec=storyRecordV119(no),quote=recordQuoteV270(rec?.spellId);
+   if(!quote)return await recordOpenBaseV270(no);
+   return await showRecordTrainV270(quote);
+ }finally{recordOpeningV270=false;}
+};
+async function showRecordTrainV270(q){
+ const previous=document.activeElement;
+ return new Promise(resolve=>{
+  const d=document.createElement('dialog');d.className='record-train-panel';d.setAttribute('aria-labelledby','recordTrainHeadingV270');
+  const {info}=q,who=player(info.holder.playerId)?.name||info.holder.playerId;
+  const short=n=>recordCoinTextV270(n)+' G',diamond=n=>recordCoinTextV270(n)+'個';
+  const row=(label,value)=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>';
+  const layout=(heading,rows,result=false)=>
+   '<div class="record-train-stage"><div class="record-train-disc" data-record-style="'+info.motive+'"><img src="'+info.record.image+'" alt=""></div><div><small>レコード：'+info.record.name+'</small><strong>'+info.spell.name+'</strong><small>習得者：'+who+'</small></div></div><h2 id="recordTrainHeadingV270">'+heading+'</h2><dl class="record-train-stats">'+rows+'</dl><p class="record-train-alert" aria-live="polite"'+(result?' hidden':'')+'></p><div class="record-train-choices"><button type="button" data-record-back>戻る</button>'+(result||q.max?'':'<button class="record-train-confirm" type="button">強化する</button>')+'</div>';
+  const summary=q.max?row('強化段階','Lv9　最大強化')+row('威力','150%')+row('必殺ポイント（威力目安）',q.info.points):
+   row('強化段階','Lv'+q.cur+' → Lv'+q.next)+row('威力',q.from+'% → '+q.to+'%')+
+   row('必殺ポイント（威力目安）',q.info.points+' → '+q.to)+row('必要コイン',short(q.coinCost)+' ／ '+short(q.coins))+row('必要ダイヤ',diamond(q.diamondCost)+' ／ '+diamond(q.diamonds));
+  d.innerHTML=layout(q.max?'最大強化': 'このレコード技を強化しますか？',summary+row('発動時の基本消費MP',info.spell.cost));
+  document.body.append(d);bindImages(d);
+  const done=()=>{d.close();d.remove();previous?.focus?.({preventScroll:true});resolve();};
+  let busy=false;
+  d.addEventListener('cancel',e=>{e.preventDefault();if(!busy)done();});
+  $('[data-record-back]',d).onclick=done;
+  const b=$('.record-train-confirm',d),message=$('.record-train-alert',d);
+  if(b){
+   const needs=[];
+   if(q.coinMissing)needs.push('コインが'+short(q.coinMissing)+'足りません。');
+   if(q.diamondMissing)needs.push('ダイヤが'+diamond(q.diamondMissing)+'足りません。');
+   if(q.blocked)needs.push('別の画面の更新を確認しました。ページを開き直してください。');
+   b.disabled=!q.ready||q.blocked; message.textContent=needs.join(' ');
+   b.onclick=async()=>{
+    if(busy)return;busy=true;b.disabled=true;$('[data-record-back]',d).disabled=true;
+    const result=await commitRecordTrainingV270(q);
+    busy=false;
+    if(result.error){message.textContent=result.error;$('[data-record-back]',d).disabled=false;return;}
+    const n=result.now;
+    d.innerHTML=layout('レコード技を強化しました！',row('強化段階','Lv'+n.cur+' → Lv'+n.next)+row('威力',n.from+'% → '+n.to+'%')+
+      row('必殺ポイント（威力目安）',n.to)+row('残りコイン',short(result.next.coins))+row('残りダイヤ',diamond(result.next.diamonds)),true);
+    bindImages(d);d.classList.add('record-train-won');$('[data-record-back]',d).onclick=done;
+    recordRefreshBadgesV270();$('[data-record-back]',d).focus({preventScroll:true});
+   };
+  }
+  d.showModal();$('[data-record-back]',d).focus({preventScroll:true});
+ });
+}
+async function recordActionCutinV270(a,chosen,rec){
+ const el=$('#actionBanner');
+ if(!rec||!el)return actionCutin(a.name+'の'+chosen.name+'！','system',620);
+ const animation=actionCutin(a.name+'の'+chosen.name+'！','system',620);
+ const badge=document.createElement('span');badge.className='record-train-lv';badge.textContent='Lv'+rec.level;
+ el.append(badge);await animation;
+}
+function recordImpactV270(info,target){
+ if(info.level<1)return;
+ const layer=$('#battleFxLayer');if(!layer)return;
+ const art=document.createElement('span');art.className='record-impact-v270';art.dataset.band=info.band;art.dataset.motive=info.motive;art.setAttribute('aria-hidden','true');
+ art.innerHTML='<i></i><b></b><em></em>';positionEffect(art,'enemy:'+target.uid);layer.append(art);
+ setTimeout(()=>art.remove(),info.band==='final'?680:530);
+}
+async function recordAoeV270(a,chosen,info){
+ const b=state.battle,targets=[...livingEnemies()];
+ for(const e of targets){
+  if(state.battle!==b||b.finished)break;
+  const hit=applyEnemyDamageTo(a,e,info.damagePower,'magic',0,false,true);
+  if(hit.value>0&&!hit.miss){fx('magic','enemy:'+e.uid);recordImpactV270(info,e);}
+  await delay(170);
+ }
+}
+// UPDATE_RECORD_TRAINING_V270_END
+
+// MQ270_BATTLE_BEGIN
+const mqArtV270=Object.freeze({
+ '火':['flame','#9f382d','#ffd38f','M46 11C53 33 24 32 25 53c-9-8-9-16-8-22C1 51 13 76 43 76c20 0 33-15 31-29-1-12-8-21-16-26 5 18-6 20-8 9z','M41 40c-1 14-15 17-12 27 3 10 18 11 24 2 6-10-4-11-7-25z'],
+ '水':['wave','#285b91','#98e6f2','M6 55c19 5 23-11 36-26 14-17 34-21 39 2-7-6-14-4-20 4 12 1 18 11 12 21-5 8-19 13-34 13C18 69 12 64 6 55z','M15 55c18 3 26-18 39-25 8-5 14-5 19-2-14 4-18 13-21 20-8 14-24 15-37 7z'],
+ '風':['wind','#397153','#c9f1ac','M9 27c18 6 35-10 53-7 15 2 16 15 6 20-6 4-12 0-12-4 8 0 7-5 1-5-13-1-27 13-48 7zM8 53c15 6 28 5 46-5 16-9 29-4 29 8-8-6-14-3-23 2-17 10-33 12-48 5z','M15 30c18 2 33-11 47-6 8 2 8 9 4 11 0-5-4-7-10-7-13 1-22 9-40 8z'],
+ '雷':['bolt','#8b5c18','#ffe57d','M47 9 22 49h20l-8 29 38-43H51l13-26z','M48 13 29 45h17l-7 22 23-28H46l12-26z'],
+ '地':['stone','#7c5035','#eccc8e','M14 63 21 33 40 14 65 21 78 45 67 67 45 76z','M23 35 41 17 59 22 49 44 28 52z'],
+ '光':['light','#8c6618','#fff1a1','M42 7 49 32 75 24 59 46 75 65 50 58 42 80 34 57 9 65 24 44 9 24 35 32z','M42 19 47 38 62 34 53 46 63 56 47 51 42 67 37 51 22 56 31 45 22 34 37 38z'],
+ '闇':['moon','#603e89','#e5b1f8','M49 10C24 7 7 26 11 48c4 23 23 34 44 27 16-4 24-17 24-32-15 19-37 17-46 3-7-13 1-30 16-36z','M34 17C15 26 14 50 28 62c10 8 25 9 38-2-19 6-34 1-41-10-6-10-1-24 9-33z'],
+ '補':['support','#7b3a68','#ffb8da','M26 15c7 0 12 4 16 10 5-7 10-10 17-10 11 0 18 8 18 18 0 14-15 27-35 40C21 60 7 47 7 33c0-10 8-18 19-18z','M38 28h8v12h12v8H46v12h-8V48H26v-8h12z'],
+ '技':['stroke','#91432e','#ffd691','M11 67c9-19 31-39 67-53L60 37l14-3C60 57 41 68 11 67z','M21 61c16-16 31-24 45-31-13 15-26 26-45 31z'],
+ '無':['ring','#486a89','#b9d6ef','M42 9c21 0 35 15 35 32S61 76 42 76 7 61 7 42 22 9 42 9zM42 23a19 19 0 1 0 0 38 19 19 0 0 0 0-38z','M28 16c12-5 23-4 34 4C46 14 29 26 20 34c1-7 4-13 8-18z']
+});
+function mqE270(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function mqRecordV270(a,s){return typeof getRecordArtInfo==='function'?getRecordArtInfo(a,s?.id):null;}
+function mqArtMarkup270(kind,s,record){
+ const actionArtV271=kind==='magic'&&(['hoku','neo'].includes(s?.id))?s.id:null;
+ if(actionArtV271)return '<span class="mq270-skill-art mq271-action-art"><img src="assets/magic-action-v271/'+actionArtV271+'.svg" alt=""></span>';
+ const k=s?.support?'補':kind==='special'&&!s?.element?'技':s?.element;
+ const [shape,ink,pale,outline,detail]=mqArtV270[k]||mqArtV270[kind==='special'?'技':'無'];
+ const image=record?.record?.image;
+ if(image&&/^(icon|item|skill)\/[A-Za-z0-9_.-]+$/.test(image))return '<span class="mq270-skill-art mq270-record-disc"><img src="'+mqE270(image)+'" alt=""></span>';
+ return '<span class="mq270-skill-art" data-element-art="'+shape+'" style="--mq-ink:'+ink+';--mq-cream:'+pale+'"><svg aria-hidden="true" viewBox="0 0 84 84"><path class="mq270-plate" d="M7 20 22 8h38l17 13v43L59 77H23L7 65z"/><path class="mq270-edge" d="m17 24 10-8h29l10 8M16 60l12 8h28l11-9"/><path class="mq270-icon" fill-rule="evenodd" d="'+outline+'"/><path class="mq270-glint" d="'+detail+'"/></svg></span>';
+}
+function mqSkill270(kind,button){
+ const id=kind==='magic'?button.dataset.magicId:button.dataset.techId;
+ const db=kind==='magic'?MOB_DATA.magicCatalog:MOB_DATA.techniqueCatalog;
+ return db?.find(s=>s.id===id)||(button.hasAttribute('data-use-special')&&activeAlly()?temporaryTechnique(activeAlly()):null);
+}
+function mqSkillTarget270(s){
+ if(s?.targetId){const t=allyById(s.targetId);return t&&!t.dead&&t.hp>0?{label:t.name,id:t.id}:null;}
+ if(s?.support||s?.selfBuffV259||s?.target==='self'||s?.kind==='selfBuff'){
+  if(s?.target==='ally')return null;
+  return {label:s?.target==='all'?'味方全体':'自分'};
+ }
+ if(s?.target==='all'||s?.tier==='all')return livingEnemies().length?{label:'敵全体'}:null;
+ const b=state.battle,e=enemyByUid(b?.targetEnemyId);
+ return e&&e.hp>0?{label:e.name,id:e.uid}:null;
+}
+function mqCost270(kind,s,a){return Math.max(0,Number(kind==='special'&&s?.exclusiveV260?exclusiveCostV260(a,s):s?.cost)||0);}
+function mqConfirmPref270(){try{return localStorage.getItem('mq270-battle-confirm')==='1';}catch{return false;}}
+let mqDialogPending270=false;
+const mqOldConfirm270=confirmBattleSkillUse;
+confirmBattleSkillUse=async function(kind,s,a){
+ if(!['magic','special'].includes(kind))return mqOldConfirm270(kind,s,a);
+ const b=state.battle;if(!b||b.finished||b.busy||activeAlly()?.id!==a?.id||mqDialogPending270)return false;
+ const tgt=mqSkillTarget270(s),cost=mqCost270(kind,s,a),record=mqRecordV270(a,s);
+ if(!tgt){notice('バトル画面で有効な対象を選んでください','danger');return false;}
+ if(a.mpNow<cost){notice('MPが '+Math.ceil(cost-a.mpNow)+' 足りません','danger');return false;}
+ if(!mqConfirmPref270())return true;
+ mqDialogPending270=true;
+ const dialog=document.createElement('dialog');dialog.className='mq270-tech-dialog';dialog.setAttribute('aria-labelledby','mq270-tech-title');
+ const effect=s?.effectText||(s?.support?supportMagicTextV109(s):battleEffectSummary(kind,s));
+ dialog.innerHTML='<div class="mq270-tech-dialog-frame"><header>'+mqArtMarkup270(kind,s,record)+'<div><p>'+(record?'レコード技':kind==='magic'?'魔法':'特技')+'</p><h2 id="mq270-tech-title">'+mqE270(s?.name||'技')+(record?' <span class="mq270-level">Lv'+record.level+'</span>':'')+'</h2></div></header><p class="mq270-tech-desc">'+mqE270(effect)+'</p><dl><div><dt>対象</dt><dd>'+mqE270(tgt.label)+'</dd></div><div><dt>消費MP</dt><dd>'+cost+' / '+Math.floor(a.mpNow)+'</dd></div>'+(record?.points!=null?'<div><dt>必殺ポイント</dt><dd>'+record.points+'</dd></div>':'')+'</dl><footer><button type="button" data-no>戻る</button><button type="button" data-yes>この技を使う</button></footer></div>';
+ document.body.appendChild(dialog);
+ try{
+  if(typeof dialog.showModal!=='function')return await mqOldConfirm270(kind,s,a);
+  return await new Promise(resolve=>{
+   let closed=false;
+   const finish=ok=>{if(closed)return;closed=true;dialog.close();resolve(ok&&state.battle===b&&!b.busy&&!b.finished&&activeAlly()?.id===a.id&&a.mpNow>=cost&&mqSkillTarget270(s)?.id===tgt.id&&!!mqSkillTarget270(s));};
+   $('[data-no]',dialog).onclick=()=>finish(false);$('[data-yes]',dialog).onclick=()=>finish(true);
+   dialog.addEventListener('cancel',e=>{e.preventDefault();finish(false);});
+   dialog.addEventListener('close',()=>finish(false),{once:true});
+   dialog.showModal();$('[data-no]',dialog).focus();
+  });
+ }finally{mqDialogPending270=false;dialog.remove();}
+};
+const mqOpenSkillV270=openSkillMenu;
+openSkillMenu=function(kind,...args){
+ const result=mqOpenSkillV270(kind,...args),sheet=$('#skillMenu'),list=$('#skillMenuList'),a=activeAlly();
+ if(!sheet||!list)return result;
+ sheet.classList.toggle('mq270-skillbook',kind==='magic'||kind==='special');
+ if(!a||!['magic','special'].includes(kind))return result;
+ sheet.dataset.skillBookKind=kind;
+ const target=enemyByUid(state.battle?.targetEnemyId);
+ let targetLine=$('#mq270-current-target',sheet);
+ if(!targetLine){targetLine=document.createElement('p');targetLine.id='mq270-current-target';list.before(targetLine);}
+ targetLine.textContent=target&&target.hp>0?'選択中の敵：'+target.name:'対象は技を選んで確認';
+ for(const btn of $$('[data-magic-id],[data-tech-id],[data-use-special]',list)){
+  const s=mqSkill270(kind,btn);if(!s)continue;
+  const record=mqRecordV270(a,s),symbol=$('.skill-symbol,.ult-thumb',btn);
+  if(symbol)symbol.outerHTML=mqArtMarkup270(kind,s,record);else btn.insertAdjacentHTML('afterbegin',mqArtMarkup270(kind,s,record));
+  const heading=$('b',btn),line=$('small',btn),cost=mqCost270(kind,s,a);
+  if(heading&&record){const level=document.createElement('span');level.className='mq270-level';level.textContent='Lv'+record.level;heading.append(' ',level);}
+  if(line){if(s.effectText)line.textContent=s.effectText;else if(s.support)line.textContent=supportMagicTextV109(s);if(record?.points!=null)line.append(' ／ 必殺ポイント '+record.points);}
+  if(a.mpNow<cost)btn.setAttribute('aria-label',s.name+'。MPが'+Math.ceil(cost-a.mpNow)+'足りません');
+ }
+ return result;
+};
+const mqTargetMenuV270=renderSupportTargetMenuV109;
+renderSupportTargetMenuV109=function(...args){const r=mqTargetMenuV270(...args);const e=$('#mq270-current-target');if(e)e.textContent='効果を受ける味方を選ぶ';return r;};
+const mqSettingsV270=renderSettings;
+renderSettings=function(...args){
+ const r=mqSettingsV270(...args),overlay=$('#settingsOverlay'),before=$('#testModeControls');
+ if(!overlay)return r;
+ let root=$('#mq270-skill-setting');
+ if(!root){
+  root=document.createElement('section');root.id='mq270-skill-setting';root.className='settings-section mq270-setting';
+  root.innerHTML='<label><input type="checkbox"> 魔法・特技を使う前に確認する</label><small>オフでは、すでに選んだ対象にすぐ実行します。</small>';
+  const parent=before?.parentElement; if(parent)parent.insertBefore(root,before);else ($('.settings-panel',overlay)||overlay).append(root);
+  $('input',root).onchange=e=>{try{localStorage.setItem('mq270-battle-confirm',e.target.checked?'1':'0');}catch{e.target.checked=false;}};
+ }
+ $('input',root).checked=mqConfirmPref270();
+ return r;
+};
+const mqCutinV270=actionCutin;
+actionCutin=async function(text,tone,...args){
+ const banner=$('#actionBanner'),a=activeAlly(),skills=state.battle&&a?[...(MOB_DATA.magicCatalog||[]),...(MOB_DATA.techniqueCatalog||[])]:[];
+ const card=skills.find(s=>s?.name&&String(text).includes(s.name));
+ if(!card||!banner)return mqCutinV270(text,tone,...args);
+ banner.classList.add('mq270-art-banner');
+ const art=mqArtV270[card.support?'補':card.element]||mqArtV270['技'];
+ banner.style.setProperty('--mq270-cutin-ink',art[1]);banner.style.setProperty('--mq270-cutin-paper',art[2]);
+ try{return await mqCutinV270(text,tone,...args);}finally{banner.classList.remove('mq270-art-banner');banner.style.removeProperty('--mq270-cutin-ink');banner.style.removeProperty('--mq270-cutin-paper');}
+};
+// MQ270_BATTLE_END
+// MQ271_BATTLE_LAYOUT_BEGIN
+function mq271PickerRoom(){
+ const sheet=$('#skillMenu'),screen=$('#battleScreen'),enemies=$('#enemyArea');if(!sheet||sheet.hidden||!enemies||!screen||!sheet.classList.contains('mq271-picker'))return;
+ const bottom=screen.getBoundingClientRect().bottom,units=$$('.enemy-unit .enemy-nameplate',enemies).filter(el=>el.getBoundingClientRect().height>0);
+ const enemyBottom=units.length?Math.max(...units.map(el=>el.getBoundingClientRect().bottom)):enemies.getBoundingClientRect().bottom;
+ const available=Math.floor(bottom-enemyBottom-8);
+ // The rail keeps a useful single row on exceptionally small viewports.
+ sheet.style.setProperty('--mq271-picker-room',Math.max(164,available)+'px');
+}
+function mq271PickerTarget(){
+ const sheet=$('#skillMenu'),line=$('#mq270-current-target',sheet);
+ if(!line||sheet.hidden||!sheet.classList.contains('mq271-picker')||sheet.dataset.pickerStage==='support-target')return;
+ if($('#skillFiltersV261 [data-category=support][aria-pressed=true]',sheet)){line.textContent='味方への補助・回復魔法';return;}
+ const e=enemyByUid(state.battle?.targetEnemyId);
+ line.textContent=e&&e.hp>0?'対象：'+e.name+'（敵をタップして切替）':'敵をタップして対象を選択';
+}
+const mq271SetTarget=setEnemyTarget;
+setEnemyTarget=function(...args){const result=mq271SetTarget(...args);mq271PickerTarget();mq271PickerRoom();return result;};
+const mq271OpenSkill=openSkillMenu;
+openSkillMenu=function(kind,...args){
+ const sheet=$('#skillMenu'),wasTarget=sheet?.dataset.pickerStage==='support-target',result=mq271OpenSkill(kind,...args);
+ if(!sheet||sheet.hidden||!activeAlly())return result;
+ if(!['magic','special','ultimate'].includes(kind))return result;
+ sheet.classList.add('mq271-picker');sheet.dataset.pickerStage='list';sheet.dataset.skillBookKind=kind;
+ const close=$('[data-close-sheet]',sheet);close.textContent='閉じる';close.setAttribute('aria-label','技の選択を閉じる');
+ sheet.setAttribute('role','region');sheet.setAttribute('aria-labelledby','skillMenuTitle');
+ const list=$('#skillMenuList'),targetLine=$('#mq270-current-target',sheet);if(targetLine&&!targetLine.hasAttribute('aria-live'))targetLine.setAttribute('aria-live','polite');
+ for(const btn of $$('[data-magic-id],[data-tech-id],[data-use-special]',list)){
+  const sk=mqSkill270(kind,btn),actor=activeAlly();if(!sk||!actor)continue;
+  const cost=mqCost270(kind,sk,actor);
+  if(actor.mpNow<cost){
+   btn.setAttribute('aria-disabled','true');
+   const label=$('em',btn);if(label)label.textContent='MP '+cost+'・不足';
+  }
+ }
+ list.scrollTop=0;mq271PickerTarget();mq271PickerRoom();requestAnimationFrame(mq271PickerRoom);
+ if(wasTarget){const support=$('#skillFiltersV261 [data-category=support]');support?.focus({preventScroll:true});}
+ else close.focus({preventScroll:true});
+ return result;
+};
+const mq271SupportTarget=renderSupportTargetMenuV109;
+renderSupportTargetMenuV109=function(...args){
+ const result=mq271SupportTarget(...args),sheet=$('#skillMenu'),list=$('#skillMenuList');
+ sheet.dataset.pickerStage='support-target';list.scrollTop=0;
+ ($('[data-v109-support-target]:not(:disabled)',list)||$('[data-v109-support-back]',list))?.focus({preventScroll:true});
+ mq271PickerRoom();return result;
+};
+const mq271RenderBattle=renderBattle;
+renderBattle=function(...args){const r=mq271RenderBattle(...args);mq271PickerTarget();if($('#skillMenu')?.classList.contains('mq271-picker'))requestAnimationFrame(mq271PickerRoom);return r;};
+window.addEventListener('resize',mq271PickerRoom,{passive:true});
+{
+ const sheet=$('#skillMenu'),close=$('[data-close-sheet]',sheet);
+ close.addEventListener('click',()=>{
+  if(!sheet.classList.contains('mq271-picker'))return;
+  const button=$(sheet.dataset.skillBookKind==='magic'?'#skillBtn':sheet.dataset.skillBookKind==='special'?'#specialBtn':'#ultimateBtn');
+  button?.focus({preventScroll:true});
+ });
+ sheet.addEventListener('click',event=>{
+  if(event.target.closest?.('#skillFiltersV261 [data-category]'))requestAnimationFrame(mq271PickerTarget);
+ });
+ sheet.addEventListener('click',event=>{
+  const blocked=event.target.closest?.('[aria-disabled=true]');
+  if(!blocked||!sheet.classList.contains('mq271-picker'))return;
+  event.preventDefault();event.stopImmediatePropagation();
+  notice(blocked.getAttribute('aria-label')||'MPが足りません','danger');
+ },true);
+ new MutationObserver(()=>{
+  if(!sheet.hidden)return;
+  sheet.classList.remove('mq271-picker','mq270-skillbook','skill-menu-v261');
+  sheet.removeAttribute('role');sheet.removeAttribute('aria-labelledby');delete sheet.dataset.pickerStage;delete sheet.dataset.skillBookKind;
+  $('#skillFiltersV261',sheet)?.remove();
+  close.textContent='×';close.removeAttribute('aria-label');
+ }).observe(sheet,{attributes:true,attributeFilter:['hidden']});
+ document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape'||sheet.hidden||!sheet.classList.contains('mq271-picker')||document.querySelector('dialog[open]'))return;
+  event.preventDefault();close.click();
+ });
+}
+// MQ271_BATTLE_LAYOUT_END
+
+
+// MQ270_TYPOGRAPHY_BEGIN
+function mqTypographyLines270(value,maxPx,measure){
+ const raw=String(value??'').replace(/\r/g,'').trim();
+ if(!raw)return [''];
+ const segment=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{granularity:'grapheme'}):null;
+ const chars=s=>segment?Array.from(segment.segment(s),v=>v.segment):Array.from(s);
+ const noHead=/^[、。，．・：；！？…ー〜～）］｝」』】〕〉》ぁぃぅぇぉっゃゅょァィゥェォッャュョヮ]/u;
+ const noTail=/[（［｛「『【〔〈《]$/u;
+ const orphan=s=>chars(s.replace(/[\s、。！？!?「」『』]/gu,'')).length<3;
+ const revised=[];for(const l of raw.split('\n').map(s=>s.trim()).filter(Boolean)){
+  if(revised.length&&(orphan(l)||noHead.test(l)))revised[revised.length-1]+=l;else revised.push(l);
+ }
+ const result=[];
+ for(const p of revised){
+  const glyph=chars(p),n=glyph.length,memo=new Map(),cuts=new Array(n+1),score=new Array(n+1).fill(Infinity);
+  const width=s=>{if(!memo.has(s))memo.set(s,measure(s));return memo.get(s);};
+  if(width(p)<=maxPx){result.push(p);continue;}
+  const protectedStarts=new Set();
+  for(const m of p.matchAll(/(?:Lv\.?\s*\d+|MP\s*[\d,]+|[\d,]+(?:\.\d+)?(?:%|G|コイン|ダイヤ|個|点)|であります[！!]?)/gu)){
+   const start=chars(p.slice(0,m.index)).length,span=chars(m[0]).length;
+   if(width(m[0])<=maxPx)for(let i=start+1;i<start+span;i++)protectedStarts.add(i);
+  }
+  score[n]=0;
+  for(let i=n-1;i>=0;i--){
+   if(i>0&&(noHead.test(glyph[i])||protectedStarts.has(i)))continue;
+   for(let j=i+1;j<=n;j++){
+    const line=glyph.slice(i,j).join('').trim();if(!line)continue;
+    const w=width(line);if(w>maxPx+.2)break;
+    if(j<n&&(noTail.test(line)||protectedStarts.has(j)))continue;
+    if(orphan(line))continue;
+    const pause=/[、。！？!？\s]$/u.test(line)?-4:0;
+    const orphanWord=/[\p{Script=Katakana}A-Za-z0-9]$/u.test(line)&&/^[\p{Script=Katakana}A-Za-z0-9]$/u.test(glyph[j]||'')?6:0;
+    const v=22+12*((maxPx-w)/maxPx)**2+pause+orphanWord+score[j];
+    if(v<score[i]){score[i]=v;cuts[i]=j;}
+   }
+  }
+  if(!Number.isFinite(score[0])){
+   // Preserve exceptionally short authored interjections; never discard text.
+   result.push(...dialogueSplitLineV150(p,maxPx,null));continue;
+  }
+  for(let i=0;i<n;i=cuts[i])result.push(glyph.slice(i,cuts[i]).join('').trim());
+ }
+ return result.length?result:[''];
+}
+function mqPaginate270(text,sample,maxPx,maxLines=2){
+ const lines=mqTypographyLines270(text,Math.max(100,maxPx-2),s=>dialogueMeasureV150(s,sample));
+ const pages=[];for(let i=0;i<lines.length;i+=maxLines)pages.push(lines.slice(i,i+maxLines).join('\n'));
+ return pages;
+}
+dialoguePagesV150=function(text,{sampleEl,maxPx=320,maxLines=2}={}){return mqPaginate270(text,sampleEl,maxPx,Math.max(1,Number(maxLines)||2));};
+dialoguePagesV152=function(text,textEl,maxLines=2){return mqPaginate270(text,textEl,dialogueContentMetricsV152(textEl).maxPx,Math.max(1,Number(maxLines)||2));};
+// MQ270_TYPOGRAPHY_END
+
+// v270 Chapter 1 only. State lives in the existing save and grants are owned by the existing quest.
+const introProgramIdV270='s1-1';
+function firstProgramClearedV270(meta=state.meta){return meta?.battleProgram?.cleared?.[introProgramIdV270]===true;}
+function hasOlderEntryV270(adv=state.adventure,meta=state.meta){
+  return Number(adv?.worldIndex||0)>0||Number(adv?.areaIndex||0)>0||Number(adv?.battleIndex||0)>0||
+    Boolean(adv?.awaitingReport||adv?.runSnapshot||adv?.completed)||(adv?.reportedWorlds||[]).length>0||
+    (meta?.introFlowV270!==true&&meta?.trainingPlayed===true);
+}
+function firstObjectiveV270(meta=state.meta,adv=state.adventure,test=state.test){
+  if(!meta?.openingCompleted||test?.enabled||adv?.awaitingReport||adv?.completed)return '';
+  if(Number(adv?.worldIndex||0)!==0||Number(adv?.areaIndex||0)!==0||Number(adv?.battleIndex||0)!==0||adv?.runSnapshot||adv?.battleReady)return '';
+  return firstProgramClearedV270(meta)||hasOlderEntryV270(adv,meta)?'grass':'practice';
+}
+adventureEntryUnlocked=function(){
+  return Boolean(state.test?.enabled||firstProgramClearedV270()||hasOlderEntryV270());
+};
+let introPracticeBusyV270=false;
+async function launchPracticeV270(){
+  if(introPracticeBusyV270||firstObjectiveV270()!=='practice'||!screens.home.classList.contains('active'))return;
+  const found=battleProgramById(introProgramIdV270);
+  if(!found||!battleProgramProgramUnlockedV114(found.season,0))return toast('訓練試合を用意できませんでした。トレーニングから確認してください。');
+  introPracticeBusyV270=true;const owner=state.meta;
+  try{
+    const answer=await dialog('まずは訓練試合に勝とう！\n相手はモブスライム Lv.3。\n勝てば草原へ出発できるぞ！',[['試合に出る','yes','primary'],['戻る','no']],'モブコーチ','play/003.png');
+    if(answer!=='yes'||owner!==state.meta||firstObjectiveV270()!=='practice')return;
+    await startBattleProgram(found.season,found.program,{introV270:true});
+  }finally{introPracticeBusyV270=false;}
+}
+const introHomeActionBaseV270=openHomeAction;
+openHomeAction=function(action,...args){
+  if(action==='adventure'&&firstObjectiveV270()==='practice')return launchPracticeV270();
+  return introHomeActionBaseV270(action,...args);
+};
+const introRenderHomeBaseV270=renderHome;
+renderHome=function(...args){
+  const result=introRenderHomeBaseV270(...args),active=firstObjectiveV270(),home=$('#homeScreen'),panel=$('#firstObjectiveV270');
+  const utility=$('#homeUtilityV270'),memo=$('#memoButtonV236');
+  if(utility&&memo&&memo.parentElement!==utility)utility.append(memo);
+  const shelf=$('#shelfButtonV218');if(utility&&shelf&&shelf.parentElement!==utility)utility.append(shelf);
+  if(panel){
+    panel.hidden=!active;
+    if(active&&panel.dataset.mode!==active){
+      const practice=active==='practice';
+      panel.dataset.mode=active;
+      $('#firstObjectiveLabelV270').textContent=practice?'最初の目的：訓練試合に勝つ':'次の目的：草原で手掛かりを探す';
+      $('#firstObjectiveActionV270').textContent=practice?'訓練試合へ':'草原へ出発';
+      $('#firstObjectiveArtV270').src=practice?'play/003.png':'mqicon/01.png';
+    }
+    $('.main-menu',home)?.classList.toggle('with-first-objective-v270',!!active);
+  }
+  return result;
+};
+$('#firstObjectiveButtonV270').onclick=()=>openHomeAction('adventure');
+
+const introFinishBaseV270=finishBattle;
+finishBattle=function(win,...args){
+  const battle=state.battle,quest=state.quest;
+  $('#introBattleNoteV270').hidden=true;
+  if(!battle||battle.finished)return introFinishBaseV270(win,...args);
+  const reward=$('#introFirstRewardV270');
+  if(reward){reward.hidden=true;reward.replaceChildren();}
+  const baseRewardCaption=$('#introStandardRewardV270');if(baseRewardCaption)baseRewardCaption.hidden=true;
+  const out=introFinishBaseV270(win,...args);
+  if(quest?.type==='program'&&quest.programId===introProgramIdV270&&battle.finished){
+    if(win&&quest.newProgramClear&&quest.firstClearReward&&reward){
+      const rawCoins=Number(quest.firstClearReward.coins)||0, rawDiamonds=Number(quest.firstClearReward.diamonds)||0;
+      const coins=Math.max(0,rawCoins), diamonds=Math.max(0,rawDiamonds);
+      const normal=battle.programStandardRewardV270?.coins;
+      const heading=document.createElement('strong');heading.textContent='初回クリア報酬';
+      const parts=document.createElement('span');parts.textContent=`${coins.toLocaleString('ja-JP')}G ＋ ダイヤ ${diamonds.toLocaleString('ja-JP')}個`;
+      reward.append(heading,parts);
+      if(Number.isSafeInteger(normal)&&normal>=0&&Number.isSafeInteger(normal+coins)){
+        const total=document.createElement('small');total.textContent=`獲得合計：${(normal+coins).toLocaleString('ja-JP')}G ＋ ダイヤ ${diamonds.toLocaleString('ja-JP')}個`;reward.append(total);
+      }
+      reward.hidden=false;if(baseRewardCaption)baseRewardCaption.hidden=false;
+    }
+    if(quest.introV270)$('#resultSetupBtn').textContent=win?'HOMEへ：草原へ出発':'HOMEへ：訓練をやり直す';
+  }
+  return out;
+};
+const introBattleProgramReturnBaseV270=finishBattleProgramReturn;
+finishBattleProgramReturn=async function(win,...args){
+  const quest=state.quest;
+  if(quest?.programId===introProgramIdV270&&quest?.introV270){
+    state.quest=null;state.training.mode='menu';await goHome();return;
+  }
+  if(quest?.programId===introProgramIdV270&&quest?.newProgramClear){
+    // The result already displayed this reward. Remove only the redundant dialogue payload.
+    quest.firstClearReward=null;
+  }
+  return introBattleProgramReturnBaseV270(win,...args);
+};
+
+const introCardsV270=[
+  {label:'01 / 町の異変',title:'町が、地図から消えた。',copy:'さまざまな種族が暮らす世界。ある日、魔王軍に襲われた町が姿を消した。',theme:'town',background:'back/inaka.png'},
+  {label:'02 / 残された手掛かり',title:'伝説のレコード',copy:'すべてをそろえれば、世界を救えるという。残された手掛かりは、このレコードの伝承。',theme:'record',background:'back/rpgmain.png'},
+  {label:'03 / モブキングダム',title:'王様が、勇者を呼んだ。',copy:'モブスライムキングは勇者を王の間に招き、世界の行く末を託す。',theme:'castle',background:'back/king1.png'}
+];
+const introAllowedBaseV270=conversationAllowedTargetV171;
+conversationAllowedTargetV171=target=>Boolean(target?.closest?.('.intro-prologue-v270'))||introAllowedBaseV270(target);
+async function showPrologueV270(){
+  const d=document.createElement('dialog');
+  d.className='intro-prologue-v270';d.setAttribute('aria-labelledby','introPrologueTitleV270');
+  d.innerHTML='<div class="intro-prologue-visual-v270" aria-hidden="true"><div class="intro-prologue-mask-v270"></div><div class="intro-record-v270"></div><div class="intro-road-v270"></div></div><section><div class="intro-pips-v270" aria-hidden="true"><i></i><i></i><i></i></div><small></small><h1 id="introPrologueTitleV270"></h1><p></p><button type="button">次へ</button></section>';
+  let idx=0, changeTime=0;
+  const title=$('h1',d),visual=$('.intro-prologue-visual-v270',d),btn=$('button',d);
+  const paint=()=>{
+    const row=introCardsV270[idx];d.dataset.scene=row.theme;visual.style.backgroundImage=`url("${row.background}")`;
+    $('section>small',d).textContent=row.label;title.textContent=row.title;$('p',d).textContent=row.copy;
+    $$('i',d).forEach((el,i)=>el.toggleAttribute('data-current',i===idx));btn.textContent=idx===2?'王の間へ':'次へ';
+  };
+  d.addEventListener('cancel',e=>e.preventDefault());
+  $('#app').append(d);paint();d.showModal();
+  document.documentElement.classList.remove('opening-boot-v77','opening-boot-v78');
+  btn.focus({preventScroll:true});
+  await new Promise(resolve=>{btn.onclick=()=>{
+    const now=performance.now();if(now-changeTime<325)return;changeTime=now;
+    if(idx===2){resolve();return;}idx++;paint();
+  };});
+  d.close();d.remove();
+}
+
+let grassExploreBusyV270=false, grassExploreActiveV270=false;
+function eligibleGrassChoiceV270(){
+  const a=state.adventure;
+  return Boolean(screens.adventure.classList.contains('active')&&currentWorld()?.id==='grassland'&&!a.completed&&!a.awaitingReport&&!a.battleReady&&!storyBusy&&!(state.test?.enabled&&state.test.noNormalV159));
+}
+function chooseGrassTrailV270(){
+  return new Promise(resolve=>{
+    const d=document.createElement('dialog');d.className='grass-choice-v270';d.setAttribute('aria-labelledby','grassChoiceTitleV270');
+    d.innerHTML='<div class="grass-choice-art-v270" aria-hidden="true"><span class="grass-bush-v270"></span><img src="play/02.png" alt=""><i>!</i></div><section><small>モブピンク</small><h2 id="grassChoiceTitleV270"></h2><div class="grass-choice-actions-v270"><button type="button" data-trail="track"><span aria-hidden="true"></span>足跡を追う</button><button type="button" data-trail="brush"><span aria-hidden="true"></span>茂みを調べる</button></div><button class="grass-choice-close-v270" type="button">戻る</button></section>';
+    const first=state.meta.grassTrailSeenV270!==true;
+    d.dataset.seen=String(!first);
+    $('#grassChoiceTitleV270',d).textContent=first?'勇者様、あの茂みが揺れたであります！':'どちらを調べるでありますか？';
+    const prior=document.activeElement;
+    let done=false;
+    const close=choice=>{if(done)return;done=true;d.close();d.remove();if(prior?.isConnected)prior.focus({preventScroll:true});resolve(choice);};
+    d.addEventListener('cancel',event=>{event.preventDefault();close('');});
+    $$('[data-trail]',d).forEach(button=>button.onclick=()=>close(button.dataset.trail));
+    $('.grass-choice-close-v270',d).onclick=()=>close('');
+    $('#app').append(d);d.showModal();
+  });
+}
+const introExploreBaseV270=exploreField;
+exploreField=async function(...args){
+  if(grassExploreBusyV270)return;
+  if(!eligibleGrassChoiceV270())return introExploreBaseV270(...args);
+  grassExploreBusyV270=true;const save=state.meta,run=state.adventure;
+  try{
+    const trail=await chooseGrassTrailV270();
+    if(!trail||save!==state.meta||run!==state.adventure||!eligibleGrassChoiceV270())return;
+    grassExploreActiveV270=true;
+    if(!save.grassTrailSeenV270){save.grassTrailSeenV270=true;saveMeta();}
+    $('#adventureScreen').dataset.trailV270=trail;
+    await introExploreBaseV270(...args);
+    if(screens.adventure.classList.contains('active')&&state.adventure.battleReady)$('#fieldBattleBtn').focus({preventScroll:true});
+  }finally{
+    grassExploreActiveV270=false;grassExploreBusyV270=false;
+    if(screens.adventure.classList.contains('active')&&!state.adventure.battleReady)$('#exploreBtn').disabled=false;
+  }
+};
+$('#exploreBtn').onclick=()=>exploreField();
+const introPhaseBaseV270=showExplorePhase;
+showExplorePhase=async function(title,sub='',img='',duration=1050){
+  if(grassExploreActiveV270&&!sub&&!img){$('#exploreOverlay').hidden=true;return;}
+  return introPhaseBaseV270(title,sub,img,grassExploreActiveV270?Math.min(duration,980):duration);
+};
+const introRenderAdventureBaseV270=renderAdventure;
+renderAdventure=function(...args){
+  const out=introRenderAdventureBaseV270(...args);
+  const pending=state.adventure.pendingEncounter,trail=$('#adventureScreen').dataset.trailV270;
+  if(currentWorld()?.id==='grassland'&&state.adventure.battleReady&&pending&&trail){
+    $('#areaDescription').textContent=trail==='track'?'足跡が続いている。この先から物音がする。':'茂みの奥で、何かが動いた。';
+    $('#fieldBattleHint').textContent='先へ進む';
+  }
+  if(!state.adventure.battleReady&&!grassExploreActiveV270)delete $('#adventureScreen').dataset.trailV270;
+  return out;
+};
+
+// Teach using the first authentic battle event; preserve the existing illustrated memo library.
+const introBattleNotesV270={
+  status:'状態異常で動き・効果が変化。詳細は「メモを見る」から。',
+  critical:'会心の一撃！　通常より大きなダメージです。',
+  followup:'連撃・追撃！　追加の攻撃が発生しました。'
+};
+let introTipTimerV270;
+function revealBattleMemoV270(kind){
+  if(!state.battle||state.battle.finished||state.meta.seenIntroTipsV270?.[kind])return;
+  const id=kind==='status'?'status':'combat';
+  if(!state.meta.introFlowV270&&memoSeenV236(id))return;
+  state.meta.seenIntroTipsV270={...state.meta.seenIntroTipsV270,[kind]:true};
+  state.meta.seenMemosV236={...state.meta.seenMemosV236,[id]:true};saveMeta();
+  const el=$('#introBattleNoteV270');el.textContent=introBattleNotesV270[kind];el.hidden=false;
+  clearTimeout(introTipTimerV270);introTipTimerV270=setTimeout(()=>{el.hidden=true;},4400);
+}
+const introNoticeBaseV270=notice;
+notice=function(msg,tone,...args){
+  if(tone==='status'&&/(状態|眠|混乱|やけど|毒|マヒ|ひる)/.test(String(msg))&&!/(抵抗|無効|解除|治った|判定)/.test(String(msg)))revealBattleMemoV270('status');
+  if(/会心の一撃/.test(String(msg)))revealBattleMemoV270('critical');
+  if(/(?:物理|魔法)?追撃[！!]|連撃[！!]/.test(String(msg)))revealBattleMemoV270('followup');
+  return introNoticeBaseV270(msg,tone,...args);
+};
+const introRenderBattleBaseV270=renderBattle;
+renderBattle=function(...args){
+  const b=state.battle, out=introRenderBattleBaseV270(...args);
+  if(b&&!b.finished&&[...(b.allies||[]),...(b.enemies||[])].some(a=>['sleep','confuse','poison','burn','paralyze','stun'].some(key=>Number(a?.status?.[key])>0)))revealBattleMemoV270('status');
+  return out;
+};
+const introFloatBaseV270=floatNumber;
+floatNumber=function(n,tone,...args){
+  if(/crit|critical/.test(String(tone)))revealBattleMemoV270('critical');
+  return introFloatBaseV270(n,tone,...args);
+};
+
+
+// MQ272_WEAPON_SHOP_BEGIN
+{
+const esc272=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const gold272=x=>Number(x||0).toLocaleString('ja-JP')+' G';
+const weaponIcon272=(type,cls='')=>{
+ const custom={back:'exit',cart:'buy',compare:'compare'};
+ if(custom[type])return '<img class="mq272-action-art '+cls+'" src="assets/blacksmith-v272/mq272-forge-'+custom[type]+'.webp" alt="" width="32" height="32">';
+ const paths={
+  back:'<path d="M26 12 14 24l12 12M14 24h20"/>',
+  close:'<path d="m17 17 14 14m0-14L17 31"/>',
+  purse:'<path d="M19 9h10l-2 7h-6z" fill="#f8d485"/><path d="M21 16c-6 4-9 8-9 15 0 7 24 7 24 0 0-7-3-11-9-15m-7 3h8"/><path d="M24 24v8m-3-6h6m-6 4h6"/>',
+  cart:'<path d="M8 12h6l4 16h17l4-12H15"/><circle cx="20" cy="35" r="2"/><circle cx="33" cy="35" r="2"/><path d="M25 19v6m-3-3h6"/>',
+  compare:'<path d="M24 11v23m-9 2h18m-20-17 4-5 4 5m6 0 4-5 4 5M17 15v13m14-13v13"/><path d="M11 29h12m2 0h12"/>',
+  stamp:'<path d="m14 24 7 7 13-14"/><path d="M39 24a15 15 0 1 1-15-15"/>'
+ };return '<svg aria-hidden="true" class="'+cls+'" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">'+paths[type]+'</svg>';
+};
+let item272='',selected272='',rackScroll272=0,compare272='',checkoutSource272='',receipt272=null,submitting272=false;
+function owned272(w){return Math.max(0,Number(weaponOwned(w.id))||0);}
+function shelfCard272(w){
+ const missing=Math.max(0,w.price-state.coins),traits=weaponTraitText(w);
+ return '<button class="mq272-shelf-slot" type="button" data-forge-preview-v272="'+esc272(w.id)+'"><span class="mq272-shelf-art"><img alt="" src="'+esc272(w.image)+'" loading="lazy" decoding="async"><span class="mq272-shelf-type">'+esc272(w.type)+' ・ '+esc272(w.attribute)+'</span></span><span class="mq272-shelf-label"><b>'+esc272(w.name)+'</b><span class="mq272-stat-mini">'+esc272(weaponStatsText(w)||'性能補正なし')+'</span><span class="mq272-shelf-price">'+esc272(gold272(w.price))+'<i>所持 '+owned272(w)+'</i></span>'+(missing?'<span class="mq272-missing">あと '+esc272(gold272(missing))+'</span>':traits!=='特性なし'?'<span class="mq272-available">特性あり</span>':'')+'</span></button>';
+}
+function comparison272(w,pid){
+ const p=pid?player(pid):null,eq=p?equipmentFor(pid):null,old=eq?weaponById(eq.main):null;
+ const rows=[...new Set([...Object.keys(old?.stats||{}),...Object.keys(w.stats||{})])].filter(key=>Number(old?.stats?.[key])||Number(w.stats?.[key]));
+ const label=k=>WEAPON_STAT_LABEL[k]||k.toUpperCase();
+ return '<p><b>'+esc272(p?.name||'パーティー未登録')+'</b> ／ 現在：'+esc272(old?.name||'武器なし')+'</p>'+(p&&!canEquipWeapon(p,w)?'<p class="mq272-missing">この仲間は装備できません</p>':'')+(rows.length?'<table><thead><tr><th scope="col">補正</th><th scope="col">現在</th><th scope="col">この武器</th><th scope="col">差</th></tr></thead><tbody>'+rows.map(k=>{
+  const prev=Number(old?.stats?.[k])||0,next=Number(w.stats?.[k])||0,delta=Math.round((next-prev)*10)/10;
+  return '<tr><th scope="row">'+esc272(label(k))+'</th><td>'+prev+'</td><td>'+next+'</td><td data-delta="'+(delta>0?'up':delta<0?'down':'same')+'">'+(delta>0?'+':'')+delta+'</td></tr>';
+ }).join('')+'</tbody></table>':'<p>性能補正なし</p>');
+}
+function shelfDetail272(w){
+ const missing=Math.max(0,w.price-state.coins),chars=state.party.map(([id])=>player(id)).filter(Boolean);
+ if(!chars.some(p=>p.id===compare272))compare272=chars[0]?.id||'';
+ const fits=chars.filter(p=>canEquipWeapon(p,w));
+ return '<div class="mq272-detail"><button class="mq272-return" data-forge-rack-v272 type="button">'+weaponIcon272('back')+'武器棚へ</button><div class="mq272-product"><span class="mq272-product-art"><img src="'+esc272(w.image)+'" alt=""></span><div><span class="mq272-product-type">'+esc272(w.type)+' ／ '+esc272(w.attribute)+'</span><h3 tabindex="-1">'+esc272(w.name)+'</h3><p>'+esc272(weaponStatsText(w)||'性能補正なし')+'</p><p class="mq272-trait">'+esc272(weaponTraitText(w))+'</p></div></div><div class="mq272-cost"><strong>'+esc272(gold272(w.price))+'</strong><span>所持 '+owned272(w)+'個</span></div><p class="mq272-usable">装備できる仲間：'+esc272(fits.map(x=>x.name).join('、')||'現在のパーティーにはいません')+'</p><section class="mq272-compare" aria-label="装備中のメイン武器と比較">'+weaponIcon272('compare')+'<b>メイン武器と比較</b>'+(chars.length?'<select aria-label="比較する仲間" data-forge-compare-v272>'+chars.map(p=>'<option value="'+esc272(p.id)+'"'+(p.id===compare272?' selected':'')+'>'+esc272(p.name)+'</option>').join('')+'</select>':'')+'<div data-forge-deltas-v272>'+comparison272(w,compare272)+'</div></section><button class="mq272-buy" data-buy-weapon="'+esc272(w.id)+'" type="button"'+(missing?' disabled':'')+'>'+weaponIcon272('cart')+(missing?'あと '+esc272(gold272(missing))+' 必要':'購入数を選ぶ')+'</button></div>';
+}
+function showForgeShop272(preserve=false){
+ const body=$('#blacksmithPopupBody'),pop=$('#blacksmithPopup'),title=$('#blacksmithPopupTitle');
+ if(!body||!pop||!title)return;
+ const card=body.parentElement,rows=blacksmithShopWeapons(),picked=rows.find(w=>w.id===item272);
+ if(!picked)item272='';
+ title.textContent='武器購入';
+ const head=pop.querySelector('.settings-head'),kicker=head?.querySelector('small');
+ if(kicker)kicker.textContent='モブゴンゾーの鍛冶屋';
+ const close=pop.querySelector('[data-blacksmith-popup-close]');if(close){close.innerHTML=weaponIcon272('close')+'<span>閉じる</span>';close.setAttribute('aria-label','鍛冶屋を閉じる');}
+ pop.dataset.forgeShopV272='true';
+ card.setAttribute('role','dialog');card.setAttribute('aria-labelledby','blacksmithPopupTitle');
+ pop.hidden=false;
+ const badge=receipt272?'<p class="mq272-receipt" role="status" tabindex="-1">'+weaponIcon272('stamp')+'<span><b>受け取りました</b> '+esc272(receipt272.name)+' × '+receipt272.amount+'</span></p>':'';
+ body.innerHTML='<div class="mq272-shop-tools"><button class="mq272-return" data-blacksmith-popup-back type="button">'+weaponIcon272('back')+'鍛冶屋メニュー</button><div class="mq272-wallet">'+weaponIcon272('purse')+'<span>所持コイン<strong>'+esc272(gold272(state.coins))+'</strong></span></div></div>'+badge+(picked?shelfDetail272(picked):'<div class="mq272-rack-note"><span>取り扱い '+rows.length+'種</span><span>シーズン '+blacksmithWeaponSeasonV128()+'</span></div><div class="mq272-rack">'+(rows.map(shelfCard272).join('')||'<p>購入できる武器はありません。</p>')+'</div>');
+ bindImages(body);
+ const outer=body.parentElement;
+ outer.scrollTop=preserve&&!picked?rackScroll272:0;
+}
+const smithPopup272=renderBlacksmithPopup;
+renderBlacksmithPopup=function(mode='menu',...args){
+ const pop=$('#blacksmithPopup');if(!pop)return smithPopup272(mode,...args);
+ if(mode!=='shop'){
+  if(pop.dataset.forgeShopV272){
+   delete pop.dataset.forgeShopV272;const c=pop.querySelector('[data-blacksmith-popup-close]');if(c){c.textContent='×';c.removeAttribute('aria-label');}
+   const card=$('#blacksmithPopupBody')?.parentElement;card?.removeAttribute('role');card?.removeAttribute('aria-labelledby');
+  }
+  item272='';selected272='';rackScroll272=0;receipt272=null;return smithPopup272(mode,...args);
+ }
+ const first=pop.hidden||!pop.dataset.forgeShopV272;blacksmithPopupMode=mode;showForgeShop272(true);
+ if(first)pop.querySelector('[data-blacksmith-popup-close]')?.focus({preventScroll:true});
+};
+const smithClose272=closeBlacksmithPopup;
+closeBlacksmithPopup=function(...args){item272='';selected272='';rackScroll272=0;receipt272=null;return smithClose272(...args);};
+const smithBuy272=buyBlacksmithWeapon;
+buyBlacksmithWeapon=function(id,...args){
+ checkoutSource272=id;
+ try{return smithBuy272(id,...args);}finally{checkoutSource272='';}
+};
+const coinOpen272=openCoinShopQtyV136;
+openCoinShopQtyV136=function(opt){
+ const r=coinOpen272(opt),ov=$('#coinShopQtyV136');
+ if(ov){if(checkoutSource272){
+  coinShopQtyV136.forgeWeaponIdV272=checkoutSource272;ov.dataset.forgeCheckoutV272='true';
+  const rack=$('#blacksmithPopupBody')?.parentElement;if(rack)rack.inert=true;
+  for(const [sel,label] of [['[data-coin-shop-close-v136]','購入数を閉じる'],['[data-coin-shop-minus-v136]','購入数を減らす'],['[data-coin-shop-plus-v136]','購入数を増やす']])$(sel,ov)?.setAttribute('aria-label',label);
+  $('[data-coin-shop-close-v136]',ov)?.focus({preventScroll:true});
+ }else delete ov.dataset.forgeCheckoutV272;}
+ return r;
+};
+const coinClose272=closeCoinShopQtyV136;
+closeCoinShopQtyV136=function(...args){
+ const isForge=!!coinShopQtyV136?.forgeWeaponIdV272,r=coinClose272(...args);
+ if(isForge){
+  const close=$('#coinShopQtyV136');if(close)delete close.dataset.forgeCheckoutV272;
+  const rack=$('#blacksmithPopupBody')?.parentElement;if(rack)rack.inert=false;
+  $('#blacksmithPopupBody .mq272-buy')?.focus({preventScroll:true});
+ }
+ return r;
+};
+const coinBuy272=buyCoinShopQtyV136;
+buyCoinShopQtyV136=async function(...args){
+ const s=coinShopQtyV136,w=s?.forgeWeaponIdV272?weaponById(s.forgeWeaponIdV272):null;
+ if(!w)return coinBuy272(...args);
+ if(submitting272)return;
+ submitting272=true;const prior=owned272(w),money=state.coins;
+ try{
+  await coinBuy272(...args);
+  const gained=owned272(w)-prior;
+  if(gained>0&&state.coins<money&&blacksmithPopupMode==='shop'){
+   receipt272={name:w.name,amount:gained};item272='';
+   showForgeShop272(true);
+   $('#blacksmithPopupBody .mq272-receipt')?.focus?.({preventScroll:true});
+  }
+ }finally{submitting272=false;}
+};
+const smithBind272=bindBlacksmithPopupEvents;
+bindBlacksmithPopupEvents=function(...args){
+ const r=smithBind272(...args),pop=$('#blacksmithPopup');
+ if(!pop||pop.dataset.mq272Bound)return r;
+ pop.dataset.mq272Bound='1';
+ pop.addEventListener('click',e=>{
+  if(!pop.dataset.forgeShopV272)return;
+  const snap=e.target.closest('[data-forge-preview-v272]'),back=e.target.closest('[data-forge-rack-v272]');
+  if(snap){receipt272=null;rackScroll272=$('#blacksmithPopupBody').parentElement.scrollTop;selected272=item272=snap.dataset.forgePreviewV272;showForgeShop272();$('#blacksmithPopupBody h3')?.focus({preventScroll:true});}
+  if(back){item272='';showForgeShop272(true);$$('[data-forge-preview-v272]',pop).find(b=>b.dataset.forgePreviewV272===selected272)?.focus({preventScroll:true});}
+ });
+ pop.addEventListener('change',e=>{
+  if(!e.target.matches('[data-forge-compare-v272]'))return;
+  const w=blacksmithShopWeapons().find(x=>x.id===item272);
+  if(w){compare272=e.target.value;$('[data-forge-deltas-v272]',pop).innerHTML=comparison272(w,compare272);}
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||pop.hidden||!pop.dataset.forgeShopV272||document.querySelector('dialog[open]'))return;
+  if($('#coinShopQtyV136[data-forge-checkout-v272]:not([hidden])'))closeCoinShopQtyV136();
+  else if(item272)$('[data-forge-rack-v272]',pop)?.click();
+  else closeBlacksmithPopup();
+ });
+ return r;
+};
+bindBlacksmithPopupEvents();
+}
+// MQ272_WEAPON_SHOP_END
+
+const mq272LoadingGuideBase=beginLoadingGuideV123;
+beginLoadingGuideV123=function(text,detail){
+ const ok=typeof detail==='string'&&detail.startsWith('WEAPON SHOP S');
+ const screen=$('#loadingScreen');if(screen)screen.dataset.mq272Loader=ok?'forge':'';
+ const result=mq272LoadingGuideBase(text,detail);
+ if(ok){
+  $('#loadingGuideTitleV123').textContent='武器棚を準備中';
+  $('#loadingGuideBodyV123').textContent='ゴンゾーが武器を棚に並べています。';
+ }
+ return result;
+};
+window.__mobBuildVersion='v272';
 
 })();

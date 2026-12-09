@@ -1,0 +1,99 @@
+/* Training → Battle Program only. Actual controls remain the original buttons. */
+#trainingFeaturePopup[data-mode=program] .training-feature-popup-card{
+ background:#111e34!important;border:1px solid #7bd4d3;color:#e7fff7!important;border-radius:18px;
+}
+#trainingFeaturePopup[data-mode=program] .settings-head {
+ background:linear-gradient(120deg,#163144,#221f3b)!important;border-bottom:2px solid #79cdcf;
+}
+#trainingFeaturePopup[data-mode=program] .settings-head :is(h2,small){color:#eefdf6!important}
+#trainingFeaturePanel .mq272-bp{
+ --bp-ink:#eafffa;--bp-sub:#c4e1e1;--bp-line:#72d8d8;--bp-panel:#163443;
+ position:relative;isolation:isolate;overflow:hidden;
+ color:var(--bp-ink)!important;background:#14243b!important;border:1px solid #627d96!important;
+ padding:clamp(8px,3vw,17px);border-radius:14px;
+}
+.mq272-bp-stage{
+ position:relative;isolation:isolate;margin:0 0 9px;height:clamp(103px,34vw,177px);
+ overflow:hidden;border:1px solid #659caa;border-radius:10px 10px 4px 4px;
+ background:url('../assets/mq272-holo-chamber.svg') center 54%/cover no-repeat;pointer-events:none;
+}
+.mq272-bp-stage i{position:absolute;display:block;pointer-events:none}
+.mq272-bp-stage i:nth-child(1){
+ width:58%;height:57%;top:12%;left:21%;clip-path:polygon(37% 0,63% 0,100% 100%,0 100%);
+ background:linear-gradient(0deg,#6eddde66,transparent 91%);transform-origin:center bottom;
+}
+.mq272-bp-stage i:nth-child(2){
+ width:31%;height:72%;top:7%;left:34.5%;background:url('../assets/mq272-holo-key.svg') center/auto 75% no-repeat;
+ filter:drop-shadow(0 0 8px #8ff3e9a3);
+}
+.mq272-bp-stage i:nth-child(3){inset:0;opacity:.36;background:repeating-linear-gradient(0deg,transparent 0 4px,#88dfdf48 5px,transparent 6px);mask-image:linear-gradient(90deg,transparent 0%,#000 40% 60%,transparent 100%)}
+#trainingFeaturePanel .mq272-bp .section-title{gap:7px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+#trainingFeaturePanel .mq272-bp :is(h2,.panel-note,.battle-program-next-open-v114,.battle-program-reward b){color:var(--bp-ink)!important;}
+#trainingFeaturePanel .mq272-bp .section-title small,#trainingFeaturePanel .mq272-bp .panel-note{color:var(--bp-sub)!important}
+#trainingFeaturePanel .mq272-bp .section-title h2 {font-size:clamp(18px,6vw,28px);line-break:strict;overflow-wrap:anywhere}
+#trainingFeaturePanel .mq272-bp .battle-program-season-grid{
+ grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:8px;
+}
+#trainingFeaturePanel .mq272-bp :is(.battle-program-season,.battle-program-card,.battle-program-back){
+ --bp-surface:#183c4a;
+ position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:46px;
+ border:1px solid #92e6dd!important;border-radius:9px 16px 9px 9px;
+ color:#eefef7!important;background:linear-gradient(145deg,#204a56,var(--bp-surface) 62%,#102c43)!important;
+ box-shadow:inset 0 0 0 2px #6ab9c345,0 3px #0b192b;
+}
+#trainingFeaturePanel .mq272-bp :is(.battle-program-season,.battle-program-card)::after{
+ content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(145deg,#8af6e62e,transparent 43%),repeating-linear-gradient(0deg,transparent 0 3px,#83f2ea0b 4px,transparent 5px);
+}
+#trainingFeaturePanel .mq272-bp .battle-program-season{min-height:102px;padding:8px;gap:3px;justify-content:end}
+#trainingFeaturePanel .mq272-bp .battle-program-season::before {
+ content:'';position:absolute;right:4px;top:2px;width:45px;height:39px;opacity:.74;
+ background:url('../assets/mq272-holo-key.svg') center/contain no-repeat;pointer-events:none;
+}
+#trainingFeaturePanel .mq272-bp .battle-program-season b{font-size:clamp(14px,4vw,19px)}
+#trainingFeaturePanel .mq272-bp .battle-program-card{
+ grid-template-columns:minmax(53px,22%) minmax(0,1fr) minmax(38px,auto);gap:5px;min-height:78px;padding:6px 7px;
+}
+#trainingFeaturePanel .mq272-bp :is(.battle-program-card,.battle-program-season) :is(b,small,span){
+ color:#effff7!important;text-shadow:none;white-space:normal;line-break:strict;overflow-wrap:anywhere
+}
+#trainingFeaturePanel .mq272-bp .battle-program-card b{font-size:clamp(12px,4vw,16px)}
+#trainingFeaturePanel .mq272-bp .battle-program-card small {font-size:.65rem;color:#d5eee9!important}
+#trainingFeaturePanel .mq272-bp :is(.battle-program-reward,.battle-program-next-open-v114,.camp-empty-note){
+ background:#173449!important;color:#f3fdf9!important;border:1px solid #7499ae;overflow-wrap:anywhere;
+}
+#trainingFeaturePanel .mq272-bp .battle-program-reward :is(small,span){color:#d9f5ee!important}
+#trainingFeaturePanel .mq272-bp .battle-program-back{padding:6px 9px;font-size:.72rem;font-weight:900}
+#trainingFeaturePanel .mq272-bp :is(.battle-program-card,.battle-program-season) em{
+ display:block;min-width:0;padding:4px 5px;background:#d8fff0;color:#1a3440!important;border:1px solid #dcfff5;border-radius:6px;
+}
+#trainingFeaturePanel .mq272-bp .battle-program-season em{top:6px;right:48px;font-size:.55rem}
+#trainingFeaturePanel .mq272-bp .battle-program-card.program-locked-v114{
+ background:#2d3149!important;border-color:#8b91a9!important;opacity:1;color:#eef3ff!important;
+}
+#trainingFeaturePanel .mq272-bp .battle-program-card.program-locked-v114 em{background:#4b506a;color:#f2f5ff!important}
+#trainingFeaturePanel .mq272-bp :is(.battle-program-card.cleared,.battle-program-season.complete){--bp-surface:#274938;border-color:#a3dfa1!important;opacity:1}
+#trainingFeaturePanel .mq272-bp button:focus-visible{outline:3px solid #fff39c;outline-offset:2px;}
+#trainingFeaturePanel .mq272-bp button:not(:disabled):active{translate:0 2px;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+ .mq272-bp-stage i:nth-child(1){animation:mq272-holo-build .48s ease-out both}
+ .mq272-bp-stage i:nth-child(2){animation:mq272-holo-float 3s .48s ease-in-out 2 alternate both}
+ #trainingFeaturePanel .mq272-bp :is(.battle-program-season,.battle-program-card):not(:disabled){animation:mq272-holo-build-card .28s ease-out both}
+ @keyframes mq272-holo-build{from{transform:scaleY(.1);opacity:.3}to{transform:none;opacity:1}}
+ @keyframes mq272-holo-float{from{transform:translateY(1px)}to{transform:translateY(-6px)}}
+ @keyframes mq272-holo-build-card{from{box-shadow:inset 0 0 22px #82e5d857}to{box-shadow:inset 0 0 0 2px #6ab9c345,0 3px #0b192b}}
+}
+/* Keep the existing clear label; remove the legacy stamp over mission copy. */
+#trainingFeaturePanel .mq272-bp :is(.battle-program-season.complete,.battle-program-card.cleared)::after{
+ inset:0;transform:none;padding:0;border:0;border-radius:inherit;box-shadow:none;z-index:-1;
+}
+#trainingFeaturePanel .mq272-bp .battle-program-next-open-v114:empty{display:none}
+#trainingFeaturePopup:is([data-mode=program],[data-mode=subquest]) #trainingFeatureCloseBtn{
+ display:grid;place-items:center;padding:0!important;white-space:nowrap;line-height:1!important;
+}
+@media(prefers-reduced-motion:no-preference){
+ #trainingFeaturePanel .mq272-bp .battle-program-card.cleared.just-cleared em{
+  animation:mq273-confirm-pulse .52s ease-out both;
+ }
+ @keyframes mq273-confirm-pulse{from{box-shadow:0 0 15px 4px #afffed}to{box-shadow:0 0 2px #81f2ca}}
+}

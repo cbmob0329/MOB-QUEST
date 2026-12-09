@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 104">
+<!-- MOB STORY ネオ: focused single-target light impact; not a shared star badge. -->
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 18 34 27 31 39 22 45 15 36 16 25Z" fill="#ffd576" stroke="#64402c" stroke-width="4"/>
+<path d="M20 25 23 20 29 27 25 31Z" fill="#fff5d1"/>
+<path d="M28 34c18-5 32 1 53 17l20 13-10 19-19-7C54 68 39 55 24 39Z" fill="#ef9e43" stroke="#694029" stroke-width="4.4"/>
+<path d="M27 35c22-1 37 10 58 23l8 7-6 6-18-7C48 57 34 44 27 35Z" fill="#fff0aa"/>
+<path d="M36 39c24 9 35 17 54 27l-4 2C65 62 47 53 36 39Z" fill="#fffdf0"/>
+<path d="M99 45 102 59 118 63 106 72 110 87 96 82 84 92 84 79 70 74 83 66 80 54 93 58Z" fill="#ffcc62" stroke="#67422a" stroke-width="4.3"/>
+<path d="m98 55 2 11 10 1-8 5 2 9-8-4-7 7 1-9-8-2 8-4-2-8 7 3Z" fill="#fff6c8"/>
+<path d="m111 50 5-6M67 90l-5 4M49 27l5-4" fill="none" stroke="#955626" stroke-width="4"/>
+</g></svg>

@@ -1,0 +1,105 @@
+/* Workshop has its own palette so legacy dark/paper button patches cannot hide text. */
+#equipmentScreen .wk270-workshop,#equipmentScreen .wk270-figure-room,.wk270-dialog{
+ --wk-ink:#292721;--wk-gold:#ffd687;--wk-mid:#755239;--wk-green:#1e534d;--wk-paper:#fff7e3;
+ color:var(--wk-ink);
+}
+#equipmentScreen .wk270-workshop{
+ padding:clamp(10px,2vw,22px);border:3px solid #674736;border-radius:22px 22px 14px 14px;
+ background:#f4dab0 url('../assets/workshop-v270.svg') center top / auto 480px no-repeat;
+ box-shadow:0 8px #49352c,0 12px 25px #281d2447;position:relative;
+}
+#equipmentScreen .wk270-workshop h2,#equipmentScreen .wk270-workshop h3{color:var(--wk-ink);margin:.08rem 0 .45rem;}
+#equipmentScreen .wk270-workshop header>small,.wk270-dialog header small{font-size:.75rem;font-weight:900;letter-spacing:.1em;}
+#equipmentScreen .wk270-workshop>header{display:table;margin:0 auto 12px;padding:9px 22px;text-align:center;background:#fff3cb;border:2px solid #8b6245;border-radius:2px 2px 13px 13px;box-shadow:0 3px #835e44;}
+.wk270-party{display:flex;gap:7px;overflow-x:auto;padding:0 0 8px;margin-bottom:5px;scrollbar-width:thin;}
+.wk270-party button{flex:0 0 min(28vw,100px);display:grid;grid-template-rows:47px auto;justify-items:center;align-items:center;gap:3px;min-height:68px;}
+.wk270-party img{width:54px;height:48px;object-fit:contain;}
+.wk270-party b{font-size:.8rem;overflow-wrap:anywhere;}
+.wk270-fitting{display:grid;grid-template-columns:minmax(105px,.64fr) minmax(0,1.8fr);gap:10px;align-items:stretch;}
+.wk270-fitting article,.wk270-workbench{padding:8px;background:#fff4d7ec;border:2px solid #8b6245;border-radius:14px;}
+.wk270-fitting article{text-align:center;}
+.wk270-fitting article p{font-size:.82rem;margin:2px 0 8px;}
+.wk270-tools,.wk270-medaltop,.wk270-medalbottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+.wk270-medaltop{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:7px;}
+.wk270-tray{margin-top:10px;padding:10px;background:#d09e68;border:2px solid #6f4a36;border-radius:14px;box-shadow:inset 0 5px #eab581,inset 0 -4px #a46a49;}
+.wk270-tray>p{margin:0 0 8px;font-size:.9rem;}
+.wk270-footnote{background:#ffedc6;border-radius:10px;padding:9px;margin-top:8px;font-size:.8rem;}
+#equipmentScreen :is(.wk270-slot,.wk270-party button,.wk270-fitting article button,.wk270-browse),.wk270-dialog button{
+ appearance:none;box-sizing:border-box;min-width:0;min-height:44px;border:2px solid #6c523a;border-radius:11px;background:#fff1cc;color:#2f241e;box-shadow:0 3px #8c5e41;padding:6px 8px;font:inherit;font-weight:750;touch-action:manipulation;cursor:pointer;
+}
+#equipmentScreen .wk270-slot{display:grid;justify-items:center;align-content:start;gap:4px;text-align:center;}
+#equipmentScreen .wk270-slot.medal{background:#eef3cd;border-color:#526b58;box-shadow:0 3px #516756;}
+.wk270-slot small{font-size:.8rem;}
+.wk270-slot b{font-size:.87rem;overflow-wrap:anywhere;}
+.wk270-slot em{color:#4e392c;font-size:.76rem;font-style:normal;line-height:1.35;}
+.wk270-empty,.wk270-art{display:grid;place-items:center;position:relative;isolation:isolate;min-width:0;}
+.wk270-empty{color:#8c684a;min-height:52px;font-style:normal;font-size:1.7rem;line-height:1;}
+.wk270-art img{display:block;width:64px;height:57px;max-width:100%;object-fit:contain;}
+.wk270-art img[hidden],.wk270-art small[hidden]{display:none!important;}
+.wk270-art small{font-size:.67rem;line-height:1.25;}
+.wk270-art.hero img{width:100%;height:clamp(70px,16vw,150px);}
+.wk270-art.medal img{height:57px;width:57px;padding:4px;box-sizing:border-box;background:#344c47;border:3px double #ebc27e;border-radius:50%;}
+.wk270-art.figure img{width:100%;height:78px;padding-bottom:8px;box-sizing:border-box;filter:drop-shadow(0 3px 2px #34221155);}
+.wk270-art.figure::after{content:"";position:absolute;inset:auto 4% 0;height:16px;z-index:-1;border:2px solid #654b39;border-radius:50%;background:linear-gradient(#f6d88c 34%,#9b6949 36% 70%,#6a503c 74%);box-shadow:0 3px 3px #4d352b46;}
+#equipmentScreen .wk270-workshop button:focus-visible,.wk270-dialog button:focus-visible,.wk270-dialog input:focus-visible,.wk270-dialog select:focus-visible{outline:3px solid #224b74;outline-offset:2px;}
+#equipmentScreen .wk270-workshop button[aria-pressed=true],.wk270-dialog button[aria-pressed=true],.wk270-dialog button[data-confirm],.wk270-dialog button[data-commit]{background:#225850;color:#fff5d6;border-color:#153c38;box-shadow:0 3px #102e2a;}
+.wk270-dialog button[disabled]{filter:grayscale(.75);opacity:.66;cursor:not-allowed;}
+.wk270-dialog{position:fixed;inset:0;margin:auto;width:min(calc(100% - 20px),882px);max-height:calc(100dvh - 20px);max-width:none;overflow:auto;overscroll-behavior:contain;border:3px solid #674736;border-radius:20px;background:#fff5dc;padding:0;z-index:1;color:#302621;box-shadow:0 12px 0 #412c26,0 20px 46px #22191686;}
+.wk270-dialog::backdrop{background:#181514b0;}
+.wk270-dialog>section>header{position:sticky;z-index:2;top:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 12px;background:#fff2ca;border-bottom:3px solid #a5784f;}
+.wk270-dialog h2{font-size:clamp(1.1rem,3vw,1.62rem);margin:0;color:#31261d;}
+.wk270-dialog h3,.wk270-dialog h4,.wk270-dialog h4 small{color:#2f241e;margin:.42rem 0;}
+.wk270-dialog-body{padding:10px;}
+.wk270-dialog .wk270-help{margin:0 0 8px;}
+.wk270-filter{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;margin:7px 0;}
+.wk270-filter label{display:grid;gap:3px;min-width:98px;flex:1 1 20%;font-size:.8rem;font-weight:800;}
+.wk270-filter :is(input,select){width:100%;min-width:0;min-height:44px;color:#302621;background:#fffdf1;border:2px solid #9c704f;border-radius:8px;padding:5px;font-size:16px;}
+.wk270-pickerlist,.wk270-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(92px,29%),1fr));gap:8px;padding:8px 7px;max-height:clamp(120px,36dvh,330px);overflow:auto;align-content:start;border:2px solid #6a4c36;border-radius:11px;background:#cfac7c;scrollbar-color:#654b3e #eacda2;}
+.wk270-dialog .wk270-gallery{grid-template-columns:repeat(auto-fill,minmax(min(100px,30%),1fr));background:repeating-linear-gradient(#efdcaa 0 113px,#a77552 113px 125px,#654839 125px 127px);max-height:min(44dvh,420px);}
+.wk270-pickerlist button,.wk270-gallery button{display:grid;justify-items:center;align-content:start;gap:3px;text-align:center;line-height:1.28;}
+.wk270-pickerlist b,.wk270-gallery b{font-size:.9rem;overflow-wrap:anywhere;}
+.wk270-pickerlist small,.wk270-gallery small{font-size:.75rem;}
+.wk270-gallery button{min-height:112px;}
+.wk270-gallery .wk270-art{width:100%;}
+.wk270-inspector{background:#fff9e9;border:2px solid #a28060;border-radius:11px;padding:10px;margin-top:10px;}
+.wk270-inspector p{margin:.35rem 0 .6rem;}
+.wk270-inspector footer{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;}
+.wk270-comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:5px;margin:0 0 8px;}
+.wk270-comparison span{border:1px solid #917457;background:#ffedc6;border-radius:7px;padding:4px;display:grid;text-align:center;grid-template-columns:1fr auto;}
+.wk270-comparison small{grid-column:1/-1;grid-row:2;}
+.wk270-comparison .up{background:#e1efcb;color:#204b34;}.wk270-comparison .down{background:#ffe4d3;color:#862b2e;}
+.wk270-changes{margin:.5rem 0;padding-left:20px;}
+.wk270-stop{background:#f9dfcd;color:#762925;padding:6px;border-left:4px solid #ad5347;font-weight:750;}
+.wk270-figure-detail{display:grid;grid-template-columns:minmax(70px,.6fr) minmax(0,1fr);gap:10px;align-items:center;}
+.wk270-figure-detail .wk270-art img{height:clamp(80px,20vh,145px);}
+#equipmentScreen .wk270-figure-room{background:#f0d7a2;color:#2f241e;border:3px solid #71513b;border-radius:16px;}
+#equipmentScreen .wk270-figure-room .figure-slots-v220{background:repeating-linear-gradient(0deg,#85573d 0px 6px,#c4935c 6px 15px,#ffe2aa 15px 100px);padding:8px;border-radius:12px;border:2px solid #8e684b;}
+#equipmentScreen .wk270-figure-room h2,#equipmentScreen .wk270-figure-room h3,#equipmentScreen .wk270-figure-room>p{color:#32271e!important;}
+#equipmentScreen .wk270-figure-room .wk270-art img{width:100%;height:68px;}
+@media (max-width:440px){
+ .wk270-fitting{grid-template-columns:minmax(92px,.7fr) minmax(0,1.5fr);gap:6px;}
+ .wk270-workbench{padding:5px;}.wk270-tools{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .wk270-tools .wk270-slot.armor{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;}
+ .wk270-tools .wk270-slot.armor small,.wk270-tools .wk270-slot.armor em{grid-column:1/-1;}
+ .wk270-filter label{min-width:42%;}
+}
+
+/* v270 combined QA: fit to the game pane, not the desktop's outer viewport. */
+#equipmentScreen #equipmentContent{container-type:inline-size}
+@container (max-width:450px){
+ #equipmentScreen .wk270-fitting{grid-template-columns:minmax(0,1fr);gap:8px}
+ #equipmentScreen .wk270-fitting article{display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:9px;align-items:center;text-align:left}
+ #equipmentScreen .wk270-fitting article .wk270-art.hero{grid-column:1;grid-row:1/4}
+ #equipmentScreen .wk270-fitting article .wk270-art.hero img{height:70px}
+ #equipmentScreen .wk270-fitting article h3,#equipmentScreen .wk270-fitting article p,#equipmentScreen .wk270-fitting article button{grid-column:2}
+ #equipmentScreen .wk270-fitting article button{justify-self:start;min-height:44px;white-space:nowrap;padding-inline:10px}
+ #equipmentScreen .wk270-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #equipmentScreen .wk270-tools .wk270-slot.armor{grid-column:auto;grid-template-columns:minmax(0,1fr)}
+ #equipmentScreen .wk270-tools .wk270-slot{padding-inline:3px}
+ #equipmentScreen .wk270-slot small,#equipmentScreen .wk270-slot em,#equipmentScreen .wk270-slot b{line-break:strict;word-break:normal;text-wrap:pretty}
+}
+@container (max-width:310px){
+ #equipmentScreen .wk270-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #equipmentScreen .wk270-tools .wk270-slot.armor{grid-column:1/-1;grid-template-columns:auto auto 1fr;align-items:center}
+ #equipmentScreen .wk270-tools .wk270-slot.armor small,#equipmentScreen .wk270-tools .wk270-slot.armor em{grid-column:auto}
+}
