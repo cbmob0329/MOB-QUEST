@@ -1,0 +1,18 @@
+.mob-fz-scene{position:fixed;z-index:19000;inset:0;overflow:hidden;pointer-events:auto;isolation:isolate;background:radial-gradient(ellipse at 50% 56%,#10132155 0%,#0b1020c9 74%,#0b101cee 100%);display:grid;grid-template-rows:minmax(0,1fr);align-items:center;justify-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) max(8px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+.mob-fz-world{position:relative;overflow:hidden;width:min(100%,620px,111dvh);height:min(100%,530px,86dvh);max-height:100%;align-self:center;min-height:0}
+.mob-fz-world img{position:absolute;object-fit:contain;pointer-events:none;user-select:none}
+.mob-fz-world img[hidden]{display:none!important}
+.mob-fz-world .mob-fz-ice,.mob-fz-world .mob-fz-fire{width:45%;height:59%;object-position:center bottom;transform-origin:50% 100%;filter:drop-shadow(0 9px 7px #101522af)}
+.mob-fz-world .mob-fz-body{width:92%;height:95%;left:4%;bottom:1%;object-position:center 61%;}
+.mob-fz-world .mob-fz-fx{width:98%;height:99%;left:1%;bottom:0%;object-position:center center;}
+.mob-fz-world .mob-fz-final{width:75%;height:83%;left:12.5%;bottom:9%;object-position:center bottom;filter:drop-shadow(0 9px 8px #101522a6)}
+.mob-fz-label{min-height:43px;color:#f7f9ff;align-self:end;display:flex;justify-content:center;gap:clamp(4px,4vw,28px);margin:0 0 clamp(8px,5dvh,26px);font-size:clamp(13px,3.6vw,20px);font-weight:900;text-wrap:balance;text-shadow:0 2px #130e1a}
+.mob-fz-label span{align-content:center;min-height:36px;text-align:center;white-space:nowrap;padding:5px 10px;background:#172a3c;border:1px solid #97daf8;border-bottom-width:3px;border-radius:4px;letter-spacing:.04em}
+.mob-fz-label .fire{background:#462824;border-color:#ffad79}
+.mob-fz-label .final{font-size:clamp(17px,6vw,27px);background:linear-gradient(100deg,#174463,#342835 55%,#6b3427);border-color:#ffe49e}
+@media(orientation:landscape) and (max-height:500px){.mob-fz-world{height:min(100%,81dvh);}.mob-fz-label{margin-bottom:2px}}
+
+/* Replace rather than duplicate the falling twins in the battle layer. */
+body:has(> .mob-fz-scene) #enemyArea{visibility:hidden}
+.mob-fz-world .mob-fz-label{position:absolute;left:0;right:0;z-index:2;top:78%;margin:0;min-height:34px}
+.mob-fz-scene:is([data-phase="after"],[data-phase="hold"]) .mob-fz-label{top:auto;bottom:1%}

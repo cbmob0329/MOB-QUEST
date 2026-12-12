@@ -1,0 +1,36 @@
+.mq-tetsu-form275{box-sizing:border-box;color:#fff7df;background:#211b23;border:none;padding:0;width:min(92vw,480px);max-height:90dvh;overflow:auto;border-radius:18px;box-shadow:0 0 0 1px #e9a762,0 0 0 5px #38262c,0 23px 80px #000b;color-scheme:dark}
+.mq-tetsu-form275::backdrop{background:#120e16b5;backdrop-filter:blur(2px)}
+.mq-tetsu-board275{padding:clamp(10px,4vw,20px);background:repeating-linear-gradient(127deg,#4a32341f 0 2px,#0000 3px 24px),linear-gradient(168deg,#493036,#231d29 50%,#1d1921)}
+.mq-tetsu-board275 header{text-align:center;margin:0 0 12px;border-bottom:1px solid #bc8263;padding-bottom:8px;}
+.mq-tetsu-board275 h2{font-size:clamp(22px,7vw,33px);line-height:1.15;letter-spacing:.08em;margin:5px 0;color:#ffeec7;text-shadow:0 2px #1d1519;}
+.mq-tetsu-board275 header p{color:#ebc89e;margin:2px 0;font-size:13px;}
+.mq-tetsu-choices275{display:grid;gap:9px;}
+.mq-tetsu-choice275{--edge:#e0a36b;position:relative;display:grid;box-sizing:border-box;grid-template-columns:clamp(64px,23vw,103px) minmax(0,1fr) 12px;align-items:center;gap:8px;text-align:left;color:#fff6eb;min-height:80px;width:100%;padding:8px;border:1px solid var(--edge);border-radius:11px;background:radial-gradient(ellipse at left,#623536,#29212f 57%);box-shadow:inset 0 0 0 3px #30212c;}
+.mq-tetsu-choice275.evade{--edge:#8ed9b6;background:radial-gradient(ellipse at left,#345653,#222636 57%);}
+.mq-tetsu-choice275.cover{--edge:#e5c476;background:radial-gradient(ellipse at left,#654b34,#302537 57%);}
+.mq-tetsu-choice275 img{width:100%;height:64px;object-fit:contain;}
+.mq-tetsu-choice275 strong{display:inline-block;font-size:20px;line-height:1.2;color:#fff3d7;padding-right:.46em;}
+.mq-tetsu-choice275 b{font-size:13px;color:var(--edge);display:inline-block;}
+.mq-tetsu-choice275 small{font-size:12.5px;line-height:1.45;display:block;margin-top:3px;overflow-wrap:normal;line-break:strict;color:#fff5e8;}
+.mq-tetsu-choice275 i{font:normal 24px/1 sans-serif;color:var(--edge);}
+.mq-tetsu-back275{display:block;width:100%;min-height:45px;margin-top:12px;font-size:15px;background:#322633;border:1px solid #855f69;border-radius:10px;color:#fff4ea;}
+.mq-tetsu-form275 button:focus-visible{outline:2px solid #fff2ba;outline-offset:2px}
+.mq-tetsu-form275 button:active{filter:brightness(1.14);}
+.rorono-soul-cel275{width:clamp(100px,33vw,225px)!important;height:clamp(100px,33vw,225px)!important;filter:none!important;mix-blend-mode:normal!important;}
+.rorono-soul-cel275 img{width:100%;height:100%;object-fit:contain;}
+.rorono-soul-cel275[data-skill="neo-pool"]{width:clamp(136px,43vw,280px)!important;height:clamp(136px,43vw,280px)!important;}
+.rorono-prop-art-v275{width:clamp(106px,32vw,176px);top:36%;filter:drop-shadow(0 4px 5px #2b113a85);}
+.rorono-artefact-statue,.rorono-artefact-orb{position:absolute;display:block;pointer-events:none;object-fit:contain;}
+.rorono-artefact-statue{inset:0;width:100%;height:100%;}
+.rorono-artefact-orb{width:20%;aspect-ratio:1;translate:-50% -50%;}
+.rorono-prop-art-v275[data-prop="relic"] .rorono-artefact-orb:nth-of-type(2){left:51.5%;top:23.8%;}
+.rorono-prop-art-v275[data-prop="relic"] .rorono-artefact-orb:nth-of-type(3){left:40.1%;top:52%;}
+.rorono-prop-art-v275[data-prop="relic"] .rorono-artefact-orb:nth-of-type(4){left:62.8%;top:52%;}
+.rorono-prop-art-v275[data-prop="shattered"] .rorono-artefact-orb{width:40%;left:23%;top:66%;}
+.rorono-prop-art-v275[data-prop="shattered"] .rorono-artefact-orb:nth-of-type(3){left:77%;top:64%;}
+.rorono-prop-art-v275[data-prop="orb"] .rorono-artefact-orb{width:54%;left:50%;top:57%;}
+.rorono-prop-art-v275[data-prop="held"]{left:74%;top:47%;width:clamp(96px,29vw,145px);}
+.rorono-prop-art-v275[data-prop="held"] .rorono-artefact-orb{width:37%;top:25%;left:13%;}
+.rorono-prop-art-v275[data-prop="held"] .rorono-artefact-orb:nth-of-type(2){left:88%;top:12%;}
+.rorono-prop-art-v275:is([data-prop="relic"],[data-prop="shattered"]){left:62%;top:39%;}
+.rorono-soul-cel275[data-skill="home-run"]{width:clamp(140px,44vw,275px)!important;height:clamp(140px,44vw,275px)!important;z-index:7;}

@@ -1,0 +1,7 @@
+.hero-story-reveal-v275{position:fixed;z-index:1100;inset:0;display:grid;place-items:center;margin:0;pointer-events:none;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,#4d2d5daa 0%,#1f1434de 54%,#0e1025ef 100%);}
+.hero-story-reveal-v275 img{position:absolute;width:min(96vw,500px);height:min(72vh,575px);bottom:21%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 12px 16px #100b1da0);z-index:2;}
+.hero-story-reveal-v275 figcaption{position:absolute;bottom:12%;text-align:center;font-size:clamp(1.3rem,5vw,2.35rem);font-weight:900;letter-spacing:.1em;color:#ffedaa;text-shadow:0 3px #1c142f,0 0 22px #d04355;opacity:0;transform:translateY(6px);transition:opacity 140ms ease,transform 140ms ease;}
+.hero-story-reveal-v275[data-phase="あのヒーロー"] figcaption{opacity:1;transform:translateY(0);}
+.hero-story-glint{position:absolute;width:min(88vw,535px);bottom:19.3%;height:38px;border:2px solid #b369b4;border-radius:50%;box-shadow:0 0 28px #a647c4a0,inset 0 0 15px #ed835a6f;opacity:.65;}
+.hero-story-reveal-v275[data-phase="光が宿る"] .hero-story-glint,.hero-story-reveal-v275[data-phase="鎧が変わる"] .hero-story-glint{border-color:#ffc879;opacity:.96;box-shadow:0 0 29px #f62d78b0,inset 0 0 20px #f5b98480;}
+@media(prefers-reduced-motion:reduce){.hero-story-reveal-v275 figcaption{transition:none;transform:none}.hero-story-glint{box-shadow:none}}

@@ -1,0 +1,106 @@
+/* Visual integration only: preserve the existing staged dialogue, rooms and actions. */
+#storyScene[data-rorono-scene] #storyBubble:not([hidden]){
+  border-color:#322432;border-width:2px!important;
+  background:#fff4de;color:#222031;
+  box-shadow:0 4px #351b2b79,0 9px 19px #23142645!important;
+}
+#storyScene[data-rorono-scene] #storyBubble::after{
+  width:14px!important;height:14px!important;bottom:-9px!important;
+  border-width:2px;background:#fff4de;border-color:#322432;
+}
+#storyScene[data-rorono-scene] #storySpeaker{
+ color:#54324b;font-size:clamp(12px,3.16vw,14px)!important;
+}
+#castleScreen .blacksmith-stage.f270-stage{
+ box-sizing:border-box;width:min(100%,425px);min-height:0;height:auto;
+ aspect-ratio:2/3;margin-inline:auto;
+ background:#30222d url('../assets/blacksmith-v272/mq272-blacksmith-forge.webp') center / 100% 100% no-repeat;
+ border:1px solid #765043;border-radius:15px;
+}
+#castleScreen .blacksmith-stage.f270-stage .f270-scenery{display:none}
+#castleScreen:has(:is(.blacksmith-stage.f270-stage,.mq272-shop-room,.inn-lodge-v272)) {background:#261b25;}
+#castleScreen:has(:is(.blacksmith-stage.f270-stage,.mq272-shop-room,.inn-lodge-v272)) #castleBg{opacity:.24!important;filter:blur(7px) brightness(.45);}
+#castleScreen .blacksmith-stage .blacksmith-gonzo{
+ box-sizing:border-box;left:36%;bottom:auto;top:75.8%;height:auto;min-height:44px;padding:0;
+ width:clamp(116px,44%,190px);background:none!important;border:0!important;
+ display:block;overflow:visible;transform:translateX(-50%);touch-action:manipulation;
+}
+#castleScreen .blacksmith-stage .blacksmith-gonzo img{
+ position:absolute;height:auto;width:100%;bottom:100%;left:0;
+ transform:translateY(9%);clip-path:inset(0 0 9%);filter:drop-shadow(0 3px 3px #2e161e88);
+}
+#castleScreen .blacksmith-stage .blacksmith-gonzo :is(b,small){
+ position:relative;display:block;width:max-content;max-width:100%;margin-inline:auto;
+ background:#fff0cf;color:#40232a!important;text-shadow:none;border:1px solid #754e3e;
+}
+#castleScreen .blacksmith-stage .blacksmith-gonzo b{
+ margin-top:.35rem;padding:.18rem .5rem;border-radius:.45rem .45rem 0 0;
+ font-size:clamp(.78rem,3.35vw,1rem);
+}
+#castleScreen .blacksmith-stage .blacksmith-gonzo small{
+ padding:.1rem .45rem;border-radius:0 0 .35rem .35rem;font-size:.65rem;
+}
+#castleScreen .blacksmith-stage .blacksmith-gonzo::after{
+ content:"";position:absolute;left:0;right:0;bottom:-43px;height:clamp(160px,48vw,216px)
+}
+#castleScreen .blacksmith-stage .blacksmith-gonzo:focus-visible{
+ outline:0;filter:drop-shadow(0 0 3px #fff3b5);
+}
+@media (orientation:landscape) and (max-height:540px){
+ #castleScreen .blacksmith-stage.f270-stage{width:min(100%,max(245px,65svh));}
+ #castleScreen .blacksmith-stage .blacksmith-gonzo{width:clamp(86px,26svh,118px);}
+}
+#castleScreen:has(.blacksmith-stage.f270-stage) #castleHeaderPill{
+ font-size:clamp(.64rem,2.85vw,.83rem);white-space:nowrap;letter-spacing:.02em;
+}
+#castleScreen .blacksmith-stage .blacksmith-home{
+ width:clamp(59px,20vw,72px)!important;left:8px!important;bottom:8px!important;
+}
+#storyScene[data-rorono-scene] #storyBubble[data-rorono-tail=up]::after{
+ top:-9px!important;bottom:auto!important;
+ transform:translateX(-50%) rotate(225deg);
+}
+
+/* Rorono only: compact 10-person party, same slot geometry across the Geko reveal. */
+#storyScene[data-rorono-scene] #storyPartyLine{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,clamp(31px,11.4cqw,66px))!important;
+  align-items:end!important;align-content:end!important;justify-items:center!important;
+  box-sizing:border-box;height:auto!important;left:10%!important;right:10%!important;
+  bottom:12%!important;gap:3px 2px!important;
+}
+#storyScene[data-rorono-scene] #storyPartyLine .story-party-actor{
+  width:100%!important;height:100%!important;min-width:0!important;margin:0!important;
+}
+#storyScene[data-rorono-scene].rorono-nyoro-front #storyPartyLine [data-story-actor=nyoro]{
+ visibility:hidden!important;opacity:0!important;pointer-events:none!important;display:block!important;
+}
+#storyScene[data-rorono-scene] .rorono-guest:is([data-entry=gyoro-pickup],[data-entry=gyoro-return]){
+ animation:none!important;opacity:1;filter:drop-shadow(0 .4rem .7rem #1b061baf);
+}
+#storyScene[data-rorono-scene] .rorono-shadow-hand-v10{
+ position:absolute;pointer-events:none;z-index:6;left:29%;top:43%;width:47%;height:2.8rem;
+ transform-origin:left center;background:#2a1226;filter:drop-shadow(0 0 .45rem #bb6aa054);
+ border-radius:68% 40% 54% 22%;animation:rorono-shadow-swipe-v10 450ms ease-out both;
+}
+.rorono-shadow-hand-v10 i{display:block;position:absolute;right:-7%;top:calc(20% + var(--digit,0)*16%);height:17%;width:23%;border-radius:0 75% 56% 0;background:inherit;transform:rotate(calc(var(--digit,0)*8deg - 14deg));}
+.rorono-shadow-hand-v10 i:nth-child(2){--digit:1}.rorono-shadow-hand-v10 i:nth-child(3){--digit:2}.rorono-shadow-hand-v10 i:nth-child(4){--digit:3}
+@keyframes rorono-shadow-swipe-v10{0%{transform:scaleX(.06) rotate(-6deg);opacity:0}30%{transform:scaleX(1) rotate(0);opacity:1}55%{transform:scaleX(.78) rotate(8deg);opacity:.83}100%{transform:scaleX(.15) rotate(8deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#storyScene[data-rorono-scene] .rorono-shadow-hand-v10{animation:none;opacity:.75;}}
+
+/* The three sockets do not shift when Hyoro takes the middle jewel. */
+#storyScene[data-rorono-scene] .rorono-prop-art-v275[data-prop=relic] .rorono-artefact-orb[data-socket="0"]{left:51.5%;top:23.8%}
+#storyScene[data-rorono-scene] .rorono-prop-art-v275[data-prop=relic] .rorono-artefact-orb[data-socket="1"]{left:40.1%;top:52%}
+#storyScene[data-rorono-scene] .rorono-prop-art-v275[data-prop=relic] .rorono-artefact-orb[data-socket="2"]{left:62.8%;top:52%}
+#storyScene[data-rorono-scene] .rorono-artefact-orb[hidden]{display:none!important}
+#storyScene[data-rorono-scene] .rorono-prop-art-v275[data-prop=split]{left:50%;top:44%;width:clamp(118px,38vw,196px)}
+#storyScene[data-rorono-scene] .rorono-prop-art-v275[data-prop=split] .rorono-artefact-orb{width:29%;left:67%;top:49%}
+#storyScene[data-rorono-scene] .rorono-prop-art-v275[data-prop=split] .rorono-artefact-orb:nth-of-type(2),
+#storyScene[data-rorono-scene] .rorono-prop-art-v275[data-prop=split][data-count="1"] .rorono-artefact-orb{left:31%;top:56%}
+#storyScene[data-rorono-scene] .rorono-orb-flight-v11{position:absolute;z-index:8;aspect-ratio:1;pointer-events:none;object-fit:contain;filter:drop-shadow(0 0 .65rem #69fef1)}
+#storyScene[data-rorono-scene] #storyPartyLine [data-rorono-step=near-gyoro]{
+  translate:var(--rorono-step-x,0px) var(--rorono-step-y,-13px);z-index:6;
+}
+@media(prefers-reduced-motion:no-preference){
+ #storyScene[data-rorono-scene] #storyPartyLine [data-story-actor=nyoro]{transition:translate 250ms ease-out}
+}

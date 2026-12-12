@@ -1,0 +1,14 @@
+/* Background planes render below dialogue, targets, menus and all character art. */
+.rorono-depth-v275{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;isolation:isolate;contain:paint}
+.rorono-depth-v275>.rorono-depth-layer{position:absolute;inset:auto;left:var(--x);top:var(--y);width:var(--layer-w);height:var(--layer-h);max-width:none;max-height:none;display:block;object-fit:var(--layer-fit);object-position:var(--layer-position);opacity:var(--layer-opacity);transform:translate(-50%,var(--layer-shift-y,-50%));pointer-events:none}
+.rorono-depth-v275>.depth-mid{z-index:1;animation:rorono-mid-drift 8s ease-in-out infinite alternate}
+.rorono-depth-v275>.depth-air{z-index:2;animation:rorono-air-drift 5s ease-in-out infinite alternate}
+.rorono-depth-v275>.depth-near{z-index:3;animation:rorono-near-drift 7s ease-in-out infinite alternate}
+/* Keep the independent foreground above the opaque HUD, still behind the cast. */
+#adventureScreen .rorono-depth-v275>.depth-near{top:min(var(--y),72%)}
+#battleScreen .rorono-depth-v275>.depth-near{top:min(var(--y),55%)}
+#battleScreen .rorono-depth-v275>.depth-mid{top:min(var(--y),49%)}
+@keyframes rorono-mid-drift{from{translate:-1px 0}to{translate:2px -2px}}
+@keyframes rorono-air-drift{from{translate:-4px 4px}to{translate:5px -7px}}
+@keyframes rorono-near-drift{from{translate:-2px 1px}to{translate:4px -2px}}
+@media(prefers-reduced-motion:reduce){.rorono-depth-v275>.rorono-depth-layer{animation:none!important}}

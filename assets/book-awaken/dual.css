@@ -1,0 +1,10 @@
+#battleFxLayer>.book-dual-awaken{
+ position:absolute;inset:0;margin:0;z-index:100;display:block;overflow:hidden;
+ background:transparent;pointer-events:none;contain:layout paint;
+}
+.book-dual-awaken canvas{display:block;width:100%;height:100%}
+/* A previous hit caption may still be finishing, especially in Auto. Keep
+   its timer and state, but reserve the cinema picture until it is removed. */
+#battleScreen:has(.book-dual-awaken) :is(#centerMessage,#actionBanner,#passiveCutin,#ultimateCutin){
+ visibility:hidden!important;
+}

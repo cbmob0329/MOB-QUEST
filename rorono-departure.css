@@ -1,0 +1,11 @@
+
+#titleScreen #titleNewBtn:active,#titleScreen #titleContinueBtn:active{filter:brightness(1.12);translate:0 2px}
+
+
+
+#adventureScreen .rorono-departure-sides{position:absolute;z-index:12;inset:0;overflow:hidden;pointer-events:none;contain:layout paint}
+.rorono-departure-sides::before,.rorono-departure-sides::after{content:"";position:absolute;inset:-3% auto -3% 0;width:clamp(68px,25%,180px);background:url("rorono-departure.svg") left center/100% auto no-repeat;animation:rorono-ember-left .60s ease-out both}
+.rorono-departure-sides::after{inset:-3% 0 -3% auto;animation-name:rorono-ember-right}
+@keyframes rorono-ember-left{0%{opacity:0;transform:translate(-38%,7%) scale(.94)}24%{opacity:.88}62%{opacity:.65}100%{opacity:0;transform:translate(-55%,-13%) scale(1.1)}}
+@keyframes rorono-ember-right{0%{opacity:0;transform:translate(38%,5%) scaleX(-.94)}21%{opacity:.82}60%{opacity:.59}100%{opacity:0;transform:translate(55%,-17%) scale(-1.07,1.12)}}
+@media(prefers-reduced-motion:reduce){#adventureScreen .rorono-departure-sides{display:none}#titleScreen #titleNewBtn:active,#titleScreen #titleContinueBtn:active{translate:none}}
