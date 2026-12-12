@@ -1,0 +1,6 @@
+.gladi-shot{position:absolute;inset:0;z-index:52;pointer-events:none;overflow:hidden;isolation:isolate;contain:strict}
+.gladi-shot>canvas{display:block;width:100%;height:100%}
+#storyScene.gladi-playing #storyGuest{opacity:0!important;visibility:hidden!important}#storyScene.gladi-playing #storyGuest *{visibility:hidden!important}
+#storyGuest.gladi-defeated img{animation:gladi-breath 2350ms ease-in-out infinite;transform-origin:50% 100%}
+@keyframes gladi-breath{50%{translate:0 1px}}
+@media(prefers-reduced-motion:reduce){#storyGuest.gladi-defeated img{animation:none}}

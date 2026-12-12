@@ -6570,6 +6570,11 @@ body.story-event-v179-active #storySkipV174{
  .mq273-main-journey-label i span{left:calc(100% - 8px)}
 }
 </style>
+<link rel="stylesheet" href="assets/gladi-story/scene.css?v=1">
+<script defer src="assets/gladi-story/scene.js?v=1"></script>
+<link rel="stylesheet" href="four-main/scene.css?v=1">
+<script defer src="four-main/scene.js?v=1"></script>
+<link rel="stylesheet" href="story-four-scenes.css?v=1">
 </head>
 <body>
 <main id="app">
@@ -20475,7 +20480,41 @@ bossNormal=async function(){const e=actingEnemy()||state.battle?.enemy;if(e?.id!
 async function projectileV178(from,to,type='thunder'){const scene=$('#storyScene');scene.classList.add('projectile-'+type+'-v178');try{await orbV157(from,to,type==='light');if(type!=='light'){await storyFlash();await glowV157(to,1);}}finally{scene.classList.remove('projectile-'+type+'-v178');}}
 async function blackSceneV178(ms=0,lines=[],setup=null){const layer=document.createElement('div');layer.className='castle-black-v178';layer.innerHTML='<small>モブ魔王</small><p></p>';document.body.appendChild(layer);if(!lines.length)$('small',layer).hidden=true;try{if(setup)await setup();for(const line of lines){$('p',layer).textContent=line;if(!skippingV174())await storyAdvanceWait();}if(ms)await fixedDelay(ms);await animateV157(layer,[{opacity:1},{opacity:0}],1400);}finally{layer.remove();}}
 async function castleJumpV178(id){await hotJumpV177(storyAnchor(id));}
-async function gladiEntryV178(){const g=$('#storyGuest');g.style.opacity='0';try{await storyShowGuest('boss-gladi');g.style.opacity='1';await animateV157(g,[{translate:'0 350px',opacity:0},{translate:'0 0',opacity:1}],280);}finally{g.style.removeProperty('opacity');}}
+async function gladiEntryV178(){
+ const g=$('#storyGuest'), scene=$('#storyScene'), fx=window.GladiStoryShot;
+ if(!fx||skippingV174()||matchMedia('(prefers-reduced-motion: reduce)').matches){await storyShowGuest('boss-gladi');return;}
+ const escorts=Promise.all(['c-miraheld','c-yamieater'].map(async id=>{
+   const img=new Image();const src=storyActorInfo(id)?.image;
+   if(!src)return null;
+   try{return await readyStoryImage(img,src)?img:null;}catch(_){return null;}
+ }));
+ const poses=Promise.all(['walk-a','pass','walk-b','settle'].map(fx.load));
+ const ready=storyShowGuest('boss-gladi'); // prepares the normal dialogue/battle sprite and anchor
+ scene.classList.add('gladi-playing');
+ try{
+    const actors=await Promise.race([escorts,new Promise(r=>setTimeout(()=>r([]),800))]);
+    await poses;
+    await fx.play(scene,'entry',{escorts:actors,actor:g,skip:skippingV174});
+    await ready;
+ }finally{scene.classList.remove('gladi-playing');}
+}
+async function gladiDefeatShow(){
+ const g=$('#storyGuest'),scene=$('#storyScene'),img=$('#storyGuestImg'),fx=window.GladiStoryShot;
+ const skip=()=>skippingV174()||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!fx||skip()){await storyShowGuest('boss-gladi');return;}
+ const pose=await fx.load('kneel');
+ if(!pose||skip()){await storyShowGuest('boss-gladi');return;}
+ const ready=storyShowGuest('boss-gladi');
+ scene.classList.add('gladi-playing');
+ try{
+  const played=await fx.play($('#storyScene'),'defeat',{actor:g,skip:skippingV174});
+  await ready;
+  if(played&&!skip()){
+   await readyStoryImage(img,pose.src);applyStoryGuestNaturalSize(g,img,storyActorInfo('boss-gladi'));
+   g.classList.add('gladi-defeated');
+  }
+ }finally{scene.classList.remove('gladi-playing');}
+}
 async function castleMarkV178(id){const actor=storyAnchor(id);if(!actor)return;const mark=document.createElement('b');mark.className='surprise-v157';mark.textContent='！';actor.appendChild(mark);try{await fixedDelay(800);}finally{mark.remove();}}
 async function darkFadeV178(id){const actor=storyAnchor(id);await animateV157(actor,[{filter:'brightness(1)',opacity:1},{filter:'brightness(0) drop-shadow(0 0 25px #9b4dff)',opacity:.8,offset:.55},{filter:'brightness(0)',opacity:0}],1400);if(actor)actor.hidden=true;}
 async function castleHistoryV178(pages){const scene=$('#storyScene');scene.classList.add('castle-history-v178');try{for(const text of pages){scene.classList.toggle('castle-horror-v178',text.includes('僕の目の前にいる'));const caption=document.createElement('div');caption.className='castle-history-caption-v178';caption.innerHTML='<small>モブリリス</small><p></p>';$('p',caption).textContent=text;scene.appendChild(caption);try{if(!skippingV174())await storyAdvanceWait();}finally{caption.remove();}}}finally{scene.classList.add('castle-history-exit-v178');await fixedDelay(900);scene.classList.remove('castle-history-v178','castle-horror-v178','castle-history-exit-v178');}}
@@ -20483,7 +20522,7 @@ async function quietPinkV178(){const scene=$('#storyScene');scene.classList.add(
 aceAttackV157=async function(){await projectileV178('boss-ace','boss-maou-castle');const ace=storyAnchor('boss-ace'),maou=storyAnchor('boss-maou-castle');if(ace&&maou){const dx=maou.getBoundingClientRect().left-ace.getBoundingClientRect().left;for(const dy of [-90,60,-45,90,0]){await animateV157(ace,[{translate:'0 0'},{translate:`${dx}px ${dy}px`,offset:.45},{translate:'0 0'}],240);await glowV157(maou,1);}}await blackSceneV178(3000);};
 
 const castleStepsBaseV178=runStorySteps;
-runStorySteps=async function(steps=[]){for(const step of steps){if(step[0]==='castleHistory178')await castleHistoryV178(step[1]);else if(step[0]==='castleJump178')await castleJumpV178(step[1]);else if(step[0]==='castleDarkFade178')await darkFadeV178(step[1]);else if(step[0]==='castleGladi178')await gladiEntryV178();else await castleStepsBaseV178([step]);}};
+runStorySteps=async function(steps=[]){for(const step of steps){if(step[0]==='castleHistory178')await castleHistoryV178(step[1]);else if(step[0]==='castleJump178')await castleJumpV178(step[1]);else if(step[0]==='castleDarkFade178')await darkFadeV178(step[1]);else if(step[0]==='castleGladi178')await gladiEntryV178();else if(step[0]==='gladiDefeatShow')await gladiDefeatShow();else await castleStepsBaseV178([step]);}};
 STORY_EVENTS['pre:demonCastle:1'].steps[0]=['castleGladi178'];
 const lilithPostV178=STORY_EVENTS['post:demonCastle:2'].steps;
 const historyStartV178=lilithPostV178.findIndex(s=>s[2]?.startsWith('モブネオンキングが')),historyEndV178=lilithPostV178.findIndex(s=>s[2]?.startsWith('そう君だよ'));
@@ -20837,7 +20876,7 @@ Object.assign(STORY_EVENTS,{
    ['castleGladi178'],['say','boss-gladi','我・・見参！'],['say','desert','魔王軍 No.3の登場か'],['say','jessie','ゴールデンバレットの\nグラディモブ！'],['say','denden','撃ち合いなら負けないでやんす！'],['say','boss-gladi','エース'],['say','boss-gladi','ララ'],['say','boss-gladi','キラ'],['say','boss-gladi','やつらを倒すとは\n賞賛に値するぞ'],['say','money','あなたもリストに加えてあげるわ！'],['say','boss-gladi','ネオン街の魔女\nお前に弾丸を撃ち込むこの時\n心待ちにしていたぞ'],['say','money','？'],['say','money','私はあんたに恨みなんてないけど'],['say','money','そこを通してもらうわ！'],['say','boss-gladi','大人しく通すと思うか？'],['say','jessie','みんな気を付けて！\nやつの攻撃は通常攻撃で状態異常弾丸を使ってくる！'],['say','jessie','かかったらすぐアイテムで回復するのよ！'],['say','boss-gladi','モブエースが心配か？'],['say','jessie','仲間を心配するのは当然でしょう！'],['say','boss-gladi','仲間・・か\nそうだな'],['say','boss-gladi','さあ\n行くぞ！！']
  ]},
  'post:demonCastle:1':{worldId:'demonCastle',area:1,steps:[
-   ['guest','boss-gladi'],['say','boss-gladi','グフッ・・'],['say','pink','我々の勝ちであります！'],['say','boss-gladi','我の負けだ・・\nだが\n魔王様には遠く及ばない'],['say','boss-gladi','ネオン街の魔女よ\n二度もお前に敗れるとはな'],['say','money','さっきから何を言っているの？\n誰かと間違えてない？'],['say','boss-gladi','先へ進むがいい\nそして'],['say','boss-gladi','運命とどう戦うのか\nその答えを見せてくれ'],['say','denden','いい戦いだったでやんす！'],['say','boss-gladi','良い腕だったぞモブデンデン\nまたいずれどこかで・・'],['castleDarkFade178','boss-gladi'],['hideGuest'],['say','desert','残りはモブリリス、そして魔王だけだ'],['say','jessie','奥の手でもない限りはね'],['say','nekoku','オラ\n誰が相手でも戦う！'],['say','nyoro','平和まであと少しニョロ！'],['say','pink','先へ進むであります！'],['say','tetsu','いざいざ！！']
+   ['gladiDefeatShow'],['say','boss-gladi','グフッ・・'],['say','pink','我々の勝ちであります！'],['say','boss-gladi','我の負けだ・・\nだが\n魔王様には遠く及ばない'],['say','boss-gladi','ネオン街の魔女よ\n二度もお前に敗れるとはな'],['say','money','さっきから何を言っているの？\n誰かと間違えてない？'],['say','boss-gladi','先へ進むがいい\nそして'],['say','boss-gladi','運命とどう戦うのか\nその答えを見せてくれ'],['say','denden','いい戦いだったでやんす！'],['say','boss-gladi','良い腕だったぞモブデンデン\nまたいずれどこかで・・'],['castleDarkFade178','boss-gladi'],['hideGuest'],['say','desert','残りはモブリリス、そして魔王だけだ'],['say','jessie','奥の手でもない限りはね'],['say','nekoku','オラ\n誰が相手でも戦う！'],['say','nyoro','平和まであと少しニョロ！'],['say','pink','先へ進むであります！'],['say','tetsu','いざいざ！！']
  ]},
  'pre:demonCastle:2':{worldId:'demonCastle',area:2,steps:[
    ['lilithRoseSummon180'],['say','boss-lilith-castle','凄いね君たち'],['say','boss-lilith-castle','グラディモブ\n強かったでしょ'],['say','desert','ああ\n強敵だった'],['say','boss-lilith-castle','まあ\n僕の方が強いんだけどね'],['say','boss-lilith-castle','ちょっとだけ寂しくなるな'],['say','money','あんたなんて\n私の魔法でぶっ飛ばしてやるわ！'],['say','boss-lilith-castle','ネオン街の魔女\n僕も手合わせしてみたかった'],['say','boss-lilith-castle','良い機会ね'],['say','jessie','あなたを倒せば\nあとは魔王だけ！'],['say','boss-lilith-castle','うーん\nそれはどうだろう'],['say','boss-lilith-castle','行ってみないと分からないよね\nまあ'],['say','boss-lilith-castle','行けないんだけどね'],['lilithFamilyRoseSummon180'],['say','boss-lilith-castle','君たちは\nこのリリス四姉妹が遊んでくれるよ\nあ、僕も入れたら五姉妹か？\nいや僕は親？うーん'],['say','pink','あれを全部相手は大変であります・・'],['say','desert','2手に分かれよう'],['say','denden','ナイスアイデアでやんす！'],['say','jessie','どう分かれるの？'],['say','riro','勇者様が\n決めればいいでス'],['say','denden','そうでやんすね！'],['say','money','リリスがいる方は3体\n戦力の分け方が大事ね！'],['narrate','パーティーを2つ作ってください\nAパーティーの対戦相手\nモブリリス、モブヘルリリス、モブキリンリリス\nBパーティーの対戦相手\nモブクフリリス、モブリヴァリリス'],['lilithSplit'],['say','nyoro','素晴らしい采配ニョロ！'],['say','desert','では、まずBパーティーの出陣だ！']
@@ -23709,13 +23748,78 @@ async function transferV231(fromId,toId,theme){
  try{await animateV157(orb,[{translate:'0 0',scale:'.2',opacity:0},{translate:`${dx*.15}px ${dy*.15-18}px`,scale:'1',opacity:.85,offset:.2},{translate:`${dx*.5}px ${dy*.5+20}px`,opacity:.85,offset:.5},{translate:`${dx*.8}px ${dy*.8-12}px`,opacity:.75,offset:.8},{translate:`${dx}px ${dy}px`,scale:'.1',opacity:0}],2800);}finally{orb.remove();}
  await sceneFxV231(theme,scene,to);
 }
-async function absorbFourV231(){
- const scene=$('#storyScene'),boss=storyAnchor('boss-mira-d2');if(!boss)return;
- for(const id of FOUR_V231){if(storySkippingV231())break;const info=storyActorInfo(id),ghost=new Image();ghost.src=info.image;ghost.className='absorb-ghost-v231';scene.append(ghost);await endingImageReadyV225(ghost);const sr=scene.getBoundingClientRect(),br=storyAnchorRect(boss),dx=br.left+br.width/2-sr.left-sr.width*.2,dy=br.top+br.height/2-sr.top-sr.height*.35;
-  try{await sceneFxV231('souls',scene,ghost);await animateV157(ghost,[{opacity:0,scale:'.5'},{opacity:1,scale:'1',offset:.25},{opacity:0,translate:`${dx}px ${dy}px`,scale:'.05'}],1200);await animateV157(boss,[{filter:'brightness(1)'},{filter:'brightness(.35)',offset:.4},{filter:'brightness(1.35)',offset:.65},{filter:'brightness(1)'}],500);}finally{ghost.remove();}
- }
+// 砂漠Ⅱ AREA4 and the separate event rematch share heraldry, never combat logic.
+const fourLook276=Object.freeze([
+ {color:'#eca666',mark:'M24 6L42 31 34 40H14L6 31Z M14 30H34 M24 15V32',origin:[18,51],arc:[17,17]},
+ {color:'#ff7370',mark:'M25 4C32 14 22 15 34 19C42 25 39 40 24 43C9 43 7 34 12 25L20 17C20 25 22 25 25 25Z',origin:[83,56],arc:[-12,-21]},
+ {color:'#c89cff',mark:'M41 32A19 19 0 1 1 27 5A15 15 0 0 0 41 32Z M36 8V19 M31 13H42',origin:[16,25],arc:[-13,7]},
+ {color:'#81e9ed',mark:'M12 5H36M12 43H36M14 6C14 20 24 20 24 24S14 32 14 42M34 6C34 20 24 20 24 24S34 32 34 42',origin:[83,23],arc:[13,15]}
+]);
+function fourLayer276(root,back=false){
+ const el=document.createElement('div');el.className='four-depth-276'+(back?' back':'');el.setAttribute('aria-hidden','true');root.append(el);return el;
 }
-async function transformV231(id,theme){await sceneFxV231(theme);await storyTransformGuest(id);await sceneFxV231(theme,$('#storyScene'),storyAnchor(id));}
+function fourGlyph276(parent,look,x,y){
+ const e=document.createElement('div');e.className='four-anchor-276';e.style.cssText=`left:${x}%;top:${y}%;--accent:${look.color}`;
+ e.innerHTML=`<i class="four-floor-276"></i><svg viewBox="0 0 48 48" class="four-mark-276"><path d="${look.mark}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+ parent.append(e);return e;
+}
+const fourSkip276=()=>storySkippingV231()||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fourTempo276=()=>state.test?.fast5 ? .48 : state.speed>=3 ? .63 : 1;
+async function fourAnimate276(el,frames,ms){if(fourSkip276()||!el)return;const anim=el.animate(frames,{duration:ms*fourTempo276(),easing:'ease-in-out',fill:'forwards'});try{await anim.finished;}catch(_){}finally{anim.cancel();}}
+async function absorbFourV231(){
+ const scene=$('#storyScene'),boss=storyAnchor('boss-mira-d2');if(!boss||fourSkip276())return;
+ const front=fourLayer276(scene),back=fourLayer276(scene,true), count=document.createElement('i');count.className='four-count-276';front.append(count);
+ try{
+  const stage=scene.getBoundingClientRect(),br=storyAnchorRect(boss);
+  const sink=[br.x+br.width*.5-stage.x,br.y+br.height*.48-stage.y];
+  for(const [i,id]of FOUR_V231.entries()){
+   if(fourSkip276())break;
+   const look=fourLook276[i],src=storyActorInfo(id)?.image,[x,y]=look.origin, dx=sink[0]-stage.width*x/100,dy=sink[1]-stage.height*y/100;
+   const glyph=fourGlyph276(back,look,x,y),ghost=document.createElement('div');ghost.className='four-soul-276';ghost.style.cssText=`left:${x}%;top:${y}%;--accent:${look.color}`;
+   const img=new Image();img.alt='';img.src=src||'';img.onerror=()=>img.remove();if(src)ghost.append(img);front.append(ghost);
+   count.textContent=`${i+1} / 4`;
+   try{
+    await Promise.all([fourAnimate276(glyph,[{opacity:.14,scale:'.65'},{opacity:1,scale:'1',offset:.3},{opacity:0,scale:'1.4'}],590),
+     fourAnimate276(ghost,[{opacity:0,scale:'.4'},{opacity:1,scale:'1.12',offset:.36},{translate:`${dx*.35+look.arc[0]}px ${dy*.34+look.arc[1]}px`,opacity:1,offset:.61},{translate:`${dx}px ${dy}px`,scale:'.17',opacity:.15}],590)]);
+    await fourAnimate276(boss,[{filter:'none'},{filter:`drop-shadow(0 0 15px ${look.color}) brightness(1.2)`,offset:.5},{filter:'none'}],180);
+   }finally{glyph.remove();ghost.remove();}
+  }
+ }finally{front.remove();back.remove();}
+}
+async function transformV231(id,theme){
+ if(id!=='boss-dorafara'){await sceneFxV231(theme);await storyTransformGuest(id);await sceneFxV231(theme,$('#storyScene'),storyAnchor(id));return;}
+ if(fourSkip276()){await storyTransformGuest(id);return;}
+ const scene=$('#storyScene'),layer=fourLayer276(scene),halo=document.createElement('div');halo.className='four-flare-276';layer.append(halo);
+ const boss=storyAnchor('boss-mira-d2'),s=scene.getBoundingClientRect(),b=storyAnchorRect(boss);
+ if(b){const x=b.x+b.width*.5-s.x,y=b.y+b.height*.55-s.y;halo.style.left=x+'px';halo.style.top=y+'px';}
+ const chamber=document.createElement('div');chamber.className='four-farao-chamber-276';layer.append(chamber);
+ if(b){chamber.style.left=halo.style.left;chamber.style.top=halo.style.top;}
+ chamber.innerHTML='<svg preserveAspectRatio="none" viewBox="0 0 160 150"><path class="farao-frame" d="M80 4L157 121 80 146 3 121Z M80 22L136 113 80 130 23 113Z"/><path d="M80 4V22M157 121l-21-8m-56 33v-16M3 121l20-8"/><g class="farao-rays"><path stroke="#eca666" d="M0 87L58 76 79 85"/><path stroke="#ff7370" d="M160 87L102 76 81 85"/><path stroke="#c89cff" d="M10 27L48 51 80 85"/><path stroke="#81e9ed" d="M150 27L113 51 80 85"/></g></svg>';
+ const holder=$('#storyGuest');
+ try{
+  await Promise.all([fourAnimate276(boss,[{filter:'contrast(1)'},{filter:'brightness(.6) drop-shadow(0 0 17px #e6994f)',offset:.72},{filter:'brightness(1.2)'}],550),
+   fourAnimate276(chamber,[{opacity:0,scale:'1.35'},{opacity:.96,scale:'1',offset:.60},{opacity:1,scale:'.93'}],550)]);
+  if(fourSkip276()){await storyTransformGuest(id);return;}
+  holder?.classList.add('four-actor-hide-276');await storyHideGuest();await storyShowGuest(id,{slow:false});holder?.classList.remove('four-actor-hide-276');
+  const target=storyAnchor(id);
+  await Promise.all([
+   fourAnimate276(halo,[{opacity:.25,scale:'1'},{opacity:.9,scale:'1.4',offset:.28},{opacity:0,scale:'1.85'}],560),
+   fourAnimate276(chamber,[{opacity:1,scale:'.93'},{opacity:.7,scale:'1.2',offset:.44},{opacity:0,scale:'1.4'}],640),
+   fourAnimate276(target,[{clipPath:'inset(49% 0 49% 0)',scale:'.94',filter:'drop-shadow(0 0 16px #fec674)'},
+    {clipPath:'inset(15% 0 18% 0)',scale:'1.02',offset:.37},{clipPath:'inset(0% 0 0% 0)',scale:'1',filter:'none'}],600)]);
+ }finally{holder?.classList.remove('four-actor-hide-276');layer.remove();}
+}
+
+async function fourDesertGift276(fromId,toId){
+ const scene=$('#storyScene'),from=storyAnchor(fromId),to=storyAnchor(toId);
+ if(fourSkip276()||!from||!to)return;
+ const layer=fourLayer276(scene),s=scene.getBoundingClientRect(),a=storyAnchorRect(from),b=storyAnchorRect(to);
+ const ox=a.x+a.width/2-s.x,oy=a.y+a.height*.58-s.y,dx=b.x+b.width/2-s.x-ox,dy=b.y+b.height*.55-s.y-oy;
+ const orb=document.createElement('i');orb.className='four-soul-276';orb.style.cssText=`left:${ox}px;top:${oy}px;--accent:#f8cf89;width:27px`;layer.append(orb);
+ try{await fourAnimate276(orb,[{opacity:0,scale:'.3'},{opacity:1,scale:'1',translate:`${dx*.37}px ${dy*.37-13}px`,offset:.4},{opacity:.25,scale:'.32',translate:`${dx}px ${dy}px`}],550);
+ await fourAnimate276(to,[{filter:'none'},{filter:'drop-shadow(0 0 12px #f8cf89)',offset:.45},{filter:'none'}],430);
+ }finally{layer.remove();}
+}
 const storyStepsBaseV231=runStorySteps;
 runStorySteps=async function(steps=[]){for(const [type,a,b,c,...rest]of steps){
  if(type==='medalV231'){await awardStoryMedalV231(a);continue;}if(type==='awakenV231'){await awakenDesertV120();continue;}
@@ -23723,7 +23827,7 @@ runStorySteps=async function(steps=[]){for(const [type,a,b,c,...rest]of steps){
  if(type==='entranceV231')await entranceV231(a,b);
  else if(type==='motionV231')await motionV231(a,b);
  else if(type==='sceneFxV231')await sceneFxV231(a);
- else if(type==='transferV231')await transferV231(a,b,c);
+ else if(type==='transferV231')await (a==='boss-mira-d2'&&b==='desert'?fourDesertGift276(a,b):transferV231(a,b,c));
  else if(type==='transformV231')await transformV231(a,b);
  else if(type==='absorbFourV231')await absorbFourV231();
  else await storyStepsBaseV231([[type,a,b,c,...rest]]);
@@ -24258,7 +24362,7 @@ const nmElV239=key=>nmStageV239?.querySelector(`[data-nm-actor="${key}"]`);
 function nmPointV239(key){const el=nmElV239(key),r=nmRectV239(el),s=nmStageV239.getBoundingClientRect();return r&&r.width?{x:r.x+r.width/2-s.x,y:r.y+r.height*.55-s.y}:{x:s.width*.5,y:s.height*.45};}
 async function nmAnimV239(el,frames,ms){if(!el)return;if(skipConversationV224()||matchMedia('(prefers-reduced-motion: reduce)').matches)return;await animateV157(el,frames,ms);}
 function nmSoundV239(kind='hit'){try{if(!nmAudioV239||nmAudioV239.state!=='running')return;const ac=nmAudioV239,now=ac.currentTime,g=ac.createGain(),o=ac.createOscillator();g.gain.setValueAtTime(.035,now);g.gain.exponentialRampToValueAtTime(.001,now+.55);o.type=kind==='water'?'sine':'triangle';o.frequency.setValueAtTime(kind==='water'?480:kind==='thunder'?110:65,now);o.frequency.exponentialRampToValueAtTime(35,now+.5);o.connect(g);g.connect(ac.destination);o.start();o.stop(now+.55);o.onended=()=>{o.disconnect();g.disconnect();};}catch(_){}}
-async function nmActorV239(key,x,y,scale=1,entry='fade'){const info=nmInfoV239(key);let el=nmElV239(key);if(!el){el=document.createElement('div');el.className='nm-actor-v239';el.dataset.nmActor=key;el.innerHTML='<img draggable="false"><span></span>';nmStageV239.querySelector('.nm-cast-v239').append(el);}el.style.opacity='0';el.hidden=false;el.style.left=x+'%';el.style.top=y+'%';el.style.setProperty('--actor-scale',scale);const img=el.querySelector('img');img.alt=info.name;await readyStoryImage(img,info.image);el.style.opacity='1';const frames=entry==='run'?[{translate:'-110vw 0',opacity:0},{translate:'-5px -15px',opacity:1,offset:.8},{translate:'0 0',opacity:1}]:entry==='fast'?[{translate:'100vw -40px',opacity:0},{translate:'0 0',opacity:1}]:[{opacity:0,scale:entry==='bubble'?'.6':'1'},{opacity:1,scale:'1'}];await nmAnimV239(el,frames,entry==='walk'?1500:entry==='fast'?220:entry==='run'?650:700);el.style.opacity='1';return el;}
+async function nmActorV239(key,x,y,scale=1,entry='fade'){const info=nmInfoV239(key);let el=nmElV239(key);if(!el){el=document.createElement('div');el.className='nm-actor-v239';el.dataset.nmActor=key;el.innerHTML='<img draggable="false"><span></span>';nmStageV239.querySelector('.nm-cast-v239').append(el);}el.style.opacity='0';el.hidden=false;el.style.left=x+'%';el.style.top=y+'%';el.style.setProperty('--actor-scale',scale);const img=el.querySelector('img');img.alt=info.name;await readyStoryImage(img,info.image);el.style.opacity='1';const frames=entry==='run'?[{translate:'-110vw 0',opacity:0},{translate:'-5px -15px',opacity:1,offset:.8},{translate:'0 0',opacity:1}]:entry==='fast'?[{translate:'100vw -40px',opacity:0},{translate:'0 0',opacity:1}]:[{opacity:0,scale:entry==='bubble'?'.6':'1'},{opacity:1,scale:'1'}];if(entry!=='gladiContact')await nmAnimV239(el,frames,entry==='walk'?1500:entry==='fast'?220:entry==='run'?650:700);el.style.opacity='1';return el;}
 async function nmMoveV239(key,x,y,ms=700){const el=nmElV239(key);if(!el)return;const old=[parseFloat(el.style.left),parseFloat(el.style.top)],r=nmStageV239.getBoundingClientRect();await nmAnimV239(el,[{translate:'0 0'},{translate:`${(x-old[0])*r.width/100}px ${(y-old[1])*r.height/100}px`}],ms);el.style.left=x+'%';el.style.top=y+'%';}
 async function nmHideV239(key,fly=false){const el=nmElV239(key);if(!el)return;await nmAnimV239(el,fly?[{translate:'0 0',rotate:'0deg',opacity:1},{translate:`${parseFloat(el.style.left)<50?'-':'+'}110vw -130px`,rotate:'130deg',opacity:0}]:[{opacity:1},{opacity:0}],fly?550:800);el.hidden=true;el.style.opacity='0';}
 async function nmBurstV239(key,kind='dark',ms=700){const p=typeof key==='string'?nmPointV239(key):key,fx=document.createElement('div');fx.className='nm-burst-v239 '+kind;fx.style.left=p.x+'px';fx.style.top=p.y+'px';fx.innerHTML=Array.from({length:16},(_,i)=>`<i style="--a:${i*22.5}deg;--d:${40+i%4*16}px"></i>`).join('');nmStageV239.append(fx);nmSoundV239(kind);try{await nmAnimV239(fx,[{opacity:0,scale:'.25'},{opacity:1,scale:'1',offset:.35},{opacity:0,scale:'1.5'}],ms);}finally{fx.remove();}}
@@ -24289,7 +24393,14 @@ async function nmActionV239(op){const s=nmStageV239;
  case'retreat':await Promise.all(['mira','cockpit','cockpit2'].map(k=>nmHideV239(k)));break;
  case'kingDuelSetup':await nmHeroesV239();await Promise.all([nmActorV239('dragon',25,52,1.45),nmActorV239('king',74,52,1.1)]);break;
  case'kingDuel':await nmDuelV239('dragon','king');break;
- case'gladiRush':await nmActorV239('gladi',50,64,1,'fast');await nmBurstV239('gladi','thunder',400);break;
+ case'gladiRush':{
+   const fx=window.GladiStoryShot,skip=()=>skipConversationV224()||matchMedia('(prefers-reduced-motion: reduce)').matches;
+   if(!fx||skip()){await nmActorV239('gladi',50,64,1,'fast');if(!skip())await nmBurstV239('gladi','thunder',400);break;}
+   const played=await fx.play(s,'night',{skip});
+   await nmActorV239('gladi',50,64,1,played?'gladiContact':'fast');
+   if(!played&&!skip())await nmBurstV239('gladi','thunder',400);
+   break;
+ }
  case'kingHit':await nmBoltV239('dragon','king','fire');await nmShakeV239('king');break;
  case'darkSurround':s.classList.add('dark-aura');await nmBurstV239({x:s.clientWidth/2,y:s.clientHeight*.48},'dark',1100);break;
  case'tremble':await nmShakeV239();break;
@@ -24847,24 +24958,57 @@ nmInfoV239=function(key){const q=FOUR_REMATCH_V245.find(q=>q.id===key);if(q)retu
 for(const id of [...FOUR_V231,'pink','denden','desert','nyoro'])NM_NAMES_V239[id]=FOUR_V231.includes(id)?trainingEnemyTemplate(id).name:player(id).name;
 const FOUR_PRE_V245=[['d2-mirakarami','また会ったな！！'],['pink','出ましたね！\nミラモブ四人衆！'],['d2-miraearth','さあリベンジの時だ'],['denden','またやっつけるでやんす！'],['d2-miranight','今度は油断しない'],['desert','新たな力、存分に試させてもらうぞ！'],['d2-miratime','ゲームスタートだ！']];
 const FOUR_POST_V245=[['nyoro','やったニョロ～！'],['money','もう会いたくないわね'],['desert','いや、いずれまた会うことになるだろう']];
-async function fourCastV245(){await Promise.all(FOUR_V231.map((key,i)=>nmActorV239(key,i%2?74:26,i<2?33:54,1,'bubble')));}
+const fourPositions276=[[25,34,.84],[75,37,.91],[26,59,1],[74,57,.93]];
+async function fourCastV245(immediate=false){
+ const order=FOUR_V231.map((key,i)=>[key,...fourPositions276[i]]);
+ if(immediate||fourSkip276())return Promise.all(order.map(([key,x,y,z])=>nmActorV239(key,x,y,z,'bubble')));
+ const stage=nmStageV239,cast=$('.nm-cast-v239',stage);cast.classList.add('four-actor-hide-276');
+ try{return await Promise.all(order.map(([key,x,y,z])=>nmActorV239(key,x,y,z,'bubble')));}
+ finally{cast.classList.remove('four-actor-hide-276');for(const [key] of order){const actor=nmElV239(key);if(actor)actor.style.opacity='0';}}
+}
 async function fourSummonV245(){
- const stage=nmStageV239,fx=document.createElement('div');fx.className='four-summon-v245';fx.innerHTML='<div class="four-summon-rune-v245">'+nmRuneSvgV242()+'</div>'+['time','fire','earth','water'].map((k,i)=>`<i class="${k}" style="--orbit:${i*90}deg"><span></span></i>`).join('');stage.append(fx);
- try{await nmMotionV242(fx,[{opacity:0,scale:'.2'},{opacity:.9,scale:'1',offset:.3},{opacity:1,scale:'1.12'}],2200,'ease-in');await fourCastV245();await nmMotionV242(fx,[{opacity:1,scale:'1.12'},{opacity:0,scale:'1.5'}],650);}finally{fx.remove();}
+ if(fourSkip276()){await fourCastV245(true);return;}
+ const stage=nmStageV239,layer=fourLayer276(stage,true),dust=document.createElement('div');dust.className='four-dust-276';layer.append(dust);
+ const actors=await fourCastV245();
+ try{
+  await fourAnimate276(dust,[{translate:'-15px 0',opacity:0},{translate:'0 0',opacity:.7}],360);
+  for(const [i,actor] of actors.entries()){
+   if(fourSkip276())break;
+   const [x,y]=fourPositions276[i],look=fourLook276[i],sigil=fourGlyph276(layer,look,x,y);
+   const dt=[[-19,22],[25,18],[-34,-12],[16,-27]][i];
+   try{
+    await fourAnimate276(sigil,[{opacity:0,scale:'.48'},{opacity:1,scale:'1.18',offset:.72},{opacity:.85,scale:'1'}],220);
+    await fourAnimate276(actor,[{opacity:0,translate:`${dt[0]}px ${dt[1]}px`,scale:'.55'},{opacity:1,translate:'0 -7px',scale:'1.04',offset:.74},{opacity:1,translate:'0 0',scale:'1'}],330);
+    actor.style.opacity='1';
+   }finally{sigil.remove();}
+  }
+ }finally{actors.forEach(a=>a.style.opacity='1');layer.remove();}
 }
 async function fourPyramidV245(){
- const stage=nmStageV239;
- await Promise.all(FOUR_V231.map(async(key)=>{
-  const actor=nmElV239(key),r=nmRectV239(actor),s=stage.getBoundingClientRect(),fx=document.createElement('div');fx.className='four-pyramid-v245';fx.style.cssText=`left:${r.x+r.width/2-s.x}px;top:${r.bottom-s.y}px;width:${r.width*1.3}px;height:${r.height*1.45}px`;
-  fx.innerHTML='<svg viewBox="0 0 120 150" preserveAspectRatio="none"><path d="M60 4L4 132 60 147 116 132Z"/><path d="M60 4V147M4 132L60 115 116 132"/></svg>';stage.append(fx);
-  try{await nmMotionV242(fx,[{opacity:0,scale:'1 .05'},{opacity:1,scale:'1 1'}],1300,'ease-out');await nmMotionV242(actor,[{opacity:1},{opacity:0,scale:'.3'}],900);actor.hidden=true;actor.style.opacity='0';await nmMotionV242(fx,[{opacity:1},{opacity:0,scale:'.1',translate:'0 -35px'}],1100);}finally{fx.remove();}
- }));
+ const stage=nmStageV239,layer=fourLayer276(stage);
+ try{
+  for(const [i,key]of FOUR_V231.entries()){
+   const actor=nmElV239(key),r=nmRectV239(actor),s=stage.getBoundingClientRect();
+   if(!actor||!r)continue;
+   if(fourSkip276()){actor.hidden=true;continue;}
+   const fx=document.createElement('div');fx.className='four-seal-276';fx.style.cssText=`left:${r.x+r.width/2-s.x}px;top:${r.bottom-s.y}px;--accent:${fourLook276[i].color}`;
+   fx.innerHTML='<svg viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="2"><path class="plate" d="M5 126L61 102L115 126L61 138Z" fill="#281732"/><g class="shell"><path d="M60 4L5 126L61 138Z" fill="#2b1734" fill-opacity=".87"/><path d="M60 4L61 138L115 126Z" fill="#62475a" fill-opacity=".74"/><path d="M18 101L61 116L105 100 M30 76L60 88L93 76" opacity=".7"/></g></svg>';
+   layer.append(fx);const shell=$('.shell',fx);
+   try{
+    await fourAnimate276(fx,[{opacity:0,scale:'1 .18'},{opacity:1,scale:'1 .56'}],170+i*30);
+    await Promise.all([fourAnimate276(shell,[{transformOrigin:'center bottom',scale:'1 .26'},{transformOrigin:'center bottom',scale:'1 1'}],330+i*35),
+      fourAnimate276(actor,[{scale:'1',opacity:1},{scale:'.88',opacity:1,offset:.3},{scale:'.37',translate:'0 22px',opacity:0}],300+i*35)]);
+    actor.hidden=true;actor.style.opacity='0';
+    await fourAnimate276(fx,[{opacity:1,scale:'1'},{opacity:.88,scale:'.42',offset:.42},{opacity:0,scale:'.14',translate:'0 -17px'}],200);
+   }finally{fx.remove();}
+  }
+ }finally{layer.remove();}
 }
 async function fourSceneV245(phase){
  $('#adventureScreen').classList.add('nm-underlay-v239');showScreen('adventure');storyBusy=true;
  const stage=document.createElement('section');stage.className='nm-stage-v239 four-stage-v245';stage.setAttribute('aria-label',STORY179.fourRematch.title);stage.innerHTML='<div class="nm-background-v239"></div><div class="nm-cast-v239"></div><div class="nm-bubble-v239" hidden><b></b><p></p><span>▾</span></div>';document.body.append(stage);nmStageV239=stage;stage.onclick=e=>handleStoryTapAdvance(e);const scope=beginConversationV224();
  try{
-  if(phase==='pre')await fourSummonV245();else{await fourCastV245();await fourPyramidV245();}
+  if(phase==='pre')await fourSummonV245();else{await fourCastV245(true);await fourPyramidV245();}
   const heroes=phase==='pre'?['pink','denden','desert']:['nyoro','money','desert'];await Promise.all(heroes.map((id,i)=>nmActorV239(id,20+i*30,88)));
   for(const [id,text]of phase==='pre'?FOUR_PRE_V245:FOUR_POST_V245)await nmSayV239(id,text);
   await nmMotionV242(stage,[{opacity:1},{opacity:0}],450);
@@ -27565,7 +27709,64 @@ beginLoadingGuideV123=function(text,detail){
  }
  return result;
 };
-window.__mobBuildVersion='v272';
+/* Main Sand II AREA3 hooks, inside original game script scope. */
+(()=>{
+const ids=['d2-miraearth','d2-mirakarami','d2-miranight','d2-miratime'];
+const keys=['earth','fire','water','time'],nums=[37,38,39,40];
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bypass=()=>reduced()||state.speed>=5||(typeof skipConversationV224==='function'&&skipConversationV224())||(typeof skippedV174!=='undefined'&&skippedV174&&skipAllowedV174());
+const node=(s)=>document.querySelector(s);
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const forMain=b=>isDesertFourConfigV243(b?.config);
+const reviving=b=>forMain(b)&&fourRevivalRowsV243(b.enemies)&&b.enemies.every(x=>x.revivedFourV231);
+const strictIds=rows=>rows?.length===4&&rows.every((id,i)=>id===ids[i]);
+const animateCast=(el,units,mode)=>window.MobMainFourCast?.play(el,units,mode,bypass);
+const entrance=entranceV231;
+entranceV231=async function(rows,theme){
+ if(theme!=='four'||!strictIds(rows))return entrance.call(this,rows,theme);
+ const scene=node('#storyScene'),group=node('#storyGuestGroup');
+ scene.classList.add('entrance-hidden-v231','four-arrival-main');
+ try{
+  await storyShowGuests(rows,{raised:true});group.classList.add('four-story-slots');
+  const els=rows.map(storyAnchor);els.forEach((el,i)=>{if(el)el.dataset.fourSlot=keys[i];});
+  // Start hiding the canonical representation before the first paint, not after loading atlases.
+  els.forEach(el=>el?.classList.add('four-cel-hidden'));
+  scene.classList.remove('entrance-hidden-v231');
+  try{await animateCast(scene,els.map(el=>el?.querySelector('img.size-ready')).some(v=>!v)?[]:els,'entry');}
+  finally{els.forEach(el=>el?.classList.remove('four-cel-hidden'));}
+  if(!bypass()){
+   const title=document.createElement('div');title.className='four-title-v231 four-main-title';title.textContent='ミラモブ四人衆';scene.append(title);
+   try{await pause(940);}finally{title.remove();}
+  }
+ }finally{scene.classList.remove('entrance-hidden-v231','four-arrival-main');}
+};
+const render=renderBattle;
+renderBattle=function(...args){
+ const result=render.apply(this,args),b=state.battle,area=node('#enemyArea');if(area){
+  area.classList.toggle('four-main-revived',!!reviving(b));
+  if(reviving(b))for(const [i,key] of ids.entries()){
+   const e=b.enemies.find(e=>e.id===key);const unit=node(`[data-enemy-target="${e?.uid}"]`);if(unit)unit.dataset.fourSlot=keys[i];
+  }
+ }return result;
+};
+const sequence=playBattleSequenceV173;
+playBattleSequenceV173=async function(key,...rest){
+ const b=state.battle;
+ if(key==='reviveAfter'&&reviving(b)&&!b.fourMainArtDone){
+  b.fourMainArtDone=true;
+  if(!bypass()){
+   const area=node('#enemyArea'),els=ids.map(id=>enemyVisual(b.enemies.find(e=>e.id===id)?.uid));
+   if(area&&els.every(Boolean)){
+     area.classList.add('four-restore-pending');
+     try{await pause(140);await animateCast(area,els,'rise');}finally{area.classList.remove('four-restore-pending');}
+   }
+  }
+ }
+ return sequence.call(this,key,...rest);
+};
+})();
+
+window.__mobBuildVersion='v272-cine1';
 
 })();
 </script>

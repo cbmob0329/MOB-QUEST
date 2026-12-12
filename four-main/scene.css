@@ -1,0 +1,20 @@
+/* Art and layout only, Main Sand II AREA3. */
+.four-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:17;pointer-events:none;overflow:visible}
+.four-cel-hidden{visibility:hidden!important}
+#storyGuestGroup.four-story-slots{left:8%!important;right:8%!important;bottom:30%!important;height:clamp(150px,27vh,234px)!important}
+#storyGuestGroup.four-story-slots .story-guest-multi[data-four-slot]{position:absolute;width:25%!important;height:76%!important}
+#storyGuestGroup.four-story-slots [data-four-slot="earth"]{left:0;bottom:-2%;z-index:2}
+#storyGuestGroup.four-story-slots [data-four-slot="fire"]{right:0;bottom:-2%;z-index:2}
+#storyGuestGroup.four-story-slots [data-four-slot="water"]{left:23%;bottom:20%;z-index:1}
+#storyGuestGroup.four-story-slots [data-four-slot="time"]{right:23%;bottom:20%;z-index:1}
+.four-main-title{pointer-events:none}
+#enemyArea.four-main-revived{grid-template-rows:1fr!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#enemyArea.four-main-revived [data-four-slot="earth"]{grid-column:1;grid-row:1}
+#enemyArea.four-main-revived [data-four-slot="water"]{grid-column:2;grid-row:1;align-self:start;translate:0 -8%}
+#enemyArea.four-main-revived [data-four-slot="time"]{grid-column:3;grid-row:1;align-self:start;translate:0 -8%}
+#enemyArea.four-main-revived [data-four-slot="fire"]{grid-column:4;grid-row:1}
+#enemyArea.four-restore-pending:not(:has(.four-canvas))>.enemy-unit,
+#enemyArea.four-restore-pending .enemy-hp-row,
+#enemyArea.four-restore-pending .enemy-target-label,
+#enemyArea.four-restore-pending .enemy-name,
+#enemyArea.four-restore-pending .enemy-statline{visibility:hidden!important}

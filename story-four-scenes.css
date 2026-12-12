@@ -1,0 +1,21 @@
+.four-depth-276{--accent:#f6b776;--ink:#39251e;position:absolute;isolation:isolate;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+.four-depth-276.back{z-index:1}
+.four-depth-276 .four-anchor-276{position:absolute;width:clamp(43px,16%,106px);aspect-ratio:1;transform:translate(-50%,-50%);color:var(--accent);filter:drop-shadow(0 0 6px var(--accent))}
+.four-depth-276 .four-anchor-276>svg{width:100%;height:100%;overflow:visible}
+.four-depth-276 .four-mark-276{position:absolute;width:52%;height:52%;inset:24%;z-index:2}
+.four-depth-276 .four-floor-276{position:absolute;inset:0;transform:perspective(220px) rotateX(57deg);transform-origin:50% 55%;border:2px solid currentColor;border-radius:50%;background:repeating-conic-gradient(from 4deg,#120b1600 0deg 13deg,currentColor 14deg 16deg,#120b1600 17deg 30deg);box-shadow:0 0 17px #241622cc,inset 0 0 15px #171125;opacity:.9}
+.four-depth-276 .four-floor-276::after{content:'';position:absolute;inset:12%;border:2px solid currentColor;border-radius:50%;background:#1b1129}
+.four-depth-276 .four-soul-276{position:absolute;width:clamp(28px,12%,84px);aspect-ratio:1;transform:translate(-50%,-50%);filter:drop-shadow(0 0 10px var(--accent))}
+.four-soul-276 img{width:100%;height:100%;object-fit:contain;filter:contrast(1.2) drop-shadow(0 0 2px #fff)}
+.four-soul-276::before{content:'';position:absolute;z-index:-1;inset:6%;border:2px solid var(--accent);border-radius:50%;background:radial-gradient(circle,#0f1026 30%,var(--accent));opacity:.64}
+.four-depth-276 .four-seal-276{position:absolute;color:var(--accent);width:clamp(80px,28%,164px);height:clamp(87px,26%,176px);transform:translate(-50%,-100%);filter:drop-shadow(0 0 8px var(--accent))}
+.four-seal-276 svg{width:100%;height:100%;overflow:visible}
+.four-depth-276 .four-dust-276{position:absolute;inset:48% -5% -2%;background:repeating-linear-gradient(176deg,transparent 0 29px,#cc854628 30px 34px,transparent 36px 64px);opacity:.48;transform:perspective(250px) rotateX(62deg)}
+.four-depth-276 .four-count-276{position:absolute;top:14%;left:50%;transform:translateX(-50%);border:1px solid #ffc77a;border-radius:12px;background:#251732;color:#ffe8b4;padding:5px 12px;font-weight:900;font-size:12px;white-space:nowrap}
+.four-depth-276 .four-flare-276{position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffebca 4%,#ffac47bb 35%,#9b48d800 70%);border-radius:50%;mix-blend-mode:screen}
+.four-actor-hide-276{visibility:hidden}
+.four-stage-v245 .four-depth-276{z-index:5}
+.four-stage-v245 .four-depth-276.back{z-index:1}
+.four-depth-276 .four-farao-chamber-276{position:absolute;left:50%;top:41%;width:clamp(93px,49%,236px);height:clamp(109px,46%,262px);transform:translate(-50%,-50%);filter:drop-shadow(0 0 9px #f3a957);opacity:0}
+.four-farao-chamber-276 svg{width:100%;height:100%;overflow:visible;fill:none;stroke:#f7c26a;stroke-width:2.3;stroke-linejoin:round}
+.four-farao-chamber-276 .farao-rays{stroke-width:4}
