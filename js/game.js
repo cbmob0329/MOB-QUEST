@@ -388,7 +388,7 @@ const SPECIAL_ENEMIES=[
   {id:'sq-gold-nekomummy',name:'モブゴールデンネコミイラ',stage:'砂漠',category:'normal',attribute:'光',image:'spenemy/009.png',symbol:'金',levelMin:10,levelMax:10,mods:{def:1.45,res:1.2},rewardCoinScale:2},
   {id:'sq-mini-guardian',name:'モブミニガーディアン',stage:'田舎町',category:'elite',attribute:'地',image:'spenemy/010.png',symbol:'守',levelMin:15,levelMax:15,mods:{def:1.45,hp:1.1}},
   {id:'sq-mini-guardian2',name:'モブミニガーディアンⅡ',stage:'田舎町',category:'elite',attribute:'地',image:'spenemy/011.png',symbol:'守',levelMin:20,levelMax:20,mods:{def:1.55,hp:1.18}},
-  {id:'sq-neon-chaser-neo',name:'モブエネチェイサーネオ',stage:'ネオン街',category:'elite',attribute:'地',image:'spenemy/011.png',symbol:'追',levelMin:25,levelMax:25,special:'ネオチェイス',kind:'aoe',power:.82,skillType:'physical',preemptive:true,actionCount:2,forceActionCount:true,mods:{spd:1.42,atk:1.08}},
+  {id:'sq-neon-chaser-neo',name:'モブエネチェイサーネオ',stage:'ネオン街',category:'elite',attribute:'地',image:'spenemy/012.png',symbol:'追',levelMin:25,levelMax:25,special:'ネオチェイス',kind:'aoe',power:.82,skillType:'physical',preemptive:true,actionCount:2,forceActionCount:true,mods:{spd:1.42,atk:1.08}},
   {id:'sq-high-abyss',name:'モブハイアビスソルジャー',stage:'海底',category:'elite',attribute:'水',image:'enemy/105.png',symbol:'騎',levelMin:48,levelMax:48,special:'アビスブレード',kind:'single',power:1.18,skillElement:'水',skillType:'physical',mods:{hp:1.16,atk:1.12,def:1.12}},
   {id:'sq-wave-serious',name:'モブウェイブ',stage:'海底',category:'elite',attribute:'水',image:'enemy/120.png',symbol:'波',levelMin:50,levelMax:50,special:'ウォーターグラビディ',kind:'single',power:1.22,skillElement:'水',skillType:'magic',actionCount:2,forceActionCount:true,firstActionSpec:{special:'コンフューズウェイブ',kind:'confuseSingle',power:.84,chance:1,skillElement:'水',skillType:'magic'},halfDefBuff:.20},
   {id:'sq-power-jones',name:'モブパワージョーンズ',stage:'海底',category:'elite',attribute:'水',image:'enemy/118.png',symbol:'波',levelMin:55,levelMax:55,special:'パワーウェーブショック',kind:'aoe',power:.88,skillElement:'水',skillType:'magic',actionCount:2,forceActionCount:true,mods:{hp:1.22,atk:1.18,mag:1.16}},
@@ -1858,8 +1858,54 @@ async function allyStoryCutin(id,text,duration=1750){
   const a=allyById(id)||player(id);if(!a){await battleStoryCutinV88({id:`ally-story-${id}`,image:'',name:''},text);return;}
   await battleStoryCutinV88({id:`ally-story-${a.id}`,image:a.image,name:a.name,transformed:!!a.transformed},`${a.name}\n${text}`);
 }
+// Countryside AREA 4 only. Keep the original enemy id/uid for rewards and targeting.
+function installRuralGuardianAwakening(b){
+  const c=b?.config;
+  if(b?.mode!=='adventure'||c?.storyWorldId!=='rural'||c.storyAreaIndex!==3||!c.bossBattle)return;
+  const e=b.enemies.find(x=>x.id==='boss-guardian');if(!e)return;
+  let hp=e.hp;
+  e.ruralAwakening='ready';
+  // Prevent lethal bursts (including poison) skipping the phase, without healing.
+  Object.defineProperty(e,'hp',{enumerable:true,configurable:true,get:()=>hp,set(next){
+    if(e.ruralAwakening==='ready'&&next<=e.maxHp*.50)e.ruralAwakening='pending';
+    hp=e.ruralAwakening==='pending'||e.ruralAwakening==='playing'?Math.max(1,next):next;
+  }});
+}
+function guardianAwakenedReduction(e,base){
+  return clamp(Number(base||0)+(e.ruralAwakening==='done'?.05:0),0,.95);
+}
+async function playRuralGuardianAwakening(b){
+  const e=b.enemies.find(x=>x.ruralAwakening==='pending');
+  if(!e||e.hp<=0)return;
+  e.ruralAwakening='playing';
+  await enemyStoryCutin(e,'ガオォォォ！！');
+  if(state.battle!==b||b.finished)return;
+  const image='boss/06.png';
+  await preloadAsset(image).catch(()=>{});
+  if(state.battle!==b||b.finished)return;
+  const reduced=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const field=$('#battlefield')||$('#battleScreen'),rune=document.createElement('div');
+  rune.className='guardian-awakening-rune';rune.setAttribute('aria-hidden','true');
+  const at=enemyTargetPoint(e.uid);rune.style.left=at.left;rune.style.top=at.top;
+  const animate=async (el,keyframes,duration)=>{if(!reduced&&el?.animate)await el.animate(keyframes,{duration,easing:'ease-out'}).finished.catch(()=>{});};
+  try{
+    field?.append(rune);
+    if(!reduced&&rune.animate)rune.animate([{opacity:0,transform:'translate(-50%,-50%) scale(.35)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)'},{opacity:0,transform:'translate(-50%,-50%) scale(1.5)'}],{duration:920,fill:'both'});
+    await animate(enemyVisual(e.uid),[{transform:'scale(1)',filter:'brightness(1)'},{transform:'scale(.93)',filter:'brightness(.35)',offset:.55},{transform:'scale(1.05)',filter:'brightness(2)'}],420);
+    if(state.battle!==b||b.finished)return;
+    e.image=image;e.name='モブガーディアンⅡ';
+    for(const k of ['maxHp','atk','mag','def','res','spd'])e[k]=Math.round(e[k]*1.10);
+    e.ruralAwakening='done';
+    renderBattle();
+    if(!reduced)fx('break',`enemy:${e.uid}`);
+    await animate(enemyVisual(e.uid),[{opacity:.28,transform:'scale(.88)',filter:'brightness(1.8)'},{opacity:1,transform:'scale(1.04)',offset:.62},{opacity:1,transform:'scale(1)',filter:'brightness(1)'}],470);
+  }finally{rune.remove();}
+  if(state.battle!==b||b.finished)return;
+  await allyStoryCutin('desert','覚醒した・・！');
+  if(state.battle===b&&!b.finished)await allyStoryCutin('denden','気をつけるでやんす！');
+}
 async function checkBattleHpDialogue(){
-  const b=state.battle;if(!b||b.finished)return;b.storyHpFlags=b.storyHpFlags||{};
+  const b=state.battle;if(!b||b.finished)return;await playRuralGuardianAwakening(b);if(state.battle!==b||b.finished)return;b.storyHpFlags=b.storyHpFlags||{};
   const neo=(b.enemies||[]).find(e=>e.id==='boss-neomaster'&&e.hp>0);
   if(neo){
     const rate=neo.hp/Math.max(1,neo.maxHp);
@@ -2704,6 +2750,7 @@ async function beginBattle(config){
   const bg=config.bg||currentArea()?.bg||waveConfigs[0]?.[0]?.template?.bg||'back/sougen4.png',fallbackBg=config.fallbackBg||currentWorld()?.fieldFallback||'back/rpgmain.png';
   const enemies=buildEnemyWave(waveConfigs.shift()||[],partySize,bg,fallbackBg);const first=enemies[0];
   state.battle={mode:config.mode||'training',returnScreen:config.returnScreen||'training',allies,mainIds:(config.legendV218?allies:allies.slice(0,4)).map(a=>a.id),superIds:config.legendV218?[]:allies.slice(4,6).map(a=>a.id),reserveIds:config.legendV218?[]:allies.slice(6,10).map(a=>a.id),enemies,enemy:first,targetEnemyId:first?.uid||null,actingEnemyId:null,pendingWaveConfigs:waveConfigs,defeatedEnemies:[],turn:1,queue:[],queuePos:0,busy:false,auto:!!state.autoBattle,finished:false,criticalCtReducedThisAction:false,teamGuard:0,teamGuardTurns:0,yushaGuard:0,yushaGuardTurns:0,config,bg,fallbackBg};
+  installRuralGuardianAwakening(state.battle);
   applyAreaFigureResonanceV96(allies,config);
   const neonBattle=/ネオン街/.test(String(config.adventureLabel||currentWorld()?.name||''));if(neonBattle)for(const a of allies){const rate=Number(a.figureEffects?.allStatPercent||0);if(rate>0){const hpRatio=a.maxHp?a.hp/a.maxHp:1,mpRatio=a.maxMp?a.mpNow/a.maxMp:1;for(const k of ['maxHp','maxMp','atk','mag','def','res','spd'])a[k]=Math.round(a[k]*(1+rate));a.hp=Math.max(1,Math.round(a.maxHp*hpRatio));a.mpNow=Math.round(a.maxMp*mpRatio);}}
   if(config?.bookHeroPower){const y=allies.find(x=>x.id==='yusha');if(y){y.dead=false;y.hp=y.maxHp;y.mpNow=y.maxMp;y.transformed=true;y.allBuff=.20;y.allBuffTurns=99;y.bookHeroDamageCut=.70;y.bookHeroDamageBoost=.50;y.bookHeroStatusImmune=true;y.bookHeroNormalAoe=true;y.bookHeroAllAoe=true;y.bookHeroCrit100=true;}}
@@ -3126,7 +3173,7 @@ function recordEnemyDefeat(e){if(!e||e._defeatRecorded)return;e._defeatRecorded=
   const b=state.battle;if(b?.config?.subquestId==='rural2-2'&&!b.rural2DinoRage&&['r2-rapty','r2-tira'].includes(e.id)){const survivor=(b.enemies||[]).find(x=>x.hp>0&&['r2-rapty','r2-tira'].includes(x.id));if(survivor){b.rural2DinoRage=true;const h=Math.round(survivor.maxHp*.50);survivor.hp=Math.min(survivor.maxHp,survivor.hp+h);survivor.atkBuff=Math.max(survivor.atkBuff||0,.20);survivor.atkBuffTurns=99;survivor.magBuff=Math.max(survivor.magBuff||0,.20);survivor.magBuffTurns=99;floatNumber(h,'heal',`enemy:${survivor.uid}`);notice(`${survivor.name}が強化！ HP50%回復`,'buff',1000);}}
 }
 function applyEnemyDamageTo(a,e,power,type='physical',crit=0,showGenericFx=true,showHitPulse=true){
-  if(!e||e.hp<=0)return{value:0,crit:false};const uid=e.uid,r=calcDamage(a,type,power,crit,e);if(r.miss){renderBattle();showMiss(`enemy:${uid}`);return{...r,value:0};}let d=r.value;const reductionActive=e.shieldTurns>0||e.permanentDamageReduction||(e.naviBarrier&&!(e.naviBarrierBrokenTurns>0));if(reductionActive&&e.damageReduction>0)d=Math.round(d*(1-e.damageReduction));if(e.allyShieldTurns>0)d=Math.round(d*(1-(e.allyShieldReduction||.10)));const scriptedImmortal=!!state.battle?.config?.scriptedImmortalEnemy;e.hp=Math.max(scriptedImmortal?1:0,e.hp-d);if(e.naviBarrier&&e.hp>0&&!(e.naviBarrierBrokenTurns>0)){e.naviBarrierHits=(Number(e.naviBarrierHits)||0)+1;if(e.naviBarrierHits>=4){e.naviBarrierHits=0;e.naviBarrierBrokenTurns=3;notice('バリアが剥がれた！今のうちに攻撃だ！','buff',1100);fx('break',`enemy:${uid}`);}}
+  if(!e||e.hp<=0)return{value:0,crit:false};const uid=e.uid,r=calcDamage(a,type,power,crit,e);if(r.miss){renderBattle();showMiss(`enemy:${uid}`);return{...r,value:0};}let d=r.value;const reductionActive=e.shieldTurns>0||e.permanentDamageReduction||(e.naviBarrier&&!(e.naviBarrierBrokenTurns>0));const combinedReduction=guardianAwakenedReduction(e,reductionActive?e.damageReduction:0);if(combinedReduction>0)d=Math.round(d*(1-combinedReduction));if(e.allyShieldTurns>0)d=Math.round(d*(1-(e.allyShieldReduction||.10)));const scriptedImmortal=!!state.battle?.config?.scriptedImmortalEnemy;const previousHp=e.hp;e.hp=Math.max(scriptedImmortal?1:0,e.hp-d);if(e.ruralAwakening==='pending'||e.ruralAwakening==='playing')d=Math.min(d,previousHp-e.hp);if(e.naviBarrier&&e.hp>0&&!(e.naviBarrierBrokenTurns>0)){e.naviBarrierHits=(Number(e.naviBarrierHits)||0)+1;if(e.naviBarrierHits>=4){e.naviBarrierHits=0;e.naviBarrierBrokenTurns=3;notice('バリアが剥がれた！今のうちに攻撃だ！','buff',1100);fx('break',`enemy:${uid}`);}}
   if(e.hp<=0){
     recordEnemyDefeat(e);
     if((e.id==='boss-debuff'||e.id==='boss-berserk')&&state.battle?.pendingWaveConfigs?.[0]?.some(r=>r.id==='boss-debuff2'||r.id==='boss-berserk2'))state.battle.forcePhaseChange='tribe';
@@ -4594,7 +4641,7 @@ criticalUltimateCharge=function(a){
 /* Replace only the critical rendering branch. Keep damage calculation, healing, CT reduction and hit FX untouched. */
 const _applyEnemyDamageToV92Base=applyEnemyDamageTo;
 applyEnemyDamageTo=function(a,e,power,type='physical',crit=0,showGenericFx=true,showHitPulse=true){
-  if(!e||e.hp<=0)return{value:0,crit:false};const uid=e.uid,r=calcDamage(a,type,power,crit,e);if(r.miss){renderBattle();showMiss(`enemy:${uid}`);return{...r,value:0};}let d=r.value;const reductionActive=e.shieldTurns>0||e.permanentDamageReduction||(e.naviBarrier&&!(e.naviBarrierBrokenTurns>0));if(reductionActive&&e.damageReduction>0)d=Math.round(d*(1-e.damageReduction));if(e.allyShieldTurns>0)d=Math.round(d*(1-(e.allyShieldReduction||.10)));const scriptedImmortal=!!state.battle?.config?.scriptedImmortalEnemy;e.hp=Math.max(scriptedImmortal?1:0,e.hp-d);if(e.naviBarrier&&e.hp>0&&!(e.naviBarrierBrokenTurns>0)){e.naviBarrierHits=(Number(e.naviBarrierHits)||0)+1;if(e.naviBarrierHits>=4){e.naviBarrierHits=0;e.naviBarrierBrokenTurns=3;notice('バリアが剥がれた！今のうちに攻撃だ！','buff',1100);fx('break',`enemy:${uid}`);}}
+  if(!e||e.hp<=0)return{value:0,crit:false};const uid=e.uid,r=calcDamage(a,type,power,crit,e);if(r.miss){renderBattle();showMiss(`enemy:${uid}`);return{...r,value:0};}let d=r.value;const reductionActive=e.shieldTurns>0||e.permanentDamageReduction||(e.naviBarrier&&!(e.naviBarrierBrokenTurns>0));const combinedReduction=guardianAwakenedReduction(e,reductionActive?e.damageReduction:0);if(combinedReduction>0)d=Math.round(d*(1-combinedReduction));if(e.allyShieldTurns>0)d=Math.round(d*(1-(e.allyShieldReduction||.10)));const scriptedImmortal=!!state.battle?.config?.scriptedImmortalEnemy;const previousHp=e.hp;e.hp=Math.max(scriptedImmortal?1:0,e.hp-d);if(e.ruralAwakening==='pending'||e.ruralAwakening==='playing')d=Math.min(d,previousHp-e.hp);if(e.naviBarrier&&e.hp>0&&!(e.naviBarrierBrokenTurns>0)){e.naviBarrierHits=(Number(e.naviBarrierHits)||0)+1;if(e.naviBarrierHits>=4){e.naviBarrierHits=0;e.naviBarrierBrokenTurns=3;notice('バリアが剥がれた！今のうちに攻撃だ！','buff',1100);fx('break',`enemy:${uid}`);}}
   if(e.hp<=0){recordEnemyDefeat(e);if((e.id==='boss-debuff'||e.id==='boss-berserk')&&state.battle?.pendingWaveConfigs?.[0]?.some(r=>r.id==='boss-debuff2'||r.id==='boss-berserk2'))state.battle.forcePhaseChange='tribe';if(state.battle.targetEnemyId===uid){const next=livingEnemies().find(x=>x.uid!==uid);state.battle.targetEnemyId=next?.uid||null;if(!state.battle.actingEnemyId)state.battle.enemy=next||e;}}
   if(r.crit&&!a.dead){const rate=weaponCritHealRate(a);if(rate>0)heal(a,a.maxHp*rate);criticalUltimateCharge(a);}
   renderBattle();if(r.crit)showCriticalDamageV92(d,`enemy:${uid}`);else floatNumber(d,'damage',`enemy:${uid}`);if(showGenericFx)fx(type==='magic'?'magic':'slash',`enemy:${uid}`);if(showHitPulse)pulseEnemy('hit',uid);wakeEnemyOnHit(e);if(e.hp<=0)notice(`${e.name} DOWN`,'danger',520);return{...r,value:d};

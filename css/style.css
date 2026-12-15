@@ -5737,3 +5737,6 @@ body:has(.macaron-stage-v247) #dialogChoices{display:grid!important;grid-templat
 #resultOverlay.resource-result-v265 #resultSetupBtn{background:var(--accent)!important;color:#101b27!important;box-shadow:0 5px 15px #0004}
 
 /* RESOURCE_V265_END */
+
+/* Guardian II: warm, stone-shattering flare stays behind its handoff and never captures taps. */
+.guardian-awakening-rune{position:absolute;z-index:8;width:min(44vw,290px);aspect-ratio:1;border:2px solid #d6a750;border-radius:50%;transform:translate(-50%,-50%);opacity:0;box-shadow:0 0 24px #ffb148b0,inset 0 0 24px #ffca674f;pointer-events:none;background:radial-gradient(circle,transparent 48%,#ffc76a5c 57%,transparent 61%);}
